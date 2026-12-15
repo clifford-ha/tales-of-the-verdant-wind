@@ -142,12 +142,12 @@ public class HandbookScreen extends VWScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         drawBackdrop(graphics);
 
         graphics.text(this.font, fText(FTextStyle.BOLD, this.title), listLeft, Mth.ceil(this.height * 0.12), COLOR_TEXT, false);
 
-        int hovered = rowAt(mouseX, mouseY);
+        int hovered = rowAt(graphics.mouseX(), graphics.mouseY());
         int end = Math.min(entries.size(), scroll + visibleItems);
         int y = listTop;
         for (int i = scroll; i < end; i++) {
@@ -157,7 +157,7 @@ public class HandbookScreen extends VWScreen {
         }
 
         drawScrollbar(graphics);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override

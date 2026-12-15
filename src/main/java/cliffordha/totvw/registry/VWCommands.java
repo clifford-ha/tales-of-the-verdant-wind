@@ -30,8 +30,6 @@ import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
-import net.minecraft.world.level.portal.TeleportTransition;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
 
@@ -46,8 +44,7 @@ public class VWCommands {
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         List<NameHolder> data = PlayerAttachment.getTrustedPlayers(player);
@@ -71,15 +68,14 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("trust_data")
                     .then(Commands.literal("remove")
-                    .then(Commands.argument("entity", IntegerArgumentType.integer(1))
+                    .then(Commands.argument("index", IntegerArgumentType.integer(1))
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
-                        int index = context.getArgument("entity", Integer.class);
+                        int index = IntegerArgumentType.getInteger(context, "index");
                         List<NameHolder> data = new ArrayList<>(PlayerAttachment.getTrustedPlayers(player));
 
                         if (!data.isEmpty()) {
@@ -107,8 +103,7 @@ public class VWCommands {
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         int data = PlayerAttachment.getTrustedPlayers(player).size();
@@ -130,8 +125,7 @@ public class VWCommands {
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         ServerLevel level = player.level();
@@ -159,8 +153,7 @@ public class VWCommands {
                     .then(Commands.literal("enchantments_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_ENCHANTMENTS_HANDBOOK, 0);
                         if (getStat < 1) {
@@ -180,8 +173,7 @@ public class VWCommands {
                     .then(Commands.literal("effects_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_EFFECTS_HANDBOOK, 0);
                         if (getStat < 1) {
@@ -201,8 +193,7 @@ public class VWCommands {
                     .then(Commands.literal("items_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_ITEMS_HANDBOOK, 0);
@@ -223,8 +214,7 @@ public class VWCommands {
                     .then(Commands.literal("features_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_FEATURES_HANDBOOK, 0);
@@ -269,8 +259,7 @@ public class VWCommands {
                     .then(Commands.literal("tame_nearby_wolves").executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         ServerLevel level = player.level();
@@ -322,8 +311,7 @@ public class VWCommands {
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         ServerLevel level = player.level();
@@ -346,8 +334,7 @@ public class VWCommands {
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
                         if (player == null) {
-                            failed(context);
-                            return 0;
+                            return failed(context);
                         }
 
                         ServerLevel level = player.level();
@@ -533,10 +520,12 @@ public class VWCommands {
     private static void sendFail(CommandContext<CommandSourceStack> c, int color, String msg) {
         c.getSource().sendFailure(Component.literal(msg).withColor(color));
     }
-    private static void failed(CommandContext<CommandSourceStack> c) {
+    static int failed(CommandContext<CommandSourceStack> c) {
         failed(c.getSource());
+        return 0;
     }
-    private static void failed(CommandSourceStack c) {
+    static int failed(CommandSourceStack c) {
         c.sendFailure(Component.literal("Failed to execute command."));
+        return 0;
     }
 }

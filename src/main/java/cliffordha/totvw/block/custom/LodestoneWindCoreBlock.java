@@ -174,7 +174,7 @@ public class LodestoneWindCoreBlock extends Block {
                 sendToChat(player, getIndicatorColor(state), true, "Lodestone Wind Core: " + Math.min(ENERGY_LIMIT, stat) + " energy");
             }
 
-            level.playSound(null, pos, SoundEvents.SAND_PLACE, SoundSource.BLOCKS);
+            level.playSound(null, pos, SoundEvents.SAND.placeSound().get(), SoundSource.BLOCKS);
 
             return InteractionResult.SUCCESS;
         }
@@ -745,17 +745,15 @@ public class LodestoneWindCoreBlock extends Block {
         }
     }
 
-
-
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience, @Nullable Entity breaker) {
         int energy = state.getValue(WIND_ENERGY);
         if (energy > 0) {
             int residue = (int) Math.max(Math.floor((double) energy / 350) * 0.80f, 0);
             if (residue <= 1) return;
             popResource(level, pos, new ItemStack(VWItems.VERIXIUM_POWDER, residue));
         }
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience, breaker);
     }
 
     private static boolean tickInterval(ServerLevel level, int sec) {

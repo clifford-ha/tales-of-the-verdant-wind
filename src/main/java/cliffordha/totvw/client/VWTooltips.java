@@ -232,7 +232,7 @@ public class VWTooltips {
             out.add(Component.literal("Verdant Wind's Blessing").withColor(VWColors.VERDANT_WIND));
             for (String key : keys) {
                 for (FormattedText line : splitText(key)) {
-                    out.add(Component.literal(line.getString())
+                    out.add(Component.literal(line.getString(512))
                             .withColor(VWColors.VERDANT_WIND_MUTED)
                             .withStyle(ChatFormatting.ITALIC));
                 }
@@ -253,7 +253,7 @@ public class VWTooltips {
             List<FormattedText> wrapped = mc.font.getSplitter()
                     .splitLines(Component.translatable(key), 150, Style.EMPTY);
             for (FormattedText line : wrapped) {
-                out.add(Component.literal(line.getString())
+                out.add(Component.literal(line.getString(512))
                         .withColor(color));
             }
         }
@@ -263,7 +263,7 @@ public class VWTooltips {
     }
     private static void addVWText(List<Component> out, String key) {
         for (FormattedText line : splitText(key)) {
-            out.add(Component.literal(line.getString())
+            out.add(Component.literal(line.getString(512))
                     .withColor(VWColors.VERDANT_WIND));
         }
     }
@@ -274,7 +274,7 @@ public class VWTooltips {
         if (mc.hasShiftDown()) {
             for (String key : keys) {
                 for (FormattedText line : splitText(key)) {
-                    out.add(Component.literal(line.getString()).withColor(color));
+                    out.add(Component.literal(line.getString(512)).withColor(color));
                 }
             }
         } else {
@@ -285,7 +285,7 @@ public class VWTooltips {
         if (mc.hasShiftDown()) {
             for (String key : keys) {
                 for (FormattedText line : splitText(key)) {
-                    out.add(Component.literal(line.getString()).withColor(VWColors.VERDANT_WIND_MUTED));
+                    out.add(Component.literal(line.getString(512)).withColor(VWColors.VERDANT_WIND_MUTED));
                 }
             }
         } else {

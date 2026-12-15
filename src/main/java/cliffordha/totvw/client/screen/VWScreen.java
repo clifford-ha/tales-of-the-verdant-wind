@@ -80,7 +80,7 @@ public abstract class VWScreen extends Screen {
     protected void updateTotal(int total) {
         this.totalItems = total;
         this.maxScroll = Math.max(0, total - this.visibleItems);
-        this.scroll = Mth.clamp(this.scroll, 0, this.maxScroll);
+        this.scroll = Math.clamp(this.scroll, 0, this.maxScroll);
     }
 
     protected int scrollStep() {
@@ -119,7 +119,7 @@ public abstract class VWScreen extends Screen {
         int travel = this.trackHeight - thumbHeight();
         if (travel <= 0) return;
         float t = (float) ((my - this.trackTop - thumbHeight() / 2.0) / travel);
-        this.scroll = Mth.clamp(Math.round(t * this.maxScroll), 0, this.maxScroll);
+        this.scroll = Math.clamp(Math.round(t * this.maxScroll), 0, this.maxScroll);
     }
 
     private boolean isOverScrollbar(double mx, double my) {
@@ -159,7 +159,7 @@ public abstract class VWScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (this.maxScroll > 0) {
-            this.scroll = Mth.clamp(this.scroll - (int) Math.signum(scrollY) * scrollStep(), 0, this.maxScroll);
+            this.scroll = Math.clamp(this.scroll - (int) Math.signum(scrollY) * scrollStep(), 0, this.maxScroll);
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

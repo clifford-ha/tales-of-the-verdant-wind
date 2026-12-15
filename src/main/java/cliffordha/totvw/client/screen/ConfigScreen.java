@@ -8,11 +8,11 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
@@ -156,20 +156,20 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int COLOR_SHADE = ARGB.color(0.4f, 0x001822);
         int COLOR_BG = ARGB.color(0.7f, 0x001822);
         graphics.fillGradient(0, 0, this.width, this.height, COLOR_BG, COLOR_SHADE);
 
         int iconSize = Mth.ceil(this.height * 0.5f);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ICON,
+        graphics.blit(GuiPipeline.TEXTURED, ICON,
                 (this.width - iconSize) / 2, (this.height - iconSize) / 2,
                 0.0F, 0.0F, iconSize, iconSize,
                 ICON_TEX_W, ICON_TEX_H, ICON_TEX_W, ICON_TEX_H);
 
         graphics.fill(0, 0, this.width, this.height, COLOR_BG);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BANNER,
+        graphics.blit(GuiPipeline.TEXTURED, BANNER,
                 bannerX, bannerY, 0.0F, 0.0F, bannerW, bannerH,
                 BANNER_TEX_W, BANNER_TEX_H, BANNER_TEX_W, BANNER_TEX_H);
 
@@ -185,11 +185,11 @@ public class ConfigScreen extends Screen {
                 }
                 y += 12;
             }
-            super.extractRenderState(graphics, mouseX, mouseY, a);
+            super.extractRenderState(graphics);
             return;
         }
 
-        int hovered = rowAt(mouseX, mouseY);
+        int hovered = rowAt(graphics.mouseX(), graphics.mouseY());
         int y = listTop;
         for (int i = scroll; i < end; i++) {
             ConfigScreen.Entry e = entries.get(i);
@@ -249,11 +249,11 @@ public class ConfigScreen extends Screen {
         graphics.text(this.font, note, descLeft, listTop, 0xFFFFFFFF, false);
         int dy = listTop + 16;
         for (FormattedText line : wrapped) {
-            graphics.text(this.font, line.getString(), descLeft, dy, 0xFFFFFFFF, false);
+            graphics.text(this.font, line.getString(512), descLeft, dy, 0xFFFFFFFF, false);
             dy += 10;
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     private void buildEntries() {
@@ -398,7 +398,7 @@ public class ConfigScreen extends Screen {
             entries.add(new DescEntry("All Rights Reserved", ""));
             entries.add(new DescEntry("Copyright (C) 2026 Clifford HA", ""));
         }
-        scroll = Mth.clamp(scroll, 0, maxScroll());
+        scroll = Math.clamp(scroll, 0, maxScroll());
     }
     private void layout() {
         int marginX = Mth.floor(this.width * 0.07f);
@@ -442,7 +442,7 @@ public class ConfigScreen extends Screen {
         int rows = Math.max(1, (buttonY - GAP - listTop) / ROW_H);
         listBottom = listTop + rows * ROW_H;
 
-        scroll = Mth.clamp(scroll, 0, maxScroll());
+        scroll = Math.clamp(scroll, 0, maxScroll());
     }
     private String nextLabel() {
         if (isFromDebug) return lastListShown.getLabel();
@@ -475,7 +475,7 @@ public class ConfigScreen extends Screen {
             double localX = mx - (optionsRight - VALUE_W);
             if (localX < 0 || localX >= VALUE_W) return false;
             int delta = localX < VALUE_W / 2.0 ? -n.step() : n.step();
-            n.set().accept(Mth.clamp(n.get().getAsInt() + delta, n.min(), n.max()));
+            n.set().accept(Math.clamp(n.get().getAsInt() + delta, n.min(), n.max()));
             buildEntries();
             return true;
         }
@@ -502,7 +502,7 @@ public class ConfigScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        scroll = Mth.clamp(scroll - (int) Math.signum(scrollY), 0, maxScroll());
+        scroll = Math.clamp(scroll - (int) Math.signum(scrollY), 0, maxScroll());
         return true;
     }
 
@@ -529,7 +529,7 @@ public class ConfigScreen extends Screen {
         int travel = (listBottom - listTop) - thumbHeight();
         if (travel <= 0) return;
         float t = (float) ((my - listTop - thumbHeight() / 2.0) / travel);
-        scroll = Mth.clamp(Math.round(t * maxScroll()), 0, maxScroll());
+        scroll = Math.clamp(Math.round(t * maxScroll()), 0, maxScroll());
     }
     private boolean isOverScrollbar(double mx, double my) {
         return maxScroll() > 0 && mx >= scrollSlotLeft && mx < scrollSlotRight && my >= listTop && my < listBottom;

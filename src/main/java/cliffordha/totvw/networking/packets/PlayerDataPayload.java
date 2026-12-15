@@ -19,8 +19,8 @@ public record PlayerDataPayload(
 
     public static final StreamCodec<RegistryFriendlyByteBuf, PlayerDataPayload> STREAM_CODEC =
             StreamCodec.composite(
-                    ByteBufCodecs.fromCodec(ArmorData.CODEC), PlayerDataPayload::armorData,
-                    ByteBufCodecs.fromCodec(ArmorData.CODEC.listOf()), PlayerDataPayload::equipments,
+                    ByteBufCodecs.fromCodecTrusted(ArmorData.CODEC), PlayerDataPayload::armorData,
+                    ByteBufCodecs.fromCodecTrusted(ArmorData.CODEC.listOf()), PlayerDataPayload::equipments,
                     PlayerDataPayload::new
             );
 

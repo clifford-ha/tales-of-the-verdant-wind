@@ -18,7 +18,7 @@ public record OpenTetherManagerPayload(
     public static final StreamCodec<RegistryFriendlyByteBuf, OpenTetherManagerPayload> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.INT, OpenTetherManagerPayload::entityId,
-                    ByteBufCodecs.fromCodec(TetherData.CODEC), OpenTetherManagerPayload::tetherData,
+                    ByteBufCodecs.fromCodecTrusted(TetherData.CODEC), OpenTetherManagerPayload::tetherData,
                     OpenTetherManagerPayload::new
             );
 

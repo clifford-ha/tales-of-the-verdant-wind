@@ -20,7 +20,7 @@ public record MobEffectInstancePayload(
     public static final StreamCodec<RegistryFriendlyByteBuf, MobEffectInstancePayload> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.INT, MobEffectInstancePayload::entityId,
-                    ByteBufCodecs.fromCodec(MobEffectInstance.CODEC.listOf()), MobEffectInstancePayload::instance,
+                    ByteBufCodecs.fromCodecTrusted(MobEffectInstance.CODEC.listOf()), MobEffectInstancePayload::instance,
                     MobEffectInstancePayload::new
             );
 

@@ -4,15 +4,30 @@ import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.world.VWBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.block.sounds.BlockSoundCollection;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Optional;
 
 public class VerdantSpruceLeavesBlock extends UntintedParticleLeavesBlock {
     public VerdantSpruceLeavesBlock(float leafParticleChance, ParticleOptions particle, Properties properties) {
-        super(leafParticleChance, particle, AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties);
+        super(
+                leafParticleChance,
+                particle,
+                Optional.of(
+                        AmbientLeavesBlockSoundPlayer.of(
+                                SoundEvents.POPLAR_LEAVES_AMBIENT,
+                                BlockTags.LEAVES
+                        )
+                ),
+                properties
+        );
     }
 
     @Override

@@ -17,7 +17,7 @@ public record WolfDataPayload(
     public static final StreamCodec<RegistryFriendlyByteBuf, WolfDataPayload> STREAM_CODEC =
             StreamCodec.composite(
                     ByteBufCodecs.INT, WolfDataPayload::wolfId,
-                    ByteBufCodecs.fromCodec(ArmorData.CODEC), WolfDataPayload::armorData,
+                    ByteBufCodecs.fromCodecTrusted(ArmorData.CODEC), WolfDataPayload::armorData,
                     WolfDataPayload::new
             );
 

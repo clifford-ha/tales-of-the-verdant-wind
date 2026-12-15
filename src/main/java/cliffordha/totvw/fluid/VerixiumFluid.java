@@ -1,8 +1,6 @@
 package cliffordha.totvw.fluid;
 
 import cliffordha.totvw.registry.VWBlocks;
-import cliffordha.totvw.registry.VWFluids;
-import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.tag.VWBiomeTags;
 import cliffordha.totvw.util.ExtUtil;
@@ -30,7 +28,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -39,45 +36,28 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 import java.util.Optional;
+import java.util.OptionalDouble;
 
 import static cliffordha.totvw.util.ExtUtil.*;
 
-@SuppressWarnings("NullableProblems")
-public abstract class VerixiumFluid extends FlowingFluid {
+public class VerixiumFluid extends FlowingFluid {
     private static final Direction[] ALL_DIRECTIONS = { Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN, Direction.UP};
 
-    @Override
-    public  Fluid getFlowing() { return VWFluids.FLOWING_VERIXIUM_FLUID; }
+    public VerixiumFluid(Properties properties) {
+        super(properties);
+    }
 
-    @Override
-    public  Fluid getSource() { return VWFluids.VERIXIUM_FLUID; }
-
-    @Override
-    public Item getBucket() { return VWItems.VERIXIUM_FLUID_BUCKET; }
-
-    @Override
-    public boolean isSame(Fluid fluid) { return fluid == VWFluids.VERIXIUM_FLUID || fluid == VWFluids.FLOWING_VERIXIUM_FLUID; }
-    
     @Override
     public void animateTick(final Level level, final BlockPos pos, final FluidState fluidState, final RandomSource random) {
         double glowX = (double)pos.getX() + random.nextDouble() * 9.0 - 3.0;
         double glowY = (double)pos.getY() + random.nextDouble() * 3.0;
         double glowZ = (double)pos.getZ() + random.nextDouble() * 9.0 - 3.0;
 
-        if (!fluidState.isSource() && !(Boolean)fluidState.getValue(FALLING)) {
-            if (random.nextInt(64) == 0) {
-                level.playLocalSound((double)pos.getX() + (double)0.5F, (double)pos.getY() + (double)0.5F, (double)pos.getZ() + (double)0.5F, SoundEvents.WATER_AMBIENT, SoundSource.AMBIENT, random.nextFloat() * 0.25F + 0.75F, random.nextFloat() + 0.5F, false);
-            }
-        } else if (random.nextInt(10) == 0) {
-            level.addParticle(ParticleTypes.UNDERWATER, (double)pos.getX() + random.nextDouble(), (double)pos.getY() + random.nextDouble(), (double)pos.getZ() + random.nextDouble(), 0.0F, 0.0F, 0.0F);
-        }
         if (random.nextDouble() <= 0.1) {
             level.addParticle(VWParticles.VERDANT_BIOMES_AMBIENCE, glowX, glowY, glowZ, 3D, 1D, 3D);
         }
@@ -117,7 +97,7 @@ public abstract class VerixiumFluid extends FlowingFluid {
             if (neighborState.is(Blocks.WATER)) {
                 level.setBlock(neighborPos, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
                 level.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, 0.0F, 0.0F, 0.0F);
-                level.playSound(null, pos, SoundEvents.BASALT_BREAK, SoundSource.AMBIENT, 0.2F + level.getRandom().nextFloat() * 0.2F, 0.9F + level.getRandom().nextFloat() * 0.15F);
+                level.playSound(null, pos, SoundEvents.BASALT.breakSound().get(), SoundSource.AMBIENT, 0.2F + level.getRandom().nextFloat() * 0.2F, 0.9F + level.getRandom().nextFloat() * 0.15F);
             } else if (neighborState.is(Blocks.LAVA)) {
                 level.setBlock(neighborPos, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
                 level.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, 0.0F, 0.0F, 0.0F);
@@ -146,9 +126,15 @@ public abstract class VerixiumFluid extends FlowingFluid {
         }
     }
 
-    @Nullable
     @Override
-    public ParticleOptions getDripParticle() { return VWParticles.VERDANT_BIOMES_AMBIENCE; }
+    public ParticleOptions getDripParticle() {
+        return VWParticles.VERDANT_BIOMES_AMBIENCE;
+    }
+
+    @Override
+    protected boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, FluidState other, Direction direction) {
+        return false;
+    }
 
     @Override
     protected boolean canConvertToSource(ServerLevel world) {
@@ -184,7 +170,9 @@ public abstract class VerixiumFluid extends FlowingFluid {
             whoIsThis(livingEntity);
         }
     }
-    public static int setTime(int min,  int sec) {return ((min * (20 * 60)) + (sec * 20));}
+    public static int setTime(int min,  int sec) {
+        return ((min * (20 * 60)) + (sec * 20));
+    }
     private static void whoIsThis(LivingEntity entity) {
         int bossTime;
         int bossAmp;
@@ -258,49 +246,46 @@ public abstract class VerixiumFluid extends FlowingFluid {
     }
 
     @Override
-    protected int getSlopeFindDistance( LevelReader world) { return 3; }
+    protected int getSlopeDistance(LevelReader level, BlockPos pos, int pass, Direction from, BlockState state, SpreadContext context) {
+        return 1;
+    }
+
+    @Override
+    public OptionalDouble dripstoneTransferProbability() {
+        return OptionalDouble.of(0.02);
+    }
+
+    @Override
+    public boolean canEntitySprintInFluid(LivingEntity entity) {
+        return false;
+    }
+
+    @Override
+    protected int getSlopeFindDistance(LevelReader world) {
+        return 2;
+    }
 
     @Override
     protected  BlockState createLegacyBlock( FluidState state) {
         return VWBlocks.VERIXIUM_FLUID.defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state)); }
 
     @Override
-    public int getDropOff( LevelReader world) { return 1; }
-
-    @Override
-    public int getTickDelay( LevelReader world) { return 5; }
-
-    @Override
-    public boolean canBeReplacedWith(final FluidState state, final BlockGetter level, final BlockPos pos, final Fluid other, final Direction direction) {
-        return direction == Direction.DOWN && (!other.isSame(VWFluids.VERIXIUM_FLUID) || !other.isSame(VWFluids.FLOWING_VERIXIUM_FLUID));
+    public int getDropOff(LevelReader world) {
+        return 1;
     }
 
     @Override
-    protected float getExplosionResistance() { return 100.0F; }
-
-    @Override
-    public  Optional<SoundEvent> getPickupSound() { return Optional.of(SoundEvents.BUCKET_FILL); }
-
-    public static class Source extends VerixiumFluid {
-        @Override
-        public int getAmount( FluidState state) { return 8; }
-
-        @Override
-        public boolean isSource( FluidState state) { return true; }
+    public int getTickDelay(LevelReader world) {
+        return 5;
     }
 
-    public static class Flowing extends VerixiumFluid {
-        @Override
-        protected void createFluidStateDefinition(final StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL); }
+    @Override
+    protected float getExplosionResistance() {
+        return 100.0F;
+    }
 
-        @Override
-        public int getAmount(final FluidState fluidState) {
-            return fluidState.getValue(LEVEL);
-        }
-
-        @Override
-        public boolean isSource( FluidState fluidState) { return false; }
+    @Override
+    public  Optional<SoundEvent> getPickupSound() {
+        return Optional.of(SoundEvents.BUCKET_FILL);
     }
 }

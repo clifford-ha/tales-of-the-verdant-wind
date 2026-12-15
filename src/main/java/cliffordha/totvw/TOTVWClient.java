@@ -19,16 +19,15 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.object.boat.BoatModel;
 import net.minecraft.client.particle.FireflyParticle;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
-import net.minecraft.client.renderer.blockentity.ShelfRenderer;
-import net.minecraft.client.renderer.blockentity.StandingSignRenderer;
+import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.client.renderer.entity.BoatRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
@@ -42,7 +41,6 @@ public class TOTVWClient implements ClientModInitializer {
     public void onInitializeClient() {
         FluidRenderingRegistry.register(
                 VWFluids.VERIXIUM_FLUID,
-                VWFluids.FLOWING_VERIXIUM_FLUID,
                 new FluidModel.Unbaked(
                         new Material(Identifier.withDefaultNamespace("block/water_still")),
                         new Material(Identifier.withDefaultNamespace("block/water_flow")),
@@ -85,15 +83,19 @@ public class TOTVWClient implements ClientModInitializer {
         ParticleProviderRegistry.getInstance().register(VWParticles.MIGHT_PARALYZE, MightParalyzeParticle.MightParalyzeParticleProvider::new);
         ParticleProviderRegistry.getInstance().register(VWParticles.EXT_SNOWFLAKE, ExtendedSnowflakeParticle.Provider::new);
 
-        EntityRenderers.register(VWEntities.VERDANT_SPRUCE_BOAT, context -> new BoatRenderer(context, VWModelLayerProvider.VERDANT_SPRUCE_BOAT));
-        EntityRenderers.register(VWEntities.VERDANT_SPRUCE_CHEST_BOAT, context -> new BoatRenderer(context, VWModelLayerProvider.VERDANT_SPRUCE_CHEST_BOAT));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, VWEntities.VERDANT_SPRUCE_BOAT,
+                context -> new BoatRenderer(context, VWModelLayerProvider.VERDANT_SPRUCE_BOAT));
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, VWEntities.VERDANT_SPRUCE_CHEST_BOAT,
+                context -> new BoatRenderer(context, VWModelLayerProvider.VERDANT_SPRUCE_CHEST_BOAT));
 
         ModelLayerRegistry.registerModelLayer(VWModelLayerProvider.VERDANT_SPRUCE_BOAT, BoatModel::createBoatModel);
         ModelLayerRegistry.registerModelLayer(VWModelLayerProvider.VERDANT_SPRUCE_CHEST_BOAT, BoatModel::createChestBoatModel);
 
-        BlockEntityRenderers.register(VWBlockEntityTypes.SIGN, StandingSignRenderer::new);
-        BlockEntityRenderers.register(VWBlockEntityTypes.HANGING_SIGN, HangingSignRenderer::new);
-        BlockEntityRenderers.register(VWBlockEntityTypes.SHELF, ShelfRenderer::new);
+        WritableRegistry<BlockEntityRendererProvider<?, ?>> blockEntityRenderer = (WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+        BlockEntityRenderers.register(blockEntityRenderer, VWBlockEntityTypes.SIGN, StandingSignRenderer::new);
+        BlockEntityRenderers.register(blockEntityRenderer, VWBlockEntityTypes.HANGING_SIGN, HangingSignRenderer::new);
+        BlockEntityRenderers.register(blockEntityRenderer, VWBlockEntityTypes.SHELF, ShelfRenderer::new);
+
         EffectOverlay.register();
         VWTooltips.register();
 

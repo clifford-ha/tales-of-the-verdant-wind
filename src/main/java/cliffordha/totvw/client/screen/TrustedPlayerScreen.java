@@ -107,7 +107,7 @@ public class TrustedPlayerScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int TITLE_COLOR = ARGB.color(1.0f, VWColors.RUNESTONE_TETHER);
         int COLOR_SHADE = ARGB.color(0.4f, 0x001822);
         int COLOR_BG = ARGB.color(1.0f, 0x001822);
@@ -119,6 +119,9 @@ public class TrustedPlayerScreen extends Screen {
 
         int end = Math.min(filtered.size(), scroll + visibleRows());
         int y = listTop;
+
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         for (int i = scroll; i < end; i++) {
             Entry e = filtered.get(i);
@@ -135,7 +138,7 @@ public class TrustedPlayerScreen extends Screen {
             y += ROW_H;
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     private void refresh() {
@@ -143,7 +146,7 @@ public class TrustedPlayerScreen extends Screen {
         filtered = entries.stream()
                 .filter(e -> (e.name() + " " + e.uuid()).toLowerCase(Locale.ROOT).contains(query))
                 .toList();
-        scroll = Mth.clamp(scroll, 0, maxScroll());
+        scroll = Math.clamp(scroll, 0, maxScroll());
     }
 
     @Override
@@ -163,7 +166,7 @@ public class TrustedPlayerScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        scroll = Mth.clamp(scroll - (int) Math.signum(scrollY) * 3, 0, maxScroll());
+        scroll = Math.clamp(scroll - (int) Math.signum(scrollY) * 3, 0, maxScroll());
         return true;
     }
 

@@ -35,7 +35,7 @@ public class BenedictionTriggerParticle extends SingleQuadParticle {
     }
 
     private float getLifetimeProgress(float currentAge) {
-        return Mth.clamp(currentAge / (float)this.lifetime, 0.0F, 1.0F);
+        return Math.clamp(currentAge / (float)this.lifetime, 0.0F, 1.0F);
     }
     
     

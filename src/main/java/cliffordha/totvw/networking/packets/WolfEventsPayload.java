@@ -25,7 +25,7 @@ public record WolfEventsPayload(
 
     public static final StreamCodec<RegistryFriendlyByteBuf, WolfEventsPayload> STREAM_CODEC =
             StreamCodec.composite(
-                    ByteBufCodecs.fromCodec(Codec.INT.listOf()), WolfEventsPayload::integerFlags,
+                    ByteBufCodecs.fromCodecTrusted(Codec.INT.listOf()), WolfEventsPayload::integerFlags,
                     WolfEventsPayload::new
             );
 

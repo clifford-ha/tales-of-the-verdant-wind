@@ -241,9 +241,12 @@ public class VWItems {
                     .fireResistant()
             ));
     public static final Item VERDANT_SPRUCE_BOAT = registerItem("verdant_spruce_boat",
-            properties -> new BoatItem(VWEntities.VERDANT_SPRUCE_BOAT, properties.stacksTo(1)));
+            properties -> new BoatItem(
+                    properties.stacksTo(1).spawns(VWEntities.VERDANT_SPRUCE_BOAT)
+            ));
     public static final Item VERDANT_SPRUCE_CHEST_BOAT = registerItem("verdant_spruce_chest_boat",
-            properties -> new BoatItem(VWEntities.VERDANT_SPRUCE_CHEST_BOAT, properties.stacksTo(1)
+            properties -> new BoatItem(
+                    properties.stacksTo(1).spawns(VWEntities.VERDANT_SPRUCE_CHEST_BOAT)
             ));
     public static final Item VERDANT_SPRUCE_SIGN = registerItem("verdant_spruce_sign",
             properties -> new StandingAndWallBlockItem(VWBlocks.VERDANT_SPRUCE_SIGN, VWBlocks.VERDANT_SPRUCE_WALL_SIGN, Direction.DOWN, properties

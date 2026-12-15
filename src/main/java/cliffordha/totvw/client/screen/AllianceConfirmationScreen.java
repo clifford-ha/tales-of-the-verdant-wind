@@ -58,7 +58,7 @@ public class AllianceConfirmationScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int shade = ARGB.color(0.4f, VWScreen.BACKDROP_RGB);
         int bg = ARGB.color(1.0f, VWColors.GRAY_MUTED);
         graphics.fill(0, 0, this.width, this.height, shade);
@@ -70,7 +70,7 @@ public class AllianceConfirmationScreen extends Screen {
         } else confirm = "Accept " + this.getTitle().getString() + "'s alliance request?";
 
         graphics.text(this.font, confirm, Mth.ceil(this.width * 0.5) - font.width(confirm) / 2, Mth.ceil(this.height * 0.4), COLOR_TEXT, false);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override

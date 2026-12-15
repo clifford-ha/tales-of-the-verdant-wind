@@ -19,6 +19,7 @@ import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -32,12 +33,12 @@ import static cliffordha.totvw.registry.VWBlocks.Util.*;
 
 public class VWBlocks {
 
-    public static final BlockSetType VERDANT_SPRUCE_SET = registerBlockSetType("verdant_spruce", BlockSetType.SPRUCE);
+    public static final BlockSetType VERDANT_SPRUCE_SET = registerBlockSetType("verdant_spruce", BlockSetType.DEFAULT_WOOD);
     public static final WoodType VERDANT_SPRUCE_WOOD_TYPE = registerWoodType("verdant_spruce", WoodType.SPRUCE, VERDANT_SPRUCE_SET);
 
     public final static Block VERIXIUM_DEEPSLATE_ORE = registerBlock("verixium_deepslate_ore",
             properties -> new VerixiumOreBlock(properties
-                    .sound(SoundType.DEEPSLATE)
+                    .sound(BlockSoundSets.DEEPSLATE)
                     .mapColor(MapColor.DEEPSLATE)
                     .requiresCorrectToolForDrops()
                     .lightLevel(_ -> 9)
@@ -47,7 +48,7 @@ public class VWBlocks {
     );
     public final static Block VERIXIUM_STONE_ORE = registerBlock("verixium_stone_ore",
             properties -> new VerixiumOreBlock(properties
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .mapColor(MapColor.STONE)
                     .requiresCorrectToolForDrops()
                     .lightLevel(_ -> 9)
@@ -57,7 +58,7 @@ public class VWBlocks {
     );
     public final static Block VERIXIUM_POWDER_BLOCK = registerBlock("verixium_powder_block",
             properties -> new VerixiumPowderBlock(new ColorRGBA(VWColors.VERDANT_WIND), properties
-                    .sound(SoundType.SAND)
+                    .sound(BlockSoundSets.SAND)
                     .mapColor(MapColor.DIAMOND)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
@@ -69,7 +70,7 @@ public class VWBlocks {
     );
     public static final Block VERIXIUM_FLUID = registerBlock("verixium_fluid",
             (properties) -> new LiquidBlock(VWFluids.VERIXIUM_FLUID, properties
-                    .mapColor(DyeColor.CYAN)
+                    .mapColor(MapColor.COLOR_CYAN)
                     .lightLevel(_ -> 14)
                     .noLootTable()
                     .liquid()
@@ -252,7 +253,7 @@ public class VWBlocks {
     public final static Block LODESTONE_WIND_CORE = registerBlock("lodestone_wind_core",
             properties -> new LodestoneWindCoreBlock(properties
                     .strength(50.0f, 100.0f)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .mapColor(MapColor.STONE)
                     .pushReaction(PushReaction.IMMOVEABLE)
                     .lightLevel((state) -> state.getValue(LodestoneWindCoreBlock.ACTIVE) ? 15 : 0)
@@ -270,7 +271,7 @@ public class VWBlocks {
     );
     public static final Block FARMLAND_PLACER = registerBlock("farmland_placer",
             properties -> new FarmlandPlacerBlock(properties
-                    .sound(SoundType.GRASS)
+                    .sound(BlockSoundSets.GRASS)
                     .mapColor(MapColor.DIRT)
                     .strength(1.0f, 1.0f)
             ),
@@ -303,10 +304,10 @@ public class VWBlocks {
     
     public static class Util {
         public static BlockSetType registerBlockSetType(String name, BlockSetType blockSetType) {
-            return BlockSetTypeBuilder.copyOf(blockSetType).register(TOTVW.registerID(name));
+            return BlockSetTypeBuilder.copyOf(blockSetType).build();
         }
         public static WoodType registerWoodType(String name, WoodType woodType, BlockSetType blockSetType) {
-            return WoodTypeBuilder.copyOf(woodType).register(TOTVW.registerID(name), blockSetType);
+            return WoodTypeBuilder.copyOf(woodType).build(TOTVW.registerID(name), blockSetType);
         }
 
         public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean registerBlock, Component... tooltips) {

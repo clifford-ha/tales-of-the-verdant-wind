@@ -4,8 +4,8 @@ import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.registry.VWColors;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -48,7 +48,7 @@ public class EffectHandbookScreen extends ScrollableTextScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         Identifier ICON;
         int color;
         if (effect == 0) {
@@ -74,7 +74,7 @@ public class EffectHandbookScreen extends ScrollableTextScreen {
         int xpos = Mth.ceil(this.width * 0.5) - Mth.ceil(finalized * 0.5);
         int ypos = Mth.ceil(this.height * 0.5) - finalized / 2;
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 ICON,
                 xpos, ypos,
                 0.0F, 0.0F,
@@ -89,12 +89,12 @@ public class EffectHandbookScreen extends ScrollableTextScreen {
         graphics.fillGradient(0, 0, this.width, this.height, 0x00000000, ARGB.color(FADE, color));
 
         if (!Minecraft.getInstance().hasShiftDown()) {
-            super.extractRenderState(graphics, mouseX, mouseY, a);
+            super.extractRenderState(graphics);
 
         } else {
             if (effect == 4 && random.nextFloat() < 0.13f) return;
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     ICON,
                     xpos, ypos,
                     0.0F, 0.0F,

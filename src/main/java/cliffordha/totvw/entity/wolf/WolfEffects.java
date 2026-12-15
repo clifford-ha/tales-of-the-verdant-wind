@@ -160,7 +160,7 @@ public class WolfEffects {
         }
         if (enchantment.hasMight()) {
             int ACTIVE_MIGHT = enchantment.getMight();
-            addOrStackEffect(wolf, MobEffects.ABSORPTION, 3, 30, 0, false);
+            addOrStackEffect(wolf, MobEffects.ABSORPTION, 3, 15, 0, false);
 
             if (ACTIVE_MIGHT >= 3) {
                 boolean checkHealth = victimHealth > 3 && victimHealth <= victimMaxHealth * 0.6f;

@@ -12,14 +12,13 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -96,7 +95,7 @@ public class TetherScreen extends Screen {
         filtered = entries.stream()
                 .filter(e -> (!onlyListed || listed.contains(e.id())) && e.search().contains(query))
                 .toList();
-        scroll = Mth.clamp(scroll, 0, maxScroll());
+        scroll = Math.clamp(scroll, 0, maxScroll());
     }
 
     private int visibleRows() {
@@ -186,7 +185,7 @@ public class TetherScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int TITLE_COLOR = ARGB.color(1.0f, VWColors.RUNESTONE_TETHER);
         int COLOR_SHADE = ARGB.color(0.4f, 0x001822);
         int COLOR_BG = ARGB.color(1.0f, 0x001822);
@@ -197,7 +196,7 @@ public class TetherScreen extends Screen {
         int imgX = rescale(ICON_TEX_W, 0.2);
         int imgY = rescale(ICON_TEX_H, 0.2);
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 ICON,
                 getCenter(this.width, imgX), getCenter(this.height, imgY),
                 0.0F, 0.0F,
@@ -212,6 +211,9 @@ public class TetherScreen extends Screen {
         Set<String> listed = new HashSet<>(blacklist());
         int end = Math.min(filtered.size(), scroll + visibleRows());
         int y = listTop;
+
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
 
         for (int i = scroll; i < end; i++) {
             Entry e = filtered.get(i);
@@ -238,7 +240,7 @@ public class TetherScreen extends Screen {
                     listLeft, listBottom + 8, 0xFFAAAAAA, false);
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
     public void update() {
         ClientPlayNetworking.send(new TetherDataPayload(wolfId,
@@ -266,7 +268,7 @@ public class TetherScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        scroll = Mth.clamp(scroll - (int) Math.signum(scrollY) * 3, 0, maxScroll());
+        scroll = Math.clamp(scroll - (int) Math.signum(scrollY) * 3, 0, maxScroll());
         return true;
     }
 

@@ -71,11 +71,11 @@ public abstract class ScrollableTextScreen extends VWScreen {
         int keepScroll = this.scroll;
         this.content = next;
         buildLines();
-        this.scroll = Mth.clamp(keepScroll, 0, this.maxScroll);
+        this.scroll = Math.clamp(keepScroll, 0, this.maxScroll);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         drawBackdrop(graphics);
 
         int x = this.leftPos;
@@ -92,6 +92,6 @@ public abstract class ScrollableTextScreen extends VWScreen {
         }
 
         drawScrollbar(graphics);
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 }

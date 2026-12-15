@@ -20,7 +20,7 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> builder.persistent(HavocData.CODEC)
-                        .syncWith(ByteBufCodecs.fromCodec(HavocData.CODEC), AttachmentSyncPredicate.all())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(HavocData.CODEC), AttachmentSyncPredicate.all())
                         .initializer(() -> HavocData.NONE)
         );
     }
@@ -28,7 +28,7 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> builder.persistent(Runestone.CODEC)
-                        .syncWith(ByteBufCodecs.fromCodec(Runestone.CODEC), AttachmentSyncPredicate.all())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(Runestone.CODEC), AttachmentSyncPredicate.all())
                         .initializer(() -> Runestone.EMPTY)
         );
     }
@@ -40,7 +40,7 @@ public class AttachmentUtil {
                 TOTVW.registerID(name),
                 builder -> {
                     builder.persistent(NameHolder.CODEC.listOf())
-                            .syncWith(ByteBufCodecs.fromCodec(NameHolder.CODEC.listOf()), AttachmentSyncPredicate.all())
+                            .syncWith(ByteBufCodecs.fromCodecTrusted(NameHolder.CODEC.listOf()), AttachmentSyncPredicate.all())
                             .initializer(ArrayList::new);
                     if (copyOnDeath) builder.copyOnDeath();
                 }
@@ -51,7 +51,7 @@ public class AttachmentUtil {
                 TOTVW.registerID(name),
                 builder -> {
                     builder.persistent(CompoundTag.CODEC.listOf())
-                            .syncWith(ByteBufCodecs.fromCodec(CompoundTag.CODEC.listOf()), AttachmentSyncPredicate.all())
+                            .syncWith(ByteBufCodecs.fromCodecTrusted(CompoundTag.CODEC.listOf()), AttachmentSyncPredicate.all())
                             .initializer(ArrayList::new);
                     if (copyOnDeath) builder.copyOnDeath();
                 }
@@ -61,7 +61,7 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> builder.persistent(Codec.STRING.listOf())
-                        .syncWith(ByteBufCodecs.fromCodec(Codec.STRING.listOf()), AttachmentSyncPredicate.all())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(Codec.STRING.listOf()), AttachmentSyncPredicate.all())
                         .initializer(ArrayList::new)
         );
     }
@@ -73,7 +73,7 @@ public class AttachmentUtil {
                 TOTVW.registerID(name),
                 builder -> {
                     builder.persistent(UUIDUtil.CODEC)
-                            .syncWith(ByteBufCodecs.fromCodec(UUIDUtil.CODEC), AttachmentSyncPredicate.all())
+                            .syncWith(ByteBufCodecs.fromCodecTrusted(UUIDUtil.CODEC), AttachmentSyncPredicate.all())
                             .initializer(() -> EMPTY_UUID);
                     if (copyOnDeath) builder.copyOnDeath();
                 }
@@ -83,7 +83,7 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> builder.persistent(ReturnPointData.CODEC)
-                        .syncWith(ByteBufCodecs.fromCodec(ReturnPointData.CODEC), AttachmentSyncPredicate.all())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(ReturnPointData.CODEC), AttachmentSyncPredicate.all())
                         .initializer(() -> ReturnPointData.DEFAULT)
         );
     }
@@ -119,7 +119,7 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> builder.persistent(ArmorData.CODEC.listOf())
-                        .syncWith(ByteBufCodecs.fromCodec(ArmorData.CODEC.listOf()), AttachmentSyncPredicate.all())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(ArmorData.CODEC.listOf()), AttachmentSyncPredicate.all())
                         .initializer(ArrayList::new)
         );
     }
@@ -128,7 +128,7 @@ public class AttachmentUtil {
                 TOTVW.registerID(name),
                 builder -> {
                     builder.persistent(ArmorData.CODEC)
-                            .syncWith(ByteBufCodecs.fromCodec(ArmorData.CODEC), AttachmentSyncPredicate.all())
+                            .syncWith(ByteBufCodecs.fromCodecTrusted(ArmorData.CODEC), AttachmentSyncPredicate.all())
                             .initializer(() -> ArmorData.NONE);
                 }
         );
@@ -137,7 +137,7 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> builder.persistent(TetherData.CODEC)
-                        .syncWith(ByteBufCodecs.fromCodec(TetherData.CODEC), AttachmentSyncPredicate.all())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(TetherData.CODEC), AttachmentSyncPredicate.all())
                         .initializer(() -> TetherData.EMPTY)
         );
     }
@@ -145,7 +145,7 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> builder.persistent(WolfFragmentData.CODEC)
-                        .syncWith(ByteBufCodecs.fromCodec(WolfFragmentData.CODEC), AttachmentSyncPredicate.all())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(WolfFragmentData.CODEC), AttachmentSyncPredicate.all())
                         .initializer(() -> WolfFragmentData.EMPTY)
         );
     }

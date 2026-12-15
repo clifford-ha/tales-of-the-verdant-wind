@@ -29,7 +29,7 @@ public final class EffectOverlay {
     private static int getWidth() {return Minecraft.getInstance().getWindow().getGuiScaledWidth();}
     private static int getHeight() {return Minecraft.getInstance().getWindow().getGuiScaledHeight();}
 
-    private static void paralyzeOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private static void paralyzeOverlay(GuiGraphicsExtractor graphics) {
         if (overlaysDisabled()) return;
         if (player() == null) return;
         if (notSurvival()) return;
@@ -39,7 +39,7 @@ public final class EffectOverlay {
         }
     }
 
-    private static void bloodlustOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private static void bloodlustOverlay(GuiGraphicsExtractor graphics) {
         if (!allowBloodlustOverlay()) return;
         if (player() == null) return;
         if (notSurvival()) return;
