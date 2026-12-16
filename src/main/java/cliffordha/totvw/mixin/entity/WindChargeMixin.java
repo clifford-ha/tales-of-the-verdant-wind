@@ -1,4 +1,4 @@
-package cliffordha.totvw.mixin;
+package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.enchantment.ArcticWindsEffect;
 import cliffordha.totvw.registry.attachments.VWAttachment;

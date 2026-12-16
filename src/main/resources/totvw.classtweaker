@@ -1,7 +1,6 @@
 classTweaker  v1  official
 accessible class net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
 accessible method net/minecraft/world/level/block/entity/BlockEntityType <init> (Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
-accessible method net/minecraft/client/renderer/blockentity/BlockEntityRenderers register (Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/client/renderer/blockentity/BlockEntityRendererProvider;)V
 accessible method net/minecraft/world/entity/animal/wolf/Wolf setCollarColor (Lnet/minecraft/world/item/DyeColor;)V
 accessible method net/minecraft/world/entity/animal/wolf/Wolf canArmorAbsorb (Lnet/minecraft/world/damagesource/DamageSource;)Z
 accessible method net/minecraft/world/entity/LivingEntity actuallyHurt (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V
@@ -19,6 +18,8 @@ accessible method net/minecraft/world/entity/TamableAnimal teleportToAroundBlock
 
 accessible method net/minecraft/world/entity/ai/behavior/VillagerGoalPackages validateBedPoi (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)Z
 accessible method net/minecraft/world/item/trading/VillagerTrade <init> (Lnet/minecraft/world/item/trading/TradeCost;Ljava/util/Optional;Lnet/minecraft/world/item/ItemStackTemplate;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;)V
+
+accessible field net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity litTimeRemaining I
 
 
 

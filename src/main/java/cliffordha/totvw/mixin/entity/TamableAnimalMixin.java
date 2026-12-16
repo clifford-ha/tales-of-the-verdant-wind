@@ -1,4 +1,4 @@
-package cliffordha.totvw.mixin;
+package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
 import net.minecraft.world.entity.TamableAnimal;

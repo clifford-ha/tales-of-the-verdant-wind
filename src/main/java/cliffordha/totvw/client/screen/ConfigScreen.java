@@ -20,6 +20,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
@@ -175,13 +177,19 @@ public class ConfigScreen extends Screen {
 
         int end = Math.min(entries.size(), scroll + visibleRows());
 
+        int y = listTop;
         if (listShown == ListShown.INFO) {
             int centerX = (contentLeft + contentRight) / 2;
-            int y = listTop;
             for (int i = scroll; i < end; i++) {
                 ConfigScreen.Entry e = entries.get(i);
                 if (!(e instanceof ConfigScreen.Header)) {
-                    graphics.text(this.font, e.label(), centerX - font.width(e.label()) / 2, y, 0xFFFFFFFF, false);
+                    int color = ARGB.color(1.0f, VWColors.DEFAULT);
+                    if (e.label().startsWith("—— B")) {
+                        color = ARGB.color(1.0f, VWColors.VERDANT_WIND);
+                    } else if (e.label().startsWith("——")) {
+                        color = ARGB.color(1.0f, 0xFF975C);
+                    }
+                    graphics.text(this.font, e.label(), centerX - font.width(e.label()) / 2, y, color, false);
                 }
                 y += 12;
             }
@@ -190,7 +198,6 @@ public class ConfigScreen extends Screen {
         }
 
         int hovered = rowAt(graphics.mouseX(), graphics.mouseY());
-        int y = listTop;
         for (int i = scroll; i < end; i++) {
             ConfigScreen.Entry e = entries.get(i);
             int textY = y + (ROW_H - this.font.lineHeight) / 2;
@@ -391,12 +398,25 @@ public class ConfigScreen extends Screen {
                     () -> c.LOG_WINDCORE_ENTITY_EVENT, v -> c.LOG_WINDCORE_ENTITY_EVENT = v));
 
         } else {
-            entries.add(new ConfigScreen.Header("INFORMATION"));
-
-            entries.add(new DescEntry("Version: " + TOTVW.VERSION, ""));
             entries.add(new DescEntry("", ""));
             entries.add(new DescEntry("All Rights Reserved", ""));
             entries.add(new DescEntry("Copyright (C) 2026 Clifford HA", ""));
+
+            entries.add(new DescEntry("", ""));
+
+            LocalDate date = LocalDate.now();
+            Month month = date.getMonth();
+            switch (month) {
+                case JANUARY -> entries.add(new DescEntry("—— Happy New Year! ——", ""));
+                case FEBRUARY -> entries.add(new DescEntry("—— Happy Valentine's! ——", ""));
+                case MARCH -> entries.add(new DescEntry("—— Spookiest Month Ever! ——", ""));
+                case DECEMBER -> entries.add(new DescEntry("—— Happy Holidays! ——", ""));
+                case NOVEMBER -> entries.add(new DescEntry("—— Birth of the Verdant Wind ——", ""));
+                default -> {
+
+                }
+            }
+            entries.add(new DescEntry("Version: " + TOTVW.VERSION, ""));
         }
         scroll = Math.clamp(scroll, 0, maxScroll());
     }

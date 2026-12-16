@@ -5,12 +5,12 @@ import cliffordha.totvw.entity.WolfBenedictionHelper;
 import cliffordha.totvw.registry.attachments.NameHolder;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.Vec3i;
@@ -43,9 +43,7 @@ public class VWCommands {
                     .then(Commands.literal("query")
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         List<NameHolder> data = PlayerAttachment.getTrustedPlayers(player);
                         if (!data.isEmpty()) {
@@ -68,14 +66,13 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("trust_data")
                     .then(Commands.literal("remove")
-                    .then(Commands.argument("index", IntegerArgumentType.integer(1))
+                    .then(Commands.argument("index", IntegerArgument.integer(1))
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
-                        int index = IntegerArgumentType.getInteger(context, "index");
+
+                        int index = IntegerArgument.getInteger(context, "index");
                         List<NameHolder> data = new ArrayList<>(PlayerAttachment.getTrustedPlayers(player));
 
                         if (!data.isEmpty()) {
@@ -102,9 +99,7 @@ public class VWCommands {
                     .then(Commands.literal("all")
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         int data = PlayerAttachment.getTrustedPlayers(player).size();
                         if (data > 0) {
@@ -124,9 +119,7 @@ public class VWCommands {
                     .then(Commands.literal("removeAggressorList")
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         ServerLevel level = player.level();
                         List<Wolf> wolves = level.getEntities(
@@ -152,9 +145,7 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("enchantments_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_ENCHANTMENTS_HANDBOOK, 0);
                         if (getStat < 1) {
                             giveOrDropHandbook(player, 0);
@@ -172,9 +163,7 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("effects_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_EFFECTS_HANDBOOK, 0);
                         if (getStat < 1) {
                             giveOrDropHandbook(player, 1);
@@ -192,9 +181,7 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("items_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_ITEMS_HANDBOOK, 0);
                         if (getStat < 1) {
@@ -213,9 +200,7 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("features_handbook").executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         int getStat = player.getAttachedOrElse(PlayerAttachment.RECEIVED_FEATURES_HANDBOOK, 0);
                         if (getStat < 1) {
@@ -258,9 +243,7 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("tame_nearby_wolves").executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         ServerLevel level = player.level();
 
@@ -310,9 +293,7 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw-saveFile")
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         ServerLevel level = player.level();
                         List<Wolf> wolves = level.getEntities(EntityTypes.WOLF,
@@ -333,9 +314,7 @@ public class VWCommands {
             dispatcher.register(Commands.literal("totvw-loadFile")
                     .executes(context -> {
                         ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            return failed(context);
-                        }
+                        if (player == null) return failed(context);
 
                         ServerLevel level = player.level();
                         WolfBenedictionHelper.loadWolfFilesIfPresent(player, level);
@@ -485,7 +464,7 @@ public class VWCommands {
         return finalPlaced;
     }
 
-    private static ServerPlayer getPlayer(CommandContext<CommandSourceStack> context) {
+    static ServerPlayer getPlayer(CommandContext<CommandSourceStack> context) {
         ServerPlayer player;
         try {
             player = context.getSource().getPlayerOrException();
@@ -495,7 +474,7 @@ public class VWCommands {
         }
         return player;
     }
-    private static ServerPlayer getPlayer(CommandSourceStack source) {
+    static ServerPlayer getPlayer(CommandSourceStack source) {
         ServerPlayer player;
         try {
             player = source.getPlayerOrException();
@@ -505,19 +484,19 @@ public class VWCommands {
         }
         return player;
     }
-    private static void handbookCopy(CommandContext<CommandSourceStack> c) {
+    static void handbookCopy(CommandContext<CommandSourceStack> c) {
         sendSuccess(c, false, "You can request another copy after your next respawn.");
     }
-    private static void sendSuccess(CommandContext<CommandSourceStack> c, boolean broadcast, String msg) {
+    static void sendSuccess(CommandContext<CommandSourceStack> c, boolean broadcast, String msg) {
         c.getSource().sendSuccess(() -> Component.literal(msg), broadcast);
     }
-    private static void sendSuccess(CommandSourceStack s, boolean broadcast, String msg) {
+    static void sendSuccess(CommandSourceStack s, boolean broadcast, String msg) {
         s.sendSuccess(() -> Component.literal(msg), broadcast);
     }
-    private static void sendFail(CommandContext<CommandSourceStack> c, String msg) {
+    static void sendFail(CommandContext<CommandSourceStack> c, String msg) {
         c.getSource().sendFailure(Component.literal(msg));
     }
-    private static void sendFail(CommandContext<CommandSourceStack> c, int color, String msg) {
+    static void sendFail(CommandContext<CommandSourceStack> c, int color, String msg) {
         c.getSource().sendFailure(Component.literal(msg).withColor(color));
     }
     static int failed(CommandContext<CommandSourceStack> c) {

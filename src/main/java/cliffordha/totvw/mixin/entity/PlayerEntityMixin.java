@@ -1,4 +1,4 @@
-package cliffordha.totvw.mixin;
+package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.entity.skills.RunestoneEffects;
 import cliffordha.totvw.registry.*;

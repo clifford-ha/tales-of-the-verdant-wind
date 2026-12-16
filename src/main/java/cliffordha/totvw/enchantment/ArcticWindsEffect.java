@@ -11,19 +11,25 @@ import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -146,12 +152,26 @@ public class ArcticWindsEffect {
             setFlashFreeze(wolf, -1);
         }
     }
+    public static void breakIceBlocks(Wolf wolf, BlockPos pos, int steps) {
+        if (steps >= 3) return;
+        if (!(wolf.level() instanceof ServerLevel level)) return;
+        level.destroyBlock(pos, false);
+        steps++;
+        for (Direction direction : Direction.values()) {
+            if (random.nextFloat() < 0.07f) continue;
+            if (direction == Direction.DOWN) continue;
+            BlockPos relativePos = pos.relative(direction);
+            if (level.getBlockState(relativePos).is(BlockTags.ICE)) {
+                breakIceBlocks(wolf, relativePos, steps);
+            }
+        }
+    }
     private static void applyEnvironmentEffects(Wolf wolf, ServerLevel level) {
-        int extra = VWEnchantments.getArcticWinds(wolf);
+        int enchantmentLVL = VWEnchantments.getArcticWinds(wolf);
         List<Wolf> wolves = level.getEntitiesOfClass(Wolf.class,
                 scanArea(wolf, 8),
                 test -> VWEnchantments.getArcticWinds(test) > 0);
-        sendParticles(ParticleTypes.SNOWFLAKE, level, wolf.blockPosition(), Math.clamp(25 - (wolves.size() * 2L), 4, 24) + extra, 8.0 + extra, -5.0f);
+        sendParticles(ParticleTypes.SNOWFLAKE, level, wolf.blockPosition(), Math.clamp(25 - (wolves.size() * 2L), 4, 24) + enchantmentLVL, 8.0 + enchantmentLVL, -5.0f);
     }
 
     public static boolean negateFireDamageForOwner(Player owner, ServerLevel level, DamageSource source, float dmg) {

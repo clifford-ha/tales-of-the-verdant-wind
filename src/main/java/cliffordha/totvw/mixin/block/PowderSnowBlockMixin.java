@@ -1,4 +1,4 @@
-package cliffordha.totvw.mixin;
+package cliffordha.totvw.mixin.block;
 
 import cliffordha.totvw.registry.VWEnchantments;
 import net.minecraft.core.BlockPos;

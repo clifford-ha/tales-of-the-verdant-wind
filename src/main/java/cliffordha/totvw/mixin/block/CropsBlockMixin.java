@@ -1,4 +1,4 @@
-package cliffordha.totvw.mixin;
+package cliffordha.totvw.mixin.block;
 
 import cliffordha.totvw.item.custom.EfflorescenceRunestonePlate;
 import cliffordha.totvw.registry.attachments.Runestone;

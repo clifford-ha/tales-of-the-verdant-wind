@@ -1,4 +1,4 @@
-package cliffordha.totvw.mixin;
+package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.entity.WolfBenedictionHelper;

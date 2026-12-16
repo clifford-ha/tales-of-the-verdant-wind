@@ -3,17 +3,19 @@
   "package": "cliffordha.totvw.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "BerryBushBlockMixin",
-    "CropsBlockMixin",
-    "IronGolemEntityMixin",
+    "AbstractFurnaceMixin",
     "ItemsMixin",
-    "LivingEntityMixin",
-    "PlayerEntityMixin",
-    "PowderSnowBlockMixin",
-    "TamableAnimalMixin",
-    "VillagerEntityMixin",
-    "WindChargeMixin",
-    "WolfEntityMixin"
+    "block.BerryBushBlockMixin",
+    "block.BrittleIceBlockMixin",
+    "block.CropsBlockMixin",
+    "block.PowderSnowBlockMixin",
+    "entity.IronGolemEntityMixin",
+    "entity.LivingEntityMixin",
+    "entity.PlayerEntityMixin",
+    "entity.TamableAnimalMixin",
+    "entity.VillagerEntityMixin",
+    "entity.WindChargeMixin",
+    "entity.WolfEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

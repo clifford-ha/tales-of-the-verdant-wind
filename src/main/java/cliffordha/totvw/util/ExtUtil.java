@@ -83,6 +83,11 @@ public class ExtUtil {
             }
         }
     }
+    public static void sendParticles(ParticleOptions type, ServerLevel level, BlockPos pos, int count) {
+        for (int i = 0; i < count; i++) {
+            level.sendParticles(type, pos.getX(), pos.getY(), pos.getZ(), 1, 0, 0, 0, 0);
+        }
+    }
     public static void sendParticles(ParticleOptions type, ServerLevel level, BlockPos pos, int count, double deviation, float yDist) {
         for (int i = 0; i < count; i++) {
             level.sendParticles(type, pos.getX(), pos.getY(), pos.getZ(), 1, deviation, yDist, deviation, 0);
@@ -214,11 +219,7 @@ public class ExtUtil {
         }
     }
     public static void addOrStackEffect(LivingEntity entity, Holder<MobEffect> effect, int sec, int maxSec, int amp, boolean durationOnly) {
-        if (durationOnly) {
-            addOrStackEffect(entity, effect, sec, maxSec, amp, amp, true);
-        } else {
-            addOrStackEffect(entity, effect, sec, amp);
-        }
+        addOrStackEffect(entity, effect, sec, maxSec, amp, durationOnly ? amp : 4, durationOnly);
     }
     public static void addOrStackEffect(LivingEntity entity, Holder<MobEffect> effect, int sec, int maxSec, int amp, int maxAmp, boolean durationOnly) {
         MobEffectInstance existing = entity.getEffect(effect);

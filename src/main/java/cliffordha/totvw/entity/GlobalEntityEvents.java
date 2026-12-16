@@ -34,9 +34,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -219,6 +221,12 @@ public class GlobalEntityEvents {
             boolean isPeer = attacker instanceof Wolf peer && wolf.getOwner() == peer.getOwner();
             boolean isAccidentalDMG = wolf.getOwner() instanceof LivingEntity owner && attacker instanceof LivingEntity mob && owner == mob;
             boolean fromFireOrIce = source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_FREEZING);
+            boolean isInsideBlock = source.is(DamageTypes.IN_WALL) && VWEnchantments.getArcticWinds(wolf) > 0;
+
+            if (isInsideBlock && wolf.level().getBlockState(wolf.blockPosition()).is(BlockTags.ICE)) {
+                ArcticWindsEffect.breakIceBlocks(wolf, wolf.blockPosition(), 0);
+                return false;
+            }
 
             if (isPeer || isAccidentalDMG) {
                 return false;

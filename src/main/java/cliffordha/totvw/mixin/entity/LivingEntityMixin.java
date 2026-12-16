@@ -1,4 +1,4 @@
-package cliffordha.totvw.mixin;
+package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.entity.LivingEntityTickMixin;
 import net.minecraft.server.level.ServerLevel;

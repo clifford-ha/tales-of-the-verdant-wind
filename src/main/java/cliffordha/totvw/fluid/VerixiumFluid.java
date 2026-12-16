@@ -5,6 +5,8 @@ import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.tag.VWBiomeTags;
 import cliffordha.totvw.util.ExtUtil;
 
+import cliffordha.totvw.util.RK;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.util.Mth;
@@ -17,7 +19,6 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
-import org.jspecify.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
@@ -38,7 +39,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.FogType;
 
 import java.util.Optional;
 import java.util.OptionalDouble;
@@ -48,8 +51,15 @@ import static cliffordha.totvw.util.ExtUtil.*;
 public class VerixiumFluid extends FlowingFluid {
     private static final Direction[] ALL_DIRECTIONS = { Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN, Direction.UP};
 
-    public VerixiumFluid(Properties properties) {
-        super(properties);
+    public VerixiumFluid() {
+        super(
+                Fluid.Properties.of()
+                        .bucketItem(RK.create("verixium_fluid_bucket"))
+                        .drag(0.6f)
+                        .fogType(FogType.ATMOSPHERIC)
+                        .supportsBoats()
+
+        );
     }
 
     @Override
@@ -88,19 +98,16 @@ public class VerixiumFluid extends FlowingFluid {
     protected boolean isRandomlyTicking() {return true;}
 
     private static void convertToDeepslate(ServerLevel level, BlockPos pos) {
-        double xx = pos.getX();
-        double yy = (double)pos.getY() + (double)1.0F;
-        double zz = pos.getZ();
         for (Direction direction : ALL_DIRECTIONS) {
             BlockPos neighborPos = pos.relative(direction);
             BlockState neighborState = level.getBlockState(neighborPos);
             if (neighborState.is(Blocks.WATER)) {
+                sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DEEPSLATE.defaultBlockState()), level, pos, 6);
                 level.setBlock(neighborPos, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
-                level.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, 0.0F, 0.0F, 0.0F);
-                level.playSound(null, pos, SoundEvents.BASALT.breakSound().get(), SoundSource.AMBIENT, 0.2F + level.getRandom().nextFloat() * 0.2F, 0.9F + level.getRandom().nextFloat() * 0.15F);
+                level.playSound(null, pos, SoundEvents.DEEPSLATE.breakSound().get(), SoundSource.AMBIENT, 0.2F + level.getRandom().nextFloat() * 0.2F, 0.9F + level.getRandom().nextFloat() * 0.15F);
             } else if (neighborState.is(Blocks.LAVA)) {
+                sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DEEPSLATE.defaultBlockState()), level, pos, 6);
                 level.setBlock(neighborPos, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
-                level.addParticle(ParticleTypes.LARGE_SMOKE, xx, yy, zz, 0.0F, 0.0F, 0.0F);
                 level.playSound(null, pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.AMBIENT, 0.2F + level.getRandom().nextFloat() * 0.2F, 0.9F + level.getRandom().nextFloat() * 0.15F);
             }
         }
@@ -230,16 +237,16 @@ public class VerixiumFluid extends FlowingFluid {
         boolean inForest = isInBiome(livingEntity, BiomeTags.IS_FOREST);
         boolean inEnd = isDimension(livingEntity, Level.END);
         if (inVerdantBiome) {
-            defaultDuration = setTime(0, 3);
+            defaultDuration = 3;
             defaultAmp = 0;
         } else if (inForest) {
-            defaultDuration = setTime(0, 30);
+            defaultDuration = 30;
             defaultAmp = 0;
         } else if (inEnd) {
-            defaultDuration = setTime(0, 12);
+            defaultDuration = 12;
             defaultAmp = 1;
         } else {
-            defaultDuration = setTime(0, 45);
+            defaultDuration = 45;
             defaultAmp = 2;
         }
         addHiddenEffect(livingEntity, MobEffects.SLOWNESS, defaultDuration, defaultAmp);
@@ -253,6 +260,11 @@ public class VerixiumFluid extends FlowingFluid {
     @Override
     public OptionalDouble dripstoneTransferProbability() {
         return OptionalDouble.of(0.02);
+    }
+
+    @Override
+    protected int getSpreadDelay(Level level, BlockPos pos, FluidState oldFluidState, FluidState newFluidState) {
+        return 2;
     }
 
     @Override
