@@ -11,7 +11,7 @@ import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
-public class VWTagHelpers {
+public class TagHelpers {
     public static TagEntry block(Block block) {
         return TagEntry.element(BuiltInRegistries.BLOCK.getKey(block));
     }

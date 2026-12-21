@@ -4,7 +4,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
@@ -47,10 +46,10 @@ public class BenedictionTriggerParticle extends SingleQuadParticle {
         }
     }
 
-    public static class BenedictionParticleProvider implements ParticleProvider<SimpleParticleType> {
+    public static class Provider implements ParticleProvider<SimpleParticleType> {
         protected SpriteSet sprite;
 
-        public BenedictionParticleProvider(SpriteSet sprite) {
+        public Provider(SpriteSet sprite) {
             this.sprite = sprite;
         }
 

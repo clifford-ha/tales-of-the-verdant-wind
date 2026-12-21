@@ -10,7 +10,7 @@ import net.minecraft.world.item.trading.VillagerTrade;
 
 import java.util.concurrent.CompletableFuture;
 
-import static cliffordha.totvw.tag.VWTagHelpers.trade;
+import static cliffordha.totvw.tag.TagHelpers.trade;
 
 public class VWVillagerTradeTags extends FabricTagsProvider<VillagerTrade> {
     public VWVillagerTradeTags(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {

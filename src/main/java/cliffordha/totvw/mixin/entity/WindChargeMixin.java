@@ -2,7 +2,8 @@ package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.enchantment.ArcticWindsEffect;
 import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.StateGetter;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -37,7 +38,7 @@ public class WindChargeMixin {
 
                     List<Monster> monsters = level.getEntitiesOfClass(
                             Monster.class,
-                            ExtUtil.scanArea(entity, 3),
+                            StateGetter.scanArea(entity, 3),
                             test -> test.getAttachedOrElse(VWAttachment.PRESSURE_DIFFERENCE, 0) > 0
                     );
                     if (!monsters.isEmpty()) {
@@ -47,11 +48,11 @@ public class WindChargeMixin {
                     }
                 }
             }
-            float chance = ExtUtil.isInBiome(entity, BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS) ? 0.8f : 0.65f;
+            float chance = StateGetter.isInBiome(entity, BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS) ? 0.8f : 0.65f;
             if (arcticAffliction > 0 && random.nextFloat() < chance) {
                 List<LivingEntity> entities = level.getEntitiesOfClass(
                         LivingEntity.class,
-                        ExtUtil.scanArea(entity, 3),
+                        StateGetter.scanArea(entity, 3),
                         test -> ArcticWindsEffect.afflictionStack(test) > 0 || ArcticWindsEffect.frostBoundStack(test) > 0
                 );
                 if (entities.isEmpty()) return;
@@ -59,7 +60,7 @@ public class WindChargeMixin {
                 for (LivingEntity livingEntity : entities) {
                     int current = livingEntity.getAttachedOrElse(VWAttachment.ARCTIC_AFFLICTION, 0);
                     livingEntity.setAttached(VWAttachment.ARCTIC_AFFLICTION, current + 2);
-                    ExtUtil.sendParticles(ParticleTypes.SNOWFLAKE, level, entity.blockPosition(), 12, 2, -10f);
+                    EffectManager.sendParticles(ParticleTypes.SNOWFLAKE, level, entity.blockPosition(), 12, 2, -10f);
                 }
             }
         }
@@ -81,7 +82,7 @@ public class WindChargeMixin {
                 entity.getDeltaMovement().add(0, kickback, 0)
         );
         if (kickback > 0.5) {
-            ExtUtil.sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, entity.blockPosition(), 1, 2.5f);
+            EffectManager.sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, entity.blockPosition(), 1, 2.5f);
         }
     }
 }

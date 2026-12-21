@@ -43,7 +43,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.UUID;
 
 import static cliffordha.totvw.registry.VWEnchantments.*;
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.StateGetter.*;
 
 @Mixin(Wolf.class)
 public abstract class WolfEntityMixin extends LivingEntity {

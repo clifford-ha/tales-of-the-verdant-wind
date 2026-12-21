@@ -1,15 +1,13 @@
 package cliffordha.totvw.item.custom;
 
 import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.MessageSender;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-
-import java.util.List;
 
 public class AttachmentsRemover extends Item {
     public AttachmentsRemover(Properties properties) {
@@ -34,7 +32,7 @@ public class AttachmentsRemover extends Item {
         String empty = "No attachments were removed";
         String one = "1 attachment was removed";
         String many = count + " attachments were removed";
-        ExtUtil.sendToChat(player, true, count > 0 ? (count == 1 ? one: many) : empty);
+        MessageSender.sendToChat(player, true, count > 0 ? (count == 1 ? one: many) : empty);
 
         return super.use(level, player, hand);
     }

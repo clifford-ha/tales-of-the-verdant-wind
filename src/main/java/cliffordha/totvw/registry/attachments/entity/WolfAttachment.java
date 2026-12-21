@@ -1,7 +1,7 @@
 package cliffordha.totvw.registry.attachments.entity;
 
 import cliffordha.totvw.registry.attachments.*;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.MessageSender;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
@@ -110,7 +110,7 @@ public class WolfAttachment {
     }
     public static void removeTrustedPlayer(Wolf wolf, Entity entity, boolean notify) {
         if (notify) {
-            ExtUtil.sendToChat(wolf, false, wolf.getPlainTextName() + " removed " + entity.getPlainTextName() + " from trusted players");
+            MessageSender.sendToChat(wolf, false, wolf.getPlainTextName() + " removed " + entity.getPlainTextName() + " from trusted players");
         }
         removeTrustedPlayer(wolf, entity);
     }

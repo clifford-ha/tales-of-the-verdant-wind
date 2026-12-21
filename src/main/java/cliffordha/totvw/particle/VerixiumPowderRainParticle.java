@@ -8,7 +8,6 @@ import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
@@ -55,10 +54,10 @@ public class VerixiumPowderRainParticle extends SingleQuadParticle {
         }
     }
     
-    public static class VerixiumPowderRainParticleProvider implements ParticleProvider<SimpleParticleType> {
+    public static class Provider implements ParticleProvider<SimpleParticleType> {
         protected SpriteSet sprite;
 
-        public VerixiumPowderRainParticleProvider(SpriteSet sprite) {
+        public Provider(SpriteSet sprite) {
             this.sprite = sprite;
         }
 

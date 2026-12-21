@@ -2,12 +2,15 @@ package cliffordha.totvw.client;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.config.VWConfig;
+import cliffordha.totvw.registry.VWBlocks;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
+import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -15,6 +18,8 @@ import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Player;
 
 public final class EffectOverlay {
+    private static final Identifier WAKING_FOG_OVERLAY = TOTVW.registerID("waking_fog_overlay");
+    private static final Identifier VERIXIUM_FLUID_OVERLAY = TOTVW.registerID("verixium_fluid_overlay");
     private static final Identifier BLOODLUST_OVERLAY = TOTVW.registerID("bloodlust_overlay");
     private static final Identifier PARALYZE_OVERLAY = TOTVW.registerID("paralyze_overlay");
 
@@ -24,6 +29,30 @@ public final class EffectOverlay {
     public static void register() {
         HudElementRegistry.addFirst(BLOODLUST_OVERLAY, EffectOverlay::bloodlustOverlay);
         HudElementRegistry.attachElementAfter(BLOODLUST_OVERLAY, PARALYZE_OVERLAY, EffectOverlay::paralyzeOverlay);
+        HudElementRegistry.attachElementAfter(PARALYZE_OVERLAY, WAKING_FOG_OVERLAY, EffectOverlay::wakingFogOverlay);
+        HudElementRegistry.attachElementAfter(WAKING_FOG_OVERLAY, VERIXIUM_FLUID_OVERLAY, EffectOverlay::verixiumFluidOverlay);
+    }
+
+    private static void wakingFogOverlay(GuiGraphicsExtractor graphics) {
+        if (level() == null || player() == null) return;
+        float strength = player().getAttachedOrElse(PlayerAttachment.WAKING_FOG_STRENGTH, 0.0f);
+        if (strength > 0) {
+            graphics.fill(
+                    0, 0,
+                    getWidth(), getHeight(),
+                    ARGB.color(strength, 0xF2F8F7)
+            );
+        }
+    }
+
+    private static void verixiumFluidOverlay(GuiGraphicsExtractor graphics) {
+        if (level() == null || player() == null) return;
+
+        BlockPos pos = Minecraft.getInstance().gameRenderer.mainCamera().blockPosition();
+        if (level().getBlockState(pos).is(VWBlocks.VERIXIUM_FLUID)) {
+            graphics.fill(0, 0, getWidth(), getHeight(), ARGB.color(0.4f, VWColors.VERDANT_WIND));
+            graphics.blurBeforeThisStratum();
+        }
     }
 
     private static int getWidth() {return Minecraft.getInstance().getWindow().getGuiScaledWidth();}
@@ -82,6 +111,13 @@ public final class EffectOverlay {
     }
     private static Player player() {
         return Minecraft.getInstance().player;
+    }
+    private static ClientLevel level() {
+        try {
+            return Minecraft.getInstance().level;
+        } catch (Exception e) {
+            return null;
+        }
     }
     private static boolean notSurvival() {
         return player().isCreative() || player().isSpectator();

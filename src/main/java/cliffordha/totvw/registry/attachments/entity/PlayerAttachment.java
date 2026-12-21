@@ -50,6 +50,8 @@ public class PlayerAttachment {
 
     public static final AttachmentType<Integer> EXPLOSION_RES = registerInt(P + "explosion_resistance_points");
 
+    public static final AttachmentType<Float> WAKING_FOG_STRENGTH = registerFloat("waking_fog_strength", false);
+
     public static @Nullable ItemStack getEquipments(Player player, EquipmentSlot slot) {
         List<ArmorData> armors = player.getAttachedOrElse(EQUIPMENTS, new ArrayList<>());
         if (armors.isEmpty()) return null;

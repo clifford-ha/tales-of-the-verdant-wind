@@ -2,6 +2,8 @@ package cliffordha.totvw.block.custom;
 
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.datagen.VWDamageTypes;
+import cliffordha.totvw.registry.attachments.WakingFog;
+import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.TextPopup;
 import cliffordha.totvw.enchantment.ArcticWindsEffect;
 import cliffordha.totvw.registry.*;
@@ -74,7 +76,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static cliffordha.totvw.registry.VWEnchantments.entityEnchantmentLVL;
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.EffectManager.*;
+import static cliffordha.totvw.util.MessageSender.*;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class LodestoneWindCoreBlock extends Block {
     public static final MapCodec<LodestoneWindCoreBlock> CODEC = MapCodec.unit(() -> new LodestoneWindCoreBlock(Properties.of()));
@@ -735,13 +739,20 @@ public class LodestoneWindCoreBlock extends Block {
     }
 
     private static void showRemainingEnergy(ServerLevel level, BlockPos pos) {
-        AABB test = scanner(pos, 3);
-        List<Player> players = level.getEntitiesOfClass(Player.class, test, Entity::isCrouching);
-        if (players.isEmpty()) return;
+        AABB test = scanner(pos, 12);
+        List<Player> players = level.getEntitiesOfClass(Player.class, test);
+
         for (Player player : players) {
-            BlockState state = level.getBlockState(pos);
-            int color = getIndicatorColor(state);
-            sendToChat(player, color, true, "Lodestone Wind Core: " + level.getBlockState(pos).getValue(WIND_ENERGY) + " energy remaining.");
+            if (player.isCrouching() && player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()) < 7) {
+                BlockState state = level.getBlockState(pos);
+                int color = getIndicatorColor(state);
+                sendToChat(player, color, true, "Lodestone Wind Core: " + level.getBlockState(pos).getValue(WIND_ENERGY) + " energy remaining.");
+            }
+            float fogStrength = player.getAttachedOrElse(PlayerAttachment.WAKING_FOG_STRENGTH, 0.0f);
+            if (fogStrength > 0) {
+                WakingFog.updateFogStrength(player, -0.01f);
+                EffectManager.sendParticles(VWParticles.VERIXIUM_POWDER_RAIN, level, player.blockPosition(), 3, 0.75);
+            }
         }
     }
 

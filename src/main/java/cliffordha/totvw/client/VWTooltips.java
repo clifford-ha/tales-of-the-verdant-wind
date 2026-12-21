@@ -26,7 +26,7 @@ import java.util.function.Predicate;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.registry.VWEnchantments.entityEnchantmentLVL;
-import static cliffordha.totvw.util.TextUtil.*;
+import static cliffordha.totvw.util.TextFormat.*;
 
 @Environment(EnvType.CLIENT)
 public class VWTooltips {

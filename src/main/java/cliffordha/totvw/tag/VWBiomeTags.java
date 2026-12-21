@@ -14,18 +14,31 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-import static cliffordha.totvw.tag.VWTagHelpers.biome;
+import static cliffordha.totvw.tag.TagHelpers.biome;
 
 public class VWBiomeTags extends FabricTagsProvider<Biome> {
     public VWBiomeTags(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
         super(output, Registries.BIOME, registryLookupFuture);
     }
 
+    public static final TagKey<Biome> IS_VERDANT_BIOMES = create("is_verdant_biomes");
+    public static final TagKey<Biome> IS_VERDANT_MOUNTAINS = create("is_verdant_mountains");
+    public static final TagKey<Biome> IS_VERDANT_FOREST = create("is_verdant_forest");
+    public static final TagKey<Biome> HAS_VERDANT_FOREST_VILLAGE = create("has_verdant_forest_village");
+    public static final TagKey<Biome> HAS_VERDANT_MOUNTAINS_VILLAGE = create("has_verdant_mountains_village");
+    public static final TagKey<Biome> FOREST_WHERE_WOLVES_HOWL = create("forest_where_wolves_howl");
+    public static final TagKey<Biome> AFFECTED_BY_THE_WAKING_FOG = create("affected_by_the_waking_fog");
+
     @Override
     protected void addTags(HolderLookup.@NonNull Provider registries) {
 
         /*getOrCreateRawBuilder(BiomeTags.IS_OVERWORLD)
                 .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());*/
+
+        getOrCreateRawBuilder(AFFECTED_BY_THE_WAKING_FOG)
+                .add(biome(VWBiomes.VERDANT_FOREST))
+                .add(biome(Biomes.DARK_FOREST))
+                .addOptionalTag(BiomeTags.IS_TAIGA.location());
 
         getOrCreateRawBuilder(IS_VERDANT_BIOMES)
                 .add(biome(VWBiomes.VERDANT_MOUNTAINS))
@@ -92,12 +105,6 @@ public class VWBiomeTags extends FabricTagsProvider<Biome> {
                 .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
 
     }
-    public static final TagKey<Biome> IS_VERDANT_BIOMES = create("is_verdant_biomes");
-    public static final TagKey<Biome> IS_VERDANT_MOUNTAINS = create("is_verdant_mountains");
-    public static final TagKey<Biome> IS_VERDANT_FOREST = create("is_verdant_forest");
-    public static final TagKey<Biome> HAS_VERDANT_FOREST_VILLAGE = create("has_verdant_forest_village");
-    public static final TagKey<Biome> HAS_VERDANT_MOUNTAINS_VILLAGE = create("has_verdant_mountains_village");
-    public static final TagKey<Biome> FOREST_WHERE_WOLVES_HOWL = create("forest_where_wolves_howl");
 
     private static TagKey<Biome> create(String name) {
         return TagKey.create(Registries.BIOME, TOTVW.registerID(name)); }

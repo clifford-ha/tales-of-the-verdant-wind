@@ -2,7 +2,8 @@ package cliffordha.totvw.registry.attachments;
 
 import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.MessageSender;
+import cliffordha.totvw.util.StateGetter;
 import com.mojang.serialization.Codec;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
@@ -12,9 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import static cliffordha.totvw.util.ExtUtil.consumeItem;
-import static cliffordha.totvw.util.ExtUtil.sendToChat;
-
 public enum Runestone {
     EMPTY("EMPTY", "None"),
 
@@ -23,9 +21,6 @@ public enum Runestone {
     TETHER("Tether Runestone", "Link"),
     HAVOC("Havoc Runestone", "Havoc"),
     EFFLORESCENCE("Efflorescence Runestone", "Verdant Bloom"),
-
-    // fix
-    FLOURISHING_FLORA(EFFLORESCENCE.name, EFFLORESCENCE.buff),
     ;
 
     private final String name;
@@ -114,7 +109,7 @@ public enum Runestone {
     public static void dropRunestone(Wolf wolf, Player receiver) {
         Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY);
         if (type.equals(Runestone.EMPTY)) return;
-        ExtUtil.addToInventory(receiver, type.getRunestoneItem(wolf));
+        StateGetter.addToInventory(receiver, type.getRunestoneItem(wolf));
         wolf.removeAttached(WolfAttachment.RUNESTONE_TYPE);
     }
     public static boolean hasRunestone(LivingEntity entity) {
@@ -126,17 +121,17 @@ public enum Runestone {
 
         if (current == Runestone.EMPTY) {
             wolf.setAttached(WolfAttachment.RUNESTONE_TYPE, type);
-            consumeItem(player, stack);
-            sendToChat(player, true, type.getName() + ": " + type.getBuff() +" buff is now activated for " + name + ".");
+            StateGetter.consumeItem(player, stack);
+            MessageSender.sendToChat(player, true, type.getName() + ": " + type.getBuff() +" buff is now activated for " + name + ".");
             return InteractionResult.SUCCESS;
         } else if (current == type) {
-            sendToChat(player, true, name + " already uses this runestone type.");
+            MessageSender.sendToChat(player, true, name + " already uses this runestone type.");
             return InteractionResult.FAIL;
         } else {
             wolf.drop(Runestone.getStack(current), false, Prediction.SERVER_ONLY);
             wolf.setAttached(WolfAttachment.RUNESTONE_TYPE, type);
-            consumeItem(player, stack);
-            sendToChat(player, true, name + "'s Runestone buff has been changed to " + type.getBuff() + ".");
+            StateGetter.consumeItem(player, stack);
+            MessageSender.sendToChat(player, true, name + "'s Runestone buff has been changed to " + type.getBuff() + ".");
             return InteractionResult.SUCCESS;
         }
     }

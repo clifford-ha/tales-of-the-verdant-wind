@@ -23,7 +23,11 @@ import net.minecraft.world.level.biome.Biome;
 
 import java.util.function.Predicate;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.EffectManager.addOrStackEffect;
+import static cliffordha.totvw.util.StateGetter.*;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
+import static cliffordha.totvw.util.SoundPlayer.playNotification;
+import static cliffordha.totvw.util.SoundPlayer.playSound;
 
 public class VWItemBlessings {
     private static final int TICK_SECONDS = 20;

@@ -141,6 +141,14 @@ public class AttachmentUtil {
                         .initializer(() -> TetherData.EMPTY)
         );
     }
+    public static AttachmentType<WakingFog> registerWakingFog(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> builder.persistent(WakingFog.CODEC)
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(WakingFog.CODEC), AttachmentSyncPredicate.all())
+                        .initializer(() -> WakingFog.DEFAULT)
+        );
+    }
     public static AttachmentType<WolfFragmentData> registerWitherwolf(String name) {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),

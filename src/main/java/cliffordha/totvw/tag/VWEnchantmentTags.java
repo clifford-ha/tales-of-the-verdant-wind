@@ -12,7 +12,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-import static cliffordha.totvw.tag.VWTagHelpers.enchantment;
+import static cliffordha.totvw.tag.TagHelpers.enchantment;
 import static cliffordha.totvw.registry.VWEnchantments.*;
 public class VWEnchantmentTags extends FabricTagsProvider<Enchantment> {
     public VWEnchantmentTags(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {

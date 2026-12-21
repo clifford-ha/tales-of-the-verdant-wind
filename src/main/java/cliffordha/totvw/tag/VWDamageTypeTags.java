@@ -12,7 +12,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 
 import java.util.concurrent.CompletableFuture;
 
-import static cliffordha.totvw.tag.VWTagHelpers.type;
+import static cliffordha.totvw.tag.TagHelpers.type;
 import static cliffordha.totvw.datagen.VWDamageTypes.*;
 
 public class VWDamageTypeTags extends FabricTagsProvider<DamageType> {

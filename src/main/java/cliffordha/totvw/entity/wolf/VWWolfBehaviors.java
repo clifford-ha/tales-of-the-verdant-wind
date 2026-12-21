@@ -12,10 +12,9 @@ import cliffordha.totvw.registry.attachments.Runestone;
 import cliffordha.totvw.registry.attachments.PlayerPrefs;
 import cliffordha.totvw.registry.attachments.TetherData;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.ExtUtil;
 import cliffordha.totvw.tag.VWBiomeTags;
-import cliffordha.totvw.util.TextUtil;
-
+import cliffordha.totvw.util.MessageSender;
+import cliffordha.totvw.util.TextFormat;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,7 +38,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static cliffordha.totvw.entity.skill.SkillManager.*;
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.EffectManager.*;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class VWWolfBehaviors {
     public static final SoundEvent[] DISTANT_HOWL_SOUNDS = {VWSounds.WOLF_HOWL_A, VWSounds.WOLF_HOWL_B1, VWSounds.WOLF_HOWL_B2, VWSounds.WOLF_HOWL_B3};
@@ -229,7 +229,7 @@ public class VWWolfBehaviors {
     private static void warnOwner(Wolf wolf, ServerLevel level) {
         if (wolf.getAirSupply() <= wolf.getMaxAirSupply() * 0.5 && wolf.getAirSupply() > 0.0f) {
             wolf.makeSound(new SoundEvent(Identifier.withDefaultNamespace("entity.wolf.whine"), Optional.of(16.0f)));
-            sendToChat(wolf, VWColors.MIGHT_MUTED, TextUtil.nameWrap(wolf) + " My air supply is about to run out...");
+            MessageSender.sendToChat(wolf, VWColors.MIGHT_MUTED, TextFormat.nameWrap(wolf) + " My air supply is about to run out...");
             playNotification(wolf);
         }
 
@@ -240,7 +240,7 @@ public class VWWolfBehaviors {
         VerdantWindBlessing.applyBenedictionEffects(player, false);
 
         player.heal(VerdantWindBlessing.triggerHeal(wolf, player));
-        ExtUtil.sendToChat(wolf, VWColors.VERDANT_WIND, true, wolf.getPlainTextName() + " has granted you the §nVerdant Wind's Blessing§r");
+        MessageSender.sendToChat(wolf, VWColors.VERDANT_WIND, true, wolf.getPlainTextName() + " has granted you the §nVerdant Wind's Blessing§r");
 
         sendParticles(VWParticles.BENEDICTION_TRIGGER, level, player.blockPosition(), 6, 0.5);
         VerdantWindBlessing.verdantBlessingAfterEffects(level, wolf);

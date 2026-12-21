@@ -4,9 +4,9 @@ import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.registry.attachments.VWAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.MessageSender;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -28,6 +28,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
 
+import static cliffordha.totvw.util.StateGetter.*;
+
 public class GenesisRunestonePlate extends Item {
     public GenesisRunestonePlate(Properties properties) {
         super(properties);
@@ -43,7 +45,7 @@ public class GenesisRunestonePlate extends Item {
 
     @Override
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
-        ACTIVE = owner instanceof Player player && (ExtUtil.isInBiome(player, VWBiomeTags.IS_VERDANT_BIOMES) || ExtUtil.isDimension(player, VWDimensions.NOLAYAN_LEVEL_KEY));
+        ACTIVE = owner instanceof Player player && (isInBiome(player, VWBiomeTags.IS_VERDANT_BIOMES) || isDimension(player, VWDimensions.NOLAYAN_LEVEL_KEY));
         super.inventoryTick(itemStack, level, owner, slot);
     }
 
@@ -51,8 +53,8 @@ public class GenesisRunestonePlate extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide() && !player.getCooldowns().isOnCooldown(new ItemStack(this))) {
             player.getCooldowns().addCooldown(new ItemStack(this), 100);
-            if (!ExtUtil.isDimension(player, VWDimensions.NOLAYAN_LEVEL_KEY) && !ExtUtil.isDimension(player, VWDimensions.OVERWORLD)) {
-                ExtUtil.sendToChat(player, false, "You must be in the Overworld to establish connection");
+            if (!isDimension(player, VWDimensions.NOLAYAN_LEVEL_KEY) && !isDimension(player, VWDimensions.OVERWORLD)) {
+                MessageSender.sendToChat(player, false, "You must be in the Overworld to establish connection");
                 return InteractionResult.FAIL;
             }
             player.teleport(getPortalDestination((player)));
@@ -65,7 +67,7 @@ public class GenesisRunestonePlate extends Item {
         if (!(entity instanceof ServerPlayer player)) return null;
         ServerLevel currentLevel = player.level();
 
-        ExtUtil.sendParticles(VWParticles.BENEDICTION_TRIGGER, currentLevel, player.blockPosition(), 32, 1.5);
+        EffectManager.sendParticles(VWParticles.BENEDICTION_TRIGGER, currentLevel, player.blockPosition(), 32, 1.5);
         ResourceKey<Level> currentDimension = currentLevel.dimension();
         boolean isLeavingCustomDim = currentDimension == VWDimensions.NOLAYAN_LEVEL_KEY;
 

@@ -10,7 +10,6 @@ import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.registry.attachments.PlayerPrefs;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
@@ -32,7 +31,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -40,7 +38,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.EffectManager.addEffect;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class RevivalByProxy {
     public static boolean allowPlayerDeath(LivingEntity entity, DamageSource damageSource, float damage) {

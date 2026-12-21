@@ -28,7 +28,7 @@ import java.util.function.Supplier;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
-import static cliffordha.totvw.util.TextUtil.*;
+import static cliffordha.totvw.util.TextFormat.*;
 
 public class ScatteredPageItem extends Item {
     private static final String ENCHANTMENTS_HANDBOOK_TITLE = "§lEnchantments Handbook§r";

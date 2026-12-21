@@ -1,7 +1,6 @@
 package cliffordha.totvw.mixin;
 
 import cliffordha.totvw.registry.VWItems;
-import cliffordha.totvw.util.ExtUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;

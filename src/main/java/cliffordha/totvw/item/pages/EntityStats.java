@@ -9,7 +9,7 @@ import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.registry.attachments.*;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.StateGetter;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -30,8 +30,8 @@ import java.util.List;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
-import static cliffordha.totvw.util.TextUtil.*;
-import static cliffordha.totvw.util.TextUtil.nextLine;
+import static cliffordha.totvw.util.TextFormat.*;
+import static cliffordha.totvw.util.TextFormat.nextLine;
 
 public class EntityStats {
     private static final String SKILL_BLESSING = "Blessing of the Verdant Wind";
@@ -45,7 +45,7 @@ public class EntityStats {
         var e = WolfEnchantmentRecord.of(wolf);
 
         int paralyzeCD = wolf.getAttachedOrElse(WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE, 0);
-        int paralyzeCDLimit = ExtUtil.cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
+        int paralyzeCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
 
         int ignoreHighDamageCD = wolf.getAttachedOrElse(WolfAttachment.CD_IGNORE_HIGH_DAMAGE, 0);
 
@@ -113,13 +113,13 @@ public class EntityStats {
         var e = WolfEnchantmentRecord.of(wolf);
 
         int blessingCD = wolf.getAttachedOrElse(WolfAttachment.CD_BLESSING_OF_THE_VERDANT_WIND, 0);
-        int blessingCDLimit = ExtUtil.cooldownFromBase(wolf.level(), SkillCD.BASE_BLESSING);
+        int blessingCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_BLESSING);
 
         int paralyzeCD = wolf.getAttachedOrElse(WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE, 0);
-        int paralyzeCDLimit = ExtUtil.cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
+        int paralyzeCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
 
         int ruptureCD = wolf.getAttachedOrElse(WolfAttachment.CD_MIGHT_SKILL_RUPTURE, 0);
-        int ruptureCDLimit = ExtUtil.cooldownFromBase(wolf.level(), SkillCD.BASE_RUPTURE);
+        int ruptureCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_RUPTURE);
 
         int witherwolfSummonCD = wolf.getAttachedOrElse(WolfAttachment.CD_WOLF_FRAGMENT_SUMMON, 0);
         int witherwolfCDLimit = SkillCD.BASE_FRAGMENTED_WOLF_SUMMON;
@@ -252,11 +252,11 @@ public class EntityStats {
         int acquiredGenesis = stat.genesisRunestoneAcquisitionCount();
 
         int blessingCD = player.getAttachedOrElse(PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND, 0);
-        int blessingCDLimit = ExtUtil.cooldownFromBase(player.level(), SkillCD.BASE_BLESSING);
+        int blessingCDLimit = StateGetter.cooldownFromBase(player.level(), SkillCD.BASE_BLESSING);
         int havocCD = player.getAttachedOrElse(PlayerAttachment.CD_HAVOC, 0);
         List<Wolf> wolves = player.level().getEntitiesOfClass(
                 Wolf.class,
-                ExtUtil.scanArea(player, 16),
+                StateGetter.scanArea(player, 16),
                 test -> test.getOwner() == player && Runestone.hasHavoc(test)
         );
         boolean havocReady = !wolves.isEmpty();

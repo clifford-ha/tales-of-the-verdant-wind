@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
-import static cliffordha.totvw.util.TextUtil.*;
+import static cliffordha.totvw.util.TextFormat.*;
 
 public class MiscBookSet {
     public static String get(Player player, int id) {

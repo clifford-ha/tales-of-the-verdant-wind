@@ -1,7 +1,7 @@
 package cliffordha.totvw.registry;
 
 import cliffordha.totvw.TOTVW;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.EffectManager;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -13,29 +13,27 @@ import net.minecraft.world.entity.LivingEntity;
 import static cliffordha.totvw.TOTVW.sendClassRegisterLog;
 
 public class VWParticles {
-    public static final SimpleParticleType BENEDICTION_TRIGGER =
-            registerParticle("benediction_trigger", FabricParticleTypes.simple());
+    public static final SimpleParticleType BENEDICTION_TRIGGER = registerParticle("benediction_trigger");
 
-    public static final SimpleParticleType VERDANT_BIOMES_AMBIENCE =
-            registerParticle("verdant_biomes_ambience", FabricParticleTypes.simple());
+    public static final SimpleParticleType VERDANT_BIOMES_AMBIENCE = registerParticle("verdant_biomes_ambience");
 
-    public static final SimpleParticleType VERIXIUM_POWDER_RAIN =
-            registerParticle("verixium_powder_rain", FabricParticleTypes.simple());
+    public static final SimpleParticleType VERIXIUM_POWDER_RAIN = registerParticle("verixium_powder_rain");
 
-    public static final SimpleParticleType MIGHT_PARALYZE =
-            registerParticle("might_paralyze", FabricParticleTypes.simple());
+    public static final SimpleParticleType MIGHT_PARALYZE = registerParticle("might_paralyze");
 
-    public static final SimpleParticleType EXT_SNOWFLAKE =
-            registerParticle("ext_snowflake", FabricParticleTypes.simple());
+    public static final SimpleParticleType EXT_SNOWFLAKE = registerParticle("ext_snowflake");
 
 
     private static SimpleParticleType registerParticle(String name, SimpleParticleType particleType) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, TOTVW.registerID(name), particleType);
     }
+    private static SimpleParticleType registerParticle(String name) {
+        return Registry.register(BuiltInRegistries.PARTICLE_TYPE, TOTVW.registerID(name), FabricParticleTypes.simple());
+    }
     public static void showBlessingParticle(LivingEntity entity, int frequency) {
         if (!(entity.level() instanceof ServerLevel level)) return;
         DustParticleOptions dust = new DustParticleOptions(VWColors.VERDANT_WIND, level.getRandom().nextFloat() + 0.5f);
-        ExtUtil.sendParticles(dust, level, entity.blockPosition(), 4 * (frequency + 1), 1);
+        EffectManager.sendParticles(dust, level, entity.blockPosition(), 4 * (frequency + 1), 1);
     }
 
     public static void register() {

@@ -15,7 +15,7 @@ import cliffordha.totvw.registry.attachments.Runestone;
 import cliffordha.totvw.registry.attachments.VWAttachment;
 import cliffordha.totvw.registry.attachments.WolfFragmentData;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TextPopup;
 
 import net.minecraft.core.Holder;
@@ -41,8 +41,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-import static cliffordha.totvw.util.ExtUtil.*;
-import static cliffordha.totvw.util.ExtUtil.removeEffect;
+import static cliffordha.totvw.util.EffectManager.*;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class WolfEffects {
     public static void onPostAttack(Wolf wolf, ServerLevel level, @Nullable LivingEntity linkVictim, boolean exclusive) {
@@ -71,7 +71,7 @@ public class WolfEffects {
                 itemStack.setDamageValue(itemStack.getDamageValue() - repair);
                 if (random.nextFloat() < 0.33f) {
                     sendParticles(ParticleTypes.GLOW, level, wolf.blockPosition(), 3, 0.5);
-                    playSound(wolf, SoundEvents.WOLF_ARMOR_REPAIR, SoundSource.NEUTRAL, true);
+                    SoundPlayer.playSound(wolf, SoundEvents.WOLF_ARMOR_REPAIR, SoundSource.NEUTRAL, true);
                 }
             }
         }
@@ -154,7 +154,7 @@ public class WolfEffects {
                     TextPopup.showBold(wolf, victim, "PARALYZED!", 1.7f + random.nextFloat());
                     SkillManager.startCooldown(wolf, skill, cooldownFromBase(level, SkillCD.BASE_PARALYZE));
 
-                    ExtUtil.playSound(victim, VWSounds.WOLF_SKILL_PARALYZE, SoundSource.HOSTILE, 0.1f, 0.55f + level.getRandom().nextFloat(), false);
+                    SoundPlayer.playSound(victim, VWSounds.WOLF_SKILL_PARALYZE, SoundSource.HOSTILE, 0.1f, 0.55f + level.getRandom().nextFloat(), false);
                 }
             }
         }
@@ -184,16 +184,12 @@ public class WolfEffects {
                     int finalCD = cooldownFromBase(level, SkillCD.BASE_RUPTURE, decreaseTime);
                     BLEEDING_DMG += finalDMG;
                     sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, victim.blockPosition().below(), 1, 0);
-                    playSound(victim, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, true);
+                    SoundPlayer.playSound(victim, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, true);
 
                     TextPopup.showBold(wolf, victim, "RUPTURED! " + Mth.floor(finalDMG), VWColors.MIGHT, 1.7f + random.nextFloat());
 
                     SkillManager.startCooldown(wolf, WolfSkills.RUPTURE, finalCD);
                 }
-            }
-            if (ACTIVE_MIGHT >= 4 && removeEffect(victim, MobEffects.ABSORPTION)) {
-                addEffect(victim, MobEffects.ABSORPTION, 12, (ACTIVE_MIGHT - 1));
-
             }
             if (ACTIVE_MIGHT >= 5) {
                 removeEffect(victim, MobEffects.RESISTANCE);
@@ -364,21 +360,21 @@ public class WolfEffects {
     }
 
     private static float getHealStrength(MobEnchantmentRecord enchants) {
-        float healStrength;
+        float amount;
         if (enchants.blastProtection() > 0) {
-            healStrength = enchants.blastProtection() * 1.6f;
+            amount = enchants.blastProtection() * 1.6f;
 
         } else if (enchants.fireProtection() > 0) {
-            healStrength = enchants.fireProtection() * 1.3f;
+            amount = enchants.fireProtection() * 1.3f;
 
         } else if (enchants.projectileProtection() > 0 || enchants.protection() > 0) {
-            healStrength = enchants.projectileProtection() + enchants.protection();
+            amount = enchants.projectileProtection() + enchants.protection();
 
         } else {
-            healStrength = 1f;
+            amount = 1f;
         }
 
-        if (enchants.hasBenediction()) healStrength *= 1.20f;
-        return healStrength;
+        if (enchants.hasBenediction()) amount *= 1.20f;
+        return amount;
     }
 }

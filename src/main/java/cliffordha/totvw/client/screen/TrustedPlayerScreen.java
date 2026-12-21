@@ -6,7 +6,7 @@ import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.attachments.AttachmentUtil;
 import cliffordha.totvw.registry.attachments.NameHolder;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
-import cliffordha.totvw.util.TextUtil;
+import cliffordha.totvw.util.TextFormat;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
@@ -115,7 +115,7 @@ public class TrustedPlayerScreen extends Screen {
         graphics.fill(0, 0, this.width, this.height, COLOR_SHADE);
 
         graphics.fillGradient(0, 0, this.width, this.height, COLOR_BG, COLOR_SHADE);
-        graphics.text(this.font, TextUtil.fText(FTextStyle.BOLD, "Trusted Players"), listLeft, Mth.ceil(this.height * 0.1), TITLE_COLOR, false);
+        graphics.text(this.font, TextFormat.fText(FTextStyle.BOLD, "Trusted Players"), listLeft, Mth.ceil(this.height * 0.1), TITLE_COLOR, false);
 
         int end = Math.min(filtered.size(), scroll + visibleRows());
         int y = listTop;

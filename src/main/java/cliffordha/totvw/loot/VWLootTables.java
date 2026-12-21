@@ -146,7 +146,7 @@ public class VWLootTables {
                 .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))).build());
     }
 
-    public static void registerModifiers() {
+    public static void register() {
         LootTableEvents.MODIFY.register(VWLootTables::modifyLootTables);
     }
     private static ResourceKey<LootTable> createFromPath(String path) {

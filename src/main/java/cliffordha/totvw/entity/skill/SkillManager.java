@@ -6,14 +6,13 @@ import cliffordha.totvw.registry.attachments.PlayerPrefs;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
 
+import cliffordha.totvw.util.MessageSender;
+import cliffordha.totvw.util.SoundPlayer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
-
-import static cliffordha.totvw.util.ExtUtil.playStaticSound;
-import static cliffordha.totvw.util.ExtUtil.sendToChat;
 
 public class SkillManager {
     public static void startCooldown(LivingEntity entity, SkillDefinition skill, int duration) {
@@ -43,11 +42,11 @@ public class SkillManager {
     public static void playNotification(LivingEntity entity) {
         if (entity instanceof Player player) {
             if (cannotPlaySound(player)) return;
-            playStaticSound(player, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
+            SoundPlayer.playStaticSound(player, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
 
         } else if (entity instanceof Wolf wolf && wolf.getOwner() instanceof Player player) {
             if (cannotPlaySound(player)) return;
-            playStaticSound(player, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
+            SoundPlayer.playStaticSound(player, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
         }
     }
     private static boolean cannotPlaySound(Player player) {
@@ -60,11 +59,11 @@ public class SkillManager {
 
         if (notifyFlag == 1 && cd == 0) {
             if (entity instanceof Wolf wolf) {
-                sendToChat(wolf, false, wolf.getPlainTextName() + ": " + skill.skillName() + " is ready!");
+                MessageSender.sendToChat(wolf, false, wolf.getPlainTextName() + ": " + skill.skillName() + " is ready!");
             } else if (entity instanceof Player player) {
-                sendToChat(player, false, skill.skillName() + " is ready!");
+                MessageSender.sendToChat(player, false, skill.skillName() + " is ready!");
             }
-            playStaticSound(entity, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
+            SoundPlayer.playStaticSound(entity, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
             entity.removeAttached(skill.notifier());
         }
     }

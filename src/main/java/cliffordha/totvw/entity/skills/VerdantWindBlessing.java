@@ -18,9 +18,8 @@ import cliffordha.totvw.registry.attachments.PlayerPrefs;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TextPopup;
-
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -44,7 +43,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
+import static cliffordha.totvw.util.EffectManager.*;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class VerdantWindBlessing {
     public static boolean triggerBenediction(LivingEntity entity, DamageSource source, float damage) {
@@ -79,8 +80,8 @@ public class VerdantWindBlessing {
                 int IGNORE_DMG = wolf.getAttachedOrElse(IGNORE_DMG_CD, 0);
                 if (IGNORE_DMG < 1) {
                     if (Runestone.hasHavoc(wolf) && attacker != null) {
-                        ExtUtil.sendParticles(HavocEffect.HAVOC_PARTICLE, level, attacker.blockPosition().above(), 32, 1);
-                        playSound(wolf, VWSounds.WOLF_SKILL_PARALYZE, SoundSource.PLAYERS, false);
+                        sendParticles(HavocEffect.HAVOC_PARTICLE, level, attacker.blockPosition().above(), 32, 1);
+                        SoundPlayer.playSound(wolf, VWSounds.WOLF_SKILL_PARALYZE, SoundSource.PLAYERS, false);
                         attacker.hurtServer(level, VWDamageTypes.havoc(level), Math.min(12f, damage * 0.5f));
                     } else {
                         ItemStack armor = wolf.getBodyArmorItem();

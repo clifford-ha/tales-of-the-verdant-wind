@@ -10,10 +10,12 @@ import cliffordha.totvw.registry.*;
 import cliffordha.totvw.registry.attachments.HavocType;
 import cliffordha.totvw.registry.attachments.PlayerPrefs;
 import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.registry.attachments.WakingFog;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
-
+import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.MessageSender;
+import cliffordha.totvw.world.VWBiomes;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -35,7 +37,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static cliffordha.totvw.entity.skill.SkillManager.*;
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.registry.attachments.WakingFog.updateFogStrength;
+import static cliffordha.totvw.util.StateGetter.isInBiome;
 
 public class VWPlayerBehaviors {
     private static final List<PlayerBehaviorRule> ON_DAMAGE_RULES = new ArrayList<>();
@@ -99,6 +102,7 @@ public class VWPlayerBehaviors {
             }
         }));
         TICK_RULES.add(PlayerBehaviorRule.register(TickCondition.tick(), (player, level) -> {
+            updateFog(player, level);
             VWNetworking.syncPlayerArmor(player);
 
             if (VWConfig.get().SERVER_SKILL_COOLDOWNS) {
@@ -113,6 +117,30 @@ public class VWPlayerBehaviors {
             processCDNotify(player, PlayerSkills.VERDANT_BLESSING);
         }));
     }
+    static void updateFog(Player player, ServerLevel level) {
+        float fogStrength = player.getAttachedOrElse(PlayerAttachment.WAKING_FOG_STRENGTH, 0.0f);
+        WakingFog fog = level.getAttachedOrElse(VWAttachment.WAKING_FOG, WakingFog.DEFAULT);
+        boolean hasBenediction = player.hasEffect(VWEffects.WIND_VEIL)
+                || player.hasEffect(VWEffects.BLESSING_OF_THE_VERDANT_WIND)
+                || VWEnchantments.getBenediction(player);
+
+        if (hasBenediction) {
+            EffectManager.sendParticles(VWParticles.VERIXIUM_POWDER_RAIN, level, player.blockPosition(), 3, 0.75);
+            updateFogStrength(player, - 0.02f);
+            return;
+        }
+
+        if (fog.duration() > 0 && fog.level() > 0 && isInBiome(player, VWBiomeTags.AFFECTED_BY_THE_WAKING_FOG)) {
+            float limit = fog.level() == 1 ? 0.35f : 0.55f;
+            limit = fog.level() >= 3 ? 0.8f : limit;
+
+            if (fogStrength < limit) {
+                updateFogStrength(player, 0.005f);
+            } else {
+                updateFogStrength(player, -0.001f);
+            }
+        } else updateFogStrength(player, -0.005f);
+    }
 
 
     public static void runWolfBlessing(LivingEntity player, Wolf wolf, ServerLevel level) {
@@ -124,9 +152,9 @@ public class VWPlayerBehaviors {
         }
         wolf.heal(triggerHeal);
         VerdantWindBlessing.applyBenedictionEffects(wolf,  false);
-        sendToChat(player, VWColors.VERDANT_WIND, true, "You have granted §nVerdant Wind's Blessing§r to " + wolfName(wolf));
+        MessageSender.sendToChat(player, VWColors.VERDANT_WIND, true, "You have granted §nVerdant Wind's Blessing§r to " + wolfName(wolf));
 
-        sendParticles(VWParticles.BENEDICTION_TRIGGER, level, wolf.blockPosition(), 6, 0.5);
+        EffectManager.sendParticles(VWParticles.BENEDICTION_TRIGGER, level, wolf.blockPosition(), 6, 0.5);
         VerdantWindBlessing.verdantBlessingAfterEffects(level, player);
     }
     private static void runEnchantmentsOnDamage(Player player, ServerLevel level) {

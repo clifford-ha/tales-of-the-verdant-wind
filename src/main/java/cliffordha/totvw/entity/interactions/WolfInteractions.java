@@ -8,6 +8,7 @@ import cliffordha.totvw.registry.attachments.Runestone;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWItemTags;
+import cliffordha.totvw.util.EffectManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +27,8 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import java.util.ArrayList;
 import java.util.List;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class WolfInteractions {
     public static InteractionResult handleInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
@@ -174,7 +176,7 @@ public class WolfInteractions {
             if (STACK < STACK_LIMIT) {
                 wolf.setAttached(WolfAttachment.BENEDICTION, STACK + 1);
                 level.playSound(null, wolf.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.NEUTRAL);
-                sendParticles(VWParticles.BENEDICTION_TRIGGER, level, wolf.blockPosition(), 12, 0.5);
+                EffectManager.sendParticles(VWParticles.BENEDICTION_TRIGGER, level, wolf.blockPosition(), 12, 0.5);
                 sendToChat(player, VWColors.VERDANT_WIND, true, wolf.getPlainTextName() + " Benediction stack " + wolf.getAttachedOrElse(WolfAttachment.BENEDICTION, 0));
                 consumeItem(player, stack);
                 return InteractionResult.SUCCESS;

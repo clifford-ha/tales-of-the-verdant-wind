@@ -11,8 +11,6 @@ import cliffordha.totvw.registry.VWEffects;
 import cliffordha.totvw.registry.attachments.PlayerPrefs;
 import cliffordha.totvw.registry.attachments.ReturnPointData;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.ExtUtil;
-
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.*;
@@ -37,7 +35,9 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Predicate;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.EffectManager.*;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class WolfBenedictionHelper {
     public static boolean reviveWolf(Wolf wolf, ServerLevel level, DamageSource source) {
@@ -251,7 +251,7 @@ public class WolfBenedictionHelper {
             if (loadWolf(level, player, tag, false)) pass++;
         }
         if (pass != catcher.size()) {
-            ExtUtil.sendToChat(player, VWColors.VERDANT_WIND_MUTED, "Failed to load " + (catcher.size() - pass) + " wolves");
+            sendToChat(player, VWColors.VERDANT_WIND_MUTED, "Failed to load " + (catcher.size() - pass) + " wolves");
         }
     }
     public static boolean loadWolfFiles(Player player, ServerLevel level) {
@@ -267,11 +267,11 @@ public class WolfBenedictionHelper {
                 }
                 if (success > 0) {
                     String message = success == 1 ? "1 recorded wolf" : success + " recorded wolves";
-                    ExtUtil.sendToChat(player, VWColors.VERDANT_WIND_MUTED, "[Wolf Additions: TOTVW] Loaded " + message);
+                    sendToChat(player, VWColors.VERDANT_WIND_MUTED, "[Wolf Additions: TOTVW] Loaded " + message);
                     return true;
                 } else {
                     if (TOTVW.IN_DEVELOPMENT) {
-                        ExtUtil.sendToChat(player, VWColors.VERDANT_WIND_MUTED, "No recorded wolves found");
+                        sendToChat(player, VWColors.VERDANT_WIND_MUTED, "No recorded wolves found");
                     }
                     return false;
                 }

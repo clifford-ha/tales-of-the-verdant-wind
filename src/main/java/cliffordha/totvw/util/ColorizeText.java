@@ -1,6 +1,7 @@
 package cliffordha.totvw.util;
 
 import org.jspecify.annotations.Nullable;
+import oshi.util.tuples.Pair;
 
 import java.util.HashMap;
 import java.util.List;
@@ -13,6 +14,11 @@ public class ColorizeText {
     public static void register(int rgb, List<String> keys) {
         for (String key : keys) {
             KEY_COLORS.put(key, rgb);
+        }
+    }
+    public static void register(List<Pair<String, Integer>> pairs) {
+        for (Pair<String, Integer> pair : pairs) {
+            KEY_COLORS.put(pair.getA(), pair.getB());
         }
     }
     public static void register(int rgb, String key) {

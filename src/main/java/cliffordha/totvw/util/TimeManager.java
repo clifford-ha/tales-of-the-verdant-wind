@@ -1,6 +1,11 @@
 package cliffordha.totvw.util;
 
-public class TimeUtil {
+import net.minecraft.world.level.LevelAccessor;
+
+public class TimeManager {
+    public static boolean is(LevelAccessor levelAccessor, long sec) {
+        return levelAccessor.getGameTime() % (sec * 20) == 0;
+    }
     public static int tickSeconds(int sec) {
         return sec * 20;
     }

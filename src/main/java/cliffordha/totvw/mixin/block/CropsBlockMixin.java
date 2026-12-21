@@ -3,7 +3,8 @@ package cliffordha.totvw.mixin.block;
 import cliffordha.totvw.item.custom.EfflorescenceRunestonePlate;
 import cliffordha.totvw.registry.attachments.Runestone;
 import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.StateGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -114,7 +115,7 @@ public abstract class CropsBlockMixin {
     }
     @Unique
     private static void particle(ServerLevel level, BlockPos pos) {
-        ExtUtil.sendParticles(ParticleTypes.GLOW, level, pos, 12, 0.6);
+        EffectManager.sendParticles(ParticleTypes.GLOW, level, pos, 12, 0.6);
     }
 
     // other FlourishingFlora-related growth accelerators
@@ -154,7 +155,7 @@ public abstract class CropsBlockMixin {
                 player.setAttached(VWAttachment.VERDANT_BLOOM_STACK, Math.max(0, currentStack - 1));
 
                 ItemStack stack = EfflorescenceRunestonePlate.getBonemeal(player);
-                boolean amount = ExtUtil.isInBiome(player, BiomeTags.HAS_DESERT_PYRAMID);
+                boolean amount = StateGetter.isInBiome(player, BiomeTags.HAS_DESERT_PYRAMID);
                 if (stack != null) {
                     stack.shrink(amount ? 2 : 1);
                 }

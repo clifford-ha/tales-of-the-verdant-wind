@@ -2,6 +2,7 @@ package cliffordha.totvw.enchantment;
 
 import cliffordha.totvw.datagen.VWDamageTypes;
 import cliffordha.totvw.registry.VWParticles;
+import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.TextPopup;
 import cliffordha.totvw.entity.wolf.WolfEnchantmentRecord;
 import cliffordha.totvw.registry.VWColors;
@@ -25,16 +26,14 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-import static cliffordha.totvw.util.ExtUtil.*;
-import static cliffordha.totvw.util.ExtUtil.random;
+import static cliffordha.totvw.util.SoundPlayer.playSound;
+import static cliffordha.totvw.util.StateGetter.*;
+import static cliffordha.totvw.util.StateGetter.random;
 
 public class ArcticWindsEffect {
     public static void run(Wolf wolf, ServerLevel level, int enchantmentLevel) {
@@ -111,7 +110,7 @@ public class ArcticWindsEffect {
                         victim.hurtServer(level, VWDamageTypes.winterShock(level), damage);
                         TextPopup.showBold(wolf, victim, "Wintershock! " + Mth.floor(damage), VWColors.ARCTIC_WINDS, size);
                         setAffliction(victim, afflictionReduction);
-                        sendParticles(VWParticles.EXT_SNOWFLAKE, level, victim.blockPosition(), 2, 1.5);
+                        EffectManager.sendParticles(VWParticles.EXT_SNOWFLAKE, level, victim.blockPosition(), 2, 1.5);
                     }
                 }
             }
@@ -135,7 +134,7 @@ public class ArcticWindsEffect {
             TextPopup.showBold(wolf, entity, "Thermal Burn! " + Mth.floor(damage), VWColors.IGNITION, 1.3f + random.nextFloat());
         }
 
-        sendParticles(ParticleTypes.LAVA, level, entity.blockPosition(), 9, 0.5);
+        EffectManager.sendParticles(ParticleTypes.LAVA, level, entity.blockPosition(), 9, 0.5);
         playSound(entity, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, false);
 
     }
@@ -167,11 +166,12 @@ public class ArcticWindsEffect {
         }
     }
     private static void applyEnvironmentEffects(Wolf wolf, ServerLevel level) {
+        if (isDimension(wolf, VWDimensions.NETHER)) return;
         int enchantmentLVL = VWEnchantments.getArcticWinds(wolf);
         List<Wolf> wolves = level.getEntitiesOfClass(Wolf.class,
                 scanArea(wolf, 8),
                 test -> VWEnchantments.getArcticWinds(test) > 0);
-        sendParticles(ParticleTypes.SNOWFLAKE, level, wolf.blockPosition(), Math.clamp(25 - (wolves.size() * 2L), 4, 24) + enchantmentLVL, 8.0 + enchantmentLVL, -5.0f);
+        EffectManager.sendParticles(ParticleTypes.SNOWFLAKE, level, wolf.blockPosition(), Math.clamp(25 - (wolves.size() * 2L), 4, 24) + enchantmentLVL, 8.0 + enchantmentLVL, -5.0f);
     }
 
     public static boolean negateFireDamageForOwner(Player owner, ServerLevel level, DamageSource source, float dmg) {

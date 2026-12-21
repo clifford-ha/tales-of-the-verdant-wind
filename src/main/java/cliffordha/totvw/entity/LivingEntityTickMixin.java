@@ -2,26 +2,23 @@ package cliffordha.totvw.entity;
 
 import cliffordha.totvw.enchantment.ArcticWindsEffect;
 import cliffordha.totvw.enchantment.WitheringEffect;
-import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.registry.attachments.VWAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.EffectManager;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-import static cliffordha.totvw.util.ExtUtil.isDimension;
-import static cliffordha.totvw.util.ExtUtil.sendParticles;
+import static cliffordha.totvw.util.StateGetter.isDimension;
 
 public class LivingEntityTickMixin {
     public static void tick(ServerLevel level, LivingEntity entity) {
         if (entity instanceof Wolf wolf && wolf.hasAttached(WolfAttachment.FRAGMENT_DATA)) {
-            sendParticles(WitheringEffect.FRAGMENT_PARTICLE, level, wolf.blockPosition(), 1, 0.7);
+            EffectManager.sendParticles(WitheringEffect.FRAGMENT_PARTICLE, level, wolf.blockPosition(), 1, 0.7);
         }
 
         int affliction = ArcticWindsEffect.afflictionStack(entity);
@@ -30,7 +27,7 @@ public class LivingEntityTickMixin {
         if (frostBound) {
             entity.snapTo(new Vec3(frostBoundPos));
             entity.setDeltaMovement(Vec3.ZERO);
-            ExtUtil.sendParticles(VWParticles.EXT_SNOWFLAKE, level, entity.blockPosition(), 4, 1.5);
+            EffectManager.sendParticles(VWParticles.EXT_SNOWFLAKE, level, entity.blockPosition(), 4, 1.5);
         }
 
         int lifted = entity.getAttachedOrElse(VWAttachment.LIFT_DURATION, 0);

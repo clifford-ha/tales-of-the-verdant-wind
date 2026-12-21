@@ -1,6 +1,6 @@
 package cliffordha.totvw.entity;
 
-import cliffordha.totvw.util.TimeUtil;
+import cliffordha.totvw.util.TimeManager;
 import net.minecraft.server.level.ServerLevel;
 
 public interface TickCondition {
@@ -21,7 +21,7 @@ public interface TickCondition {
     static TickCondition alwaysTrue() {return (_) -> true;}
 
     static TickCondition tick(int min, int sec) {
-        return (level) -> level.getGameTime() % TimeUtil.tickDuration(min, sec) == 0;
+        return (level) -> level.getGameTime() % TimeManager.tickDuration(min, sec) == 0;
     }
     static TickCondition tick() {
         return (world) -> world.getGameTime() % 20 == 0;

@@ -21,7 +21,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.object.boat.BoatModel;
-import net.minecraft.client.particle.FireflyParticle;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.client.renderer.entity.BoatRenderer;
@@ -31,6 +30,7 @@ import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
+import oshi.util.tuples.Pair;
 
 import java.awt.*;
 import java.util.List;
@@ -54,34 +54,35 @@ public class TOTVWClient implements ClientModInitializer {
                 VWBlocks.IRIDESCENT_GLASS_PANE
         );
         ColorizeText.register(VWColors.VERDANT_WIND, List.of(
-                getEnchantmentKey("benediction_of_the_verdant_mountains"),
+                enchantKey("benediction_of_the_verdant_mountains"),
 
                 "item.minecraft.tipped_arrow.effect.sacred_verdant_potion",
                 "item.minecraft.potion.effect.sacred_verdant_potion",
                 "item.minecraft.splash_potion.effect.sacred_verdant_potion",
                 "item.minecraft.lingering_potion.effect.sacred_verdant_potion",
 
-                getEffectKey("blessing_of_the_verdant_wind"),
-                getEffectKey("wind_veil")
+                effectKey("blessing_of_the_verdant_wind"),
+                effectKey("wind_veil")
                 )
         );
-        ColorizeText.register(VWColors.ARCTIC_WINDS, getEnchantmentKey("wolf_effect_arctic_winds"));
-        ColorizeText.register(shadeColor(VWColors.MIGHT, 0.1f), getEnchantmentKey("wolf_effect_might"));
-        ColorizeText.register(shadeColor(VWColors.BLOODLUST, 0.1f), getEnchantmentKey("wolf_effect_bloodlust"));
-        ColorizeText.register(VWColors.GNAWING, getEnchantmentKey("wolf_effect_gnawing"));
-        ColorizeText.register(VWColors.WITHERING, getEnchantmentKey("wolf_effect_withering"));
-        ColorizeText.register(VWColors.POISON, getEnchantmentKey("wolf_effect_poisoning"));
-        ColorizeText.register(VWColors.POISON, getEnchantmentKey("wolf_effect_oozing"));
-        ColorizeText.register(VWColors.IGNITION, getEnchantmentKey("wolf_effect_ignition"));
+        ColorizeText.register(List.of(
+                new Pair<>(enchantKey("wolf_effect_arctic_winds"), VWColors.ARCTIC_WINDS),
+                new Pair<>(enchantKey("wolf_effect_might"), shadeColor(VWColors.MIGHT, 0.1f)),
+                new Pair<>(enchantKey("wolf_effect_bloodlust"), shadeColor(VWColors.BLOODLUST, 0.1f)),
+                new Pair<>(enchantKey("wolf_effect_gnawing"), VWColors.GNAWING),
+                new Pair<>(enchantKey("wolf_effect_withering"), VWColors.WITHERING),
+                new Pair<>(enchantKey("wolf_effect_poisoning"), VWColors.POISON),
+                new Pair<>(enchantKey("wolf_effect_ignition"), VWColors.IGNITION),
 
-        ColorizeText.register(VWColors.BLOODLUST, getEffectKey("bloodlust"));
-        ColorizeText.register(VWColors.HAVOC_PARTICLE, getEffectKey("havoc"));
+                new Pair<>(effectKey("bloodlust"), VWColors.BLOODLUST),
+                new Pair<>(effectKey("havoc"), VWColors.HAVOC_PARTICLE)
+        ));
 
-        ParticleProviderRegistry.getInstance().register(VWParticles.BENEDICTION_TRIGGER, BenedictionTriggerParticle.BenedictionParticleProvider::new);
-        ParticleProviderRegistry.getInstance().register(VWParticles.VERDANT_BIOMES_AMBIENCE, FireflyParticle.FireflyProvider::new);
-        ParticleProviderRegistry.getInstance().register(VWParticles.VERIXIUM_POWDER_RAIN, VerixiumPowderRainParticle.VerixiumPowderRainParticleProvider::new);
-        ParticleProviderRegistry.getInstance().register(VWParticles.MIGHT_PARALYZE, MightParalyzeParticle.MightParalyzeParticleProvider::new);
-        ParticleProviderRegistry.getInstance().register(VWParticles.EXT_SNOWFLAKE, ExtendedSnowflakeParticle.Provider::new);
+        particleRegistry.register(VWParticles.BENEDICTION_TRIGGER, BenedictionTriggerParticle.Provider::new);
+        particleRegistry.register(VWParticles.VERDANT_BIOMES_AMBIENCE, VerdantBiomesEnvironmentAmbiance.Provider::new);
+        particleRegistry.register(VWParticles.VERIXIUM_POWDER_RAIN, VerixiumPowderRainParticle.Provider::new);
+        particleRegistry.register(VWParticles.MIGHT_PARALYZE, MightParalyzeParticle.Provider::new);
+        particleRegistry.register(VWParticles.EXT_SNOWFLAKE, ExtendedSnowflakeParticle.Provider::new);
 
         EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, VWEntities.VERDANT_SPRUCE_BOAT,
                 context -> new BoatRenderer(context, VWModelLayerProvider.VERDANT_SPRUCE_BOAT));
@@ -128,14 +129,16 @@ public class TOTVWClient implements ClientModInitializer {
         });
     }
 
-    private static int getRainbowColor() {
+    static ParticleProviderRegistry particleRegistry = ParticleProviderRegistry.getInstance();
+
+    static int getRainbowColor() {
         float hue = (System.currentTimeMillis() % 4000) / 1000.0f;
         return Color.HSBtoRGB(hue, 0.75f, 1.0f);
     }
-    private static String getEnchantmentKey(String key) {
+    static String enchantKey(String key) {
         return "enchantment." + TOTVW.MOD_ID + "." + key;
     }
-    private static String getEffectKey(String key) {
+    static String effectKey(String key) {
         return "effect." + TOTVW.MOD_ID + "." + key;
     }
 }

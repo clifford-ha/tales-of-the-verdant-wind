@@ -36,7 +36,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.List;
 import java.util.function.Predicate;
 
-import static cliffordha.totvw.util.ExtUtil.isInBiome;
+import static cliffordha.totvw.util.StateGetter.isInBiome;
 
 @Mixin(Villager.class)
 public class VillagerEntityMixin {

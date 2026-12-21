@@ -6,10 +6,9 @@ import cliffordha.totvw.networking.packets.TetherDataPayload;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.attachments.Runestone;
 import cliffordha.totvw.registry.attachments.TetherData;
-import cliffordha.totvw.util.TextUtil;
+import cliffordha.totvw.util.TextFormat;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -206,7 +205,7 @@ public class TetherScreen extends Screen {
         );
 
         graphics.fillGradient(0, 0, this.width, this.height, COLOR_BG, COLOR_SHADE);
-        graphics.text(this.font, TextUtil.fText(FTextStyle.BOLD, "Runestone: Tether Manager"), listLeft, Mth.ceil(this.height * 0.1), TITLE_COLOR, false);
+        graphics.text(this.font, TextFormat.fText(FTextStyle.BOLD, "Runestone: Tether Manager"), listLeft, Mth.ceil(this.height * 0.1), TITLE_COLOR, false);
 
         Set<String> listed = new HashSet<>(blacklist());
         int end = Math.min(filtered.size(), scroll + visibleRows());

@@ -20,6 +20,8 @@ public class TalesOfTheVerdantWind implements ModInitializer, TerraBlenderApi {
 	@Override
 	public void onInitialize() {
 		TOTVW.sendStat(TOTVW.MOD_NAME_LONG + " (or TOTVW for short) started initializing...");
+		VWConfig.loadAndVerify();
+
 		VWItems.register();
 		VWBlocks.register();
 
@@ -39,16 +41,16 @@ public class TalesOfTheVerdantWind implements ModInitializer, TerraBlenderApi {
 
 		VWRootPlacerTypes.register();
 		VWBiomeModifications.register();
+		WorldEvents.register();
 
 		TextPopup.register();
 
 		VWCommands.register();
-		VWLootTables.registerModifiers();
-
-		VWConfig.loadAndVerify();
+		VWLootTables.register();
 
 		VWNetworking.register();
 		ServerboundPackets.register();
+		TOTVW.sendStat(TOTVW.MOD_NAME_LONG + " is up and running!");
 	}
 
 	@Override

@@ -2,7 +2,7 @@ package cliffordha.totvw.item.pages.handbooks;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
-import static cliffordha.totvw.util.TextUtil.*;
+import static cliffordha.totvw.util.TextFormat.*;
 
 public class FeatureHandbook {
     public static final String titleVerdantTypeWolves = cText(AQUA, "Verdant-type Wolves");
@@ -10,6 +10,7 @@ public class FeatureHandbook {
     public static final String titleBenedictionReturnPosition = cText(AQUA, "Benediction Return Point");
     public static final String titleRevivalByProxy = cText(AQUA, "Revival by Proxy");
     public static final String titleTrustSystem = cText(GOLD, "Alliance [Trust System]");
+    public static final String titleTheWakingFog = "The Waking Fog";
 
     public static String revivalByProxy() {
         return
@@ -78,6 +79,15 @@ public class FeatureHandbook {
                 + nextParagraph
 
                 + "Unsynced Status: Removing a trusted player gets automatically removed from the other player's list if available. In cases where it fails to auto-sync, the data becomes unsynced and the one without data must manually request again to fix the problem. While in this state, the damage protection will not work.";
+    }
+    public static String theWakingFog() {
+        return
+                "Some biomes are affected by the Fragmented World's influence and its unstable nature causes it dispel a blinding fog from time to time, making it difficult to see. This is called the Waking Fog. You can remove its effect via the following states:"
+                + nextParagraph
+
+                + "• Have the Benediction of the Verdant Mountains enchantment" + nextLine
+                + "• Wind Veil or Blessing of the Verdant Wind effect is active" + nextLine
+                + "• Staying close to a Lodestone Wind Core";
     }
 
 

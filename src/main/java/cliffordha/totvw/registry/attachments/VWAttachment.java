@@ -32,6 +32,8 @@ public class VWAttachment {
     public static final AttachmentType<HavocData> HAVOC_DATA = registerHavocData("havoc_data");
     public static final AttachmentType<Integer> LIFT_DURATION = registerUnsyncedInt("list_duration");
 
+    public static final AttachmentType<WakingFog> WAKING_FOG = registerWakingFog("waking_fog");
+
 
 
     public static final List<AttachmentType<?>> WOLF_ATTACHMENTS = List.of(

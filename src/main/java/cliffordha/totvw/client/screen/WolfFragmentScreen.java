@@ -8,8 +8,8 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 
 import java.util.function.Supplier;
 
-import static cliffordha.totvw.util.TextUtil.cText;
-import static cliffordha.totvw.util.TextUtil.fText;
+import static cliffordha.totvw.util.TextFormat.cText;
+import static cliffordha.totvw.util.TextFormat.fText;
 
 public class WolfFragmentScreen extends WolfTextScreen {
     public WolfFragmentScreen(Supplier<String> liveSupplier, Supplier<Wolf> wolfSupplier) {

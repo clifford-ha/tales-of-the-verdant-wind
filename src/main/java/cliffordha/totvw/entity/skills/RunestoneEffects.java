@@ -7,8 +7,9 @@ import cliffordha.totvw.registry.*;
 import cliffordha.totvw.registry.attachments.*;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.TimeUtil;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.SoundPlayer;
+import cliffordha.totvw.util.TimeManager;
+import cliffordha.totvw.util.StateGetter;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.server.level.ServerLevel;
@@ -32,7 +33,9 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.EffectManager.*;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class RunestoneEffects {
     public static final AttachmentType<Runestone> RUNESTONE_TYPE = WolfAttachment.RUNESTONE_TYPE;
@@ -59,13 +62,13 @@ public class RunestoneEffects {
 
         boolean inNether = isDimension(wolf, Level.NETHER) || isDimension(owner, Level.NETHER);
         if (owner.hasEffect(VWEffects.HAVOC)) {
-            if (level.getGameTime() % 60 == 0 && !ExtUtil.isSameDimension(wolf, player)) {
+            if (level.getGameTime() % 60 == 0 && !StateGetter.isSameDimension(wolf, player)) {
                 if (inNether) return;
                 owner.removeEffect(VWEffects.HAVOC);
             }
         } else {
 
-            boolean applied = ExtUtil.isSameDimension(wolf, player) || inNether;
+            boolean applied = StateGetter.isSameDimension(wolf, player) || inNether;
             if (cdHavoc <= 0 && applied) {
                 addEffect(player, VWEffects.HAVOC, 60, 0);
 
@@ -101,7 +104,7 @@ public class RunestoneEffects {
             }
         }
 
-        playSound(player, VWSounds.WOLF_SKILL_PARALYZE, SoundSource.PLAYERS, false);
+        SoundPlayer.playSound(player, VWSounds.WOLF_SKILL_PARALYZE, SoundSource.PLAYERS, false);
         sendToChat(player, VWColors.HAVOC_PARTICLE, true, "Activated Havoc: " + data.type().getName());
         sendParticles(HavocEffect.HAVOC_PARTICLE, player.level(), player.blockPosition(), 32, 3);
     }
@@ -113,7 +116,7 @@ public class RunestoneEffects {
             attacker.setHealth(4);
         }
         ServerLevel level = (ServerLevel) attacker.level();
-        int duration = type == HavocType.VOID ? TimeUtil.minToSec(5) : TimeUtil.minToSec(2) + 30;
+        int duration = type == HavocType.VOID ? TimeManager.minToSec(5) : TimeManager.minToSec(2) + 30;
         attacker.hurtServer(level, VWDamageTypes.havoc(level), 4f);
         addEffect(attacker, VWEffects.PARALYZE, 10, 0);
         addEffect(attacker, MobEffects.GLOWING, duration, 0);
@@ -136,8 +139,8 @@ public class RunestoneEffects {
         if (type == HavocType.ANNIHILATION) {
             addOrStackEffect(victim, MobEffects.WEAKNESS, 6, 1, true);
             addOrStackEffect(victim, MobEffects.HUNGER, 12, 0, true);
-            ExtUtil.rewriteEffect(victim, MobEffects.RESISTANCE, 3);
-            ExtUtil.rewriteEffect(victim, MobEffects.FIRE_RESISTANCE, 3);
+            rewriteEffect(victim, MobEffects.RESISTANCE, 3);
+            rewriteEffect(victim, MobEffects.FIRE_RESISTANCE, 3);
 
         } else if (type == HavocType.EXPULSION) {
             if (victim instanceof Player p) {
@@ -153,7 +156,7 @@ public class RunestoneEffects {
                             || stack.is(Items.TOTEM_OF_UNDYING);
                     if (isItem) {
                         inventory.removeItem(stack);
-                        playSound(victim, SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, false);
+                        SoundPlayer.playSound(victim, SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, false);
                         break;
                     }
                 }
@@ -206,7 +209,7 @@ public class RunestoneEffects {
 
             List<Entity> scanner = level.getEntities(
                     wolf,
-                    ExtUtil.scanArea(wolf, Math.min(SCAN_SIZE, 24)),
+                    StateGetter.scanArea(wolf, Math.min(SCAN_SIZE, 24)),
                     test -> isEqualEntityID(entity, test)
             ).stream().limit(LINK_LIMIT).toList();
 

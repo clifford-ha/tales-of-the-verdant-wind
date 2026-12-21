@@ -3,7 +3,7 @@ package cliffordha.totvw.item.pages.contents;
 import cliffordha.totvw.item.pages.ScatteredPageItem;
 import net.minecraft.world.entity.player.Player;
 
-import static cliffordha.totvw.util.TextUtil.*;
+import static cliffordha.totvw.util.TextFormat.*;
 
 public class VillagerDiaries {
     private static Player player;

@@ -7,15 +7,13 @@ import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
 
-public class TextUtil {
+public class TextFormat {
     public static String nameWrap(LivingEntity entity) {
         return "[" + entity.getPlainTextName() + "]";
     }
@@ -70,7 +68,7 @@ public class TextUtil {
     public static String tText(boolean test, boolean test2, String isTrue, String isFalse, boolean nextLine) {
         if (nextLine) {
             String finalText = tText(test, test2, isTrue, isFalse);
-            return finalText.isEmpty() ? "": finalText + TextUtil.nextLine;
+            return finalText.isEmpty() ? "": finalText + TextFormat.nextLine;
         } else {
             return tText(test, test2, isTrue, isFalse);
         }
@@ -81,7 +79,7 @@ public class TextUtil {
     public static String tText(boolean test, String isTrue, boolean nextLine) {
         if (nextLine) {
             String finalText = tText(test, isTrue);
-            return finalText.isEmpty() ? "": finalText + TextUtil.nextLine;
+            return finalText.isEmpty() ? "": finalText + TextFormat.nextLine;
         }
         return test ? isTrue : "";
     }

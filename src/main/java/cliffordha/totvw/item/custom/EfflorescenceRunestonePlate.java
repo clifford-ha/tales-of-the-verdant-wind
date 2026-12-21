@@ -2,7 +2,9 @@ package cliffordha.totvw.item.custom;
 
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.util.TimeUtil;
+import cliffordha.totvw.util.MessageSender;
+import cliffordha.totvw.util.SoundPlayer;
+import cliffordha.totvw.util.TimeManager;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -19,9 +21,6 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Consumer;
-
-import static cliffordha.totvw.util.ExtUtil.playSound;
-import static cliffordha.totvw.util.ExtUtil.sendToChat;
 
 public class EfflorescenceRunestonePlate extends Item {
     public EfflorescenceRunestonePlate(Properties properties) {
@@ -41,7 +40,7 @@ public class EfflorescenceRunestonePlate extends Item {
         ItemStack stack = getBonemeal(player);
 
         if (stack == null || stack.count() < 5) {
-            sendToChat(player, true, "You need at least 5 bonemeal to use this!");
+            MessageSender.sendToChat(player, true, "You need at least 5 bonemeal to use this!");
             player.getCooldowns().addCooldown(new ItemStack(this), 10);
             return InteractionResult.FAIL;
         }
@@ -50,11 +49,11 @@ public class EfflorescenceRunestonePlate extends Item {
             int currentStacks = player.getAttachedOrElse(VWAttachment.VERDANT_BLOOM_STACK, 0);
             player.setAttached(VWAttachment.VERDANT_BLOOM_STACK, currentStacks + 50);
             stack.consume(5, player);
-            player.getCooldowns().addCooldown(new ItemStack(this), TimeUtil.tickDuration(1, 30));
+            player.getCooldowns().addCooldown(new ItemStack(this), TimeManager.tickDuration(1, 30));
 
             if (level.isClientSide()) {
-                playSound(player, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, true);
-                sendToChat(player, false, "You gained 50 Verdant Bloom stacks!");
+                SoundPlayer.playSound(player, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, true);
+                MessageSender.sendToChat(player, false, "You gained 50 Verdant Bloom stacks!");
             }
 
             return InteractionResult.SUCCESS;

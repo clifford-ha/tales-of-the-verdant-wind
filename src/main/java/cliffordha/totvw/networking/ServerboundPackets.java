@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
-import static cliffordha.totvw.util.ExtUtil.sendToChat;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
 
 public class ServerboundPackets {
     public static void register() {

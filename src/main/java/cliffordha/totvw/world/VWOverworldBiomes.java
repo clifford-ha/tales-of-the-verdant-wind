@@ -54,8 +54,8 @@ public class VWOverworldBiomes {
                             ).build())
                     .mobSpawnSettings(spawner.build()).generationSettings(biome.build())
                     .setAttribute(EnvironmentAttributes.INCREASED_FIRE_BURNOUT, true)
-                    .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 1024f)
-                    .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x48d9c1))
+                    .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 256f)
+                    .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(ARGB.color(0.5f, 0x48d9c1)))
                     .setAttribute(EnvironmentAttributes.WATER_FOG_END_DISTANCE, 128f)
                     .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_JAGGED_PEAKS))
                     .build();
@@ -101,8 +101,8 @@ public class VWOverworldBiomes {
                 .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x90e1d5))
                 .setAttribute(EnvironmentAttributes.SUNRISE_SUNSET_COLOR, ARGB.vector4fFromARGB32(0xb6e1af))
                 .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.vector4fFromARGB32(0xaefff3))
-                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x48d9c1))
-                .setAttribute(EnvironmentAttributes.WATER_FOG_END_DISTANCE, 32f)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(ARGB.color(0.7f, 0x48d9c1)))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_END_DISTANCE, 96f)
                 .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_FOREST))
                 .build();
     }

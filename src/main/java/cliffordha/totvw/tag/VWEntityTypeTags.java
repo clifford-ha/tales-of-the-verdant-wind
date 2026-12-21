@@ -10,7 +10,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 
 import java.util.concurrent.CompletableFuture;
-import static cliffordha.totvw.tag.VWTagHelpers.entity;
+import static cliffordha.totvw.tag.TagHelpers.entity;
 
 public class VWEntityTypeTags extends FabricTagsProvider.EntityTypeTagsProvider {
     public VWEntityTypeTags(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {

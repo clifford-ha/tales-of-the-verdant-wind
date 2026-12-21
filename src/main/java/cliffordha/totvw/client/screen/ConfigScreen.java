@@ -19,6 +19,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import oshi.util.tuples.Pair;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -30,6 +31,11 @@ import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
 public class ConfigScreen extends Screen {
+    List<Pair<String, String>> VERSION_NAMES = List.of(
+            new Pair<>("1.2.2", "To Be Born Anew")
+    );
+    final String OC_NOV = "—— Birth of the Verdant Wind ——";
+    
     private enum ListShown {
         CLIENT("Client"), SERVER("Server"), DEBUG("Debug"), INFO("Info");
         private final String label;
@@ -411,12 +417,12 @@ public class ConfigScreen extends Screen {
                 case FEBRUARY -> entries.add(new DescEntry("—— Happy Valentine's! ——", ""));
                 case MARCH -> entries.add(new DescEntry("—— Spookiest Month Ever! ——", ""));
                 case DECEMBER -> entries.add(new DescEntry("—— Happy Holidays! ——", ""));
-                case NOVEMBER -> entries.add(new DescEntry("—— Birth of the Verdant Wind ——", ""));
+                case NOVEMBER -> entries.add(new DescEntry(OC_NOV, ""));
                 default -> {
 
                 }
             }
-            entries.add(new DescEntry("Version: " + TOTVW.VERSION, ""));
+            entries.add(new DescEntry(TOTVW.VERSION, ""));
         }
         scroll = Math.clamp(scroll, 0, maxScroll());
     }

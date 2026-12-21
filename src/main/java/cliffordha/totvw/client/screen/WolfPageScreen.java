@@ -17,8 +17,7 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 import java.util.List;
 import java.util.function.Supplier;
 
-import static cliffordha.totvw.client.screen.ConfigScreen.text;
-import static cliffordha.totvw.util.TextUtil.cText;
+import static cliffordha.totvw.util.TextFormat.cText;
 
 public class WolfPageScreen extends WolfTextScreen {
     private final String pageTitle;

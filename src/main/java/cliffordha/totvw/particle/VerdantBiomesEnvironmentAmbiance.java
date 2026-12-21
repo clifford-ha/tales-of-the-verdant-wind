@@ -4,7 +4,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
@@ -46,10 +45,10 @@ public class VerdantBiomesEnvironmentAmbiance extends SingleQuadParticle {
         }
     }
     
-    public static class VerdantBiomesEnvironmentAmbianceProvider implements ParticleProvider<SimpleParticleType> {
+    public static class Provider implements ParticleProvider<SimpleParticleType> {
         protected SpriteSet sprite;
 
-        public VerdantBiomesEnvironmentAmbianceProvider(SpriteSet sprite) {
+        public Provider(SpriteSet sprite) {
             this.sprite = sprite;
         }
 

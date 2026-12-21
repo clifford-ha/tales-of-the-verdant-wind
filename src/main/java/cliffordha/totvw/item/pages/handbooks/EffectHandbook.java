@@ -2,7 +2,7 @@ package cliffordha.totvw.item.pages.handbooks;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
-import static cliffordha.totvw.util.TextUtil.*;
+import static cliffordha.totvw.util.TextFormat.*;
 
 public class EffectHandbook {
     public static final String descBenediction = "Benediction of the Verdant Mountains";

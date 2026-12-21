@@ -30,8 +30,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
-import static cliffordha.totvw.util.ExtUtil.scanArea;
-import static cliffordha.totvw.util.ExtUtil.sendToChat;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
+import static cliffordha.totvw.util.StateGetter.scanArea;
 
 public class InteractionEvent {
     public static InteractionResult onEntityInteractEvent(Player player, Entity entity, InteractionHand hand) {

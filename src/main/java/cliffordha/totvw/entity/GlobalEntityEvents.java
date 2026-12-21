@@ -18,7 +18,8 @@ import cliffordha.totvw.registry.attachments.WolfFragmentData;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
-
+import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.MessageSender;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.entity.event.v1.effect.EffectEventContext;
@@ -54,7 +55,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 import static cliffordha.totvw.TOTVW.sendClassRegisterLog;
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class GlobalEntityEvents {
     public static void register() {
@@ -141,8 +142,8 @@ public class GlobalEntityEvents {
                 playerWardenSlayer.getInventory().add(new ItemStack(VWItems.GENESIS_RUNESTONE_PLATE));
                 playerWardenSlayer.setAttached(PlayerAttachment.GENESIS_RUNESTONE_ACQUISITION_COUNT, acquisition + 1);
 
-                sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, playerWardenSlayer.blockPosition(), 12, 3);
-                sendToChat(playerWardenSlayer, VWColors.VERDANT_WIND, false, "Verdant Wind's Benediction: You have been granted a Genesis Runestone Plate.");
+                EffectManager.sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, playerWardenSlayer.blockPosition(), 12, 3);
+                MessageSender.sendToChat(playerWardenSlayer, VWColors.VERDANT_WIND, false, "Verdant Wind's Benediction: You have been granted a Genesis Runestone Plate.");
             }
         }
 

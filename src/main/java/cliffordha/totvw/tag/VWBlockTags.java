@@ -15,39 +15,29 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-import static cliffordha.totvw.tag.VWTagHelpers.*;
+import static cliffordha.totvw.tag.TagHelpers.*;
 
 public class VWBlockTags extends FabricTagsProvider.BlockTagsProvider {
     public VWBlockTags(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
+    public static final TagKey<Block> VERDANT_BLOCKS = create("verdant_blocks");
+    public static final TagKey<Block> VERIXIUM_BLOCKS = create("verixium_blocks");
+    public static final TagKey<Block> VERDANT_SPRUCE_LOGS = create("verdant_spruce_logs");
+    public static final TagKey<Block> VERDANT_MOSS_REPLACEABLE = create("verdant_moss_replaceable");
+
     @Override
     protected void addTags(HolderLookup.@NonNull Provider wrapperLookup) {
-        getOrCreateRawBuilder(VERDANT_BLOCKS)
-                .add(block(VWBlocks.VERIXIUM_STONE_ORE))
-                .add(block(VWBlocks.VERIXIUM_DEEPSLATE_ORE))
-                .add(block(VWBlocks.VERIXIUM_POWDER_BLOCK))
-                .add(block(VWBlocks.VERDANT_MOSS_BLOCK))
-                .add(block(VWBlocks.VERDANT_SPRUCE_LEAVES))
-                .add(block(VWBlocks.VERDANT_SPRUCE_SAPLING))
-                .add(block(VWBlocks.VERDANT_SPRUCE_PLANKS))
-                .add(block(VWBlocks.VERDANT_SPRUCE_LOG))
-                .add(block(VWBlocks.VERDANT_SPRUCE_WOOD))
-                .add(block(VWBlocks.STRIPPED_VERDANT_SPRUCE_LOG))
-                .add(block(VWBlocks.STRIPPED_VERDANT_SPRUCE_WOOD))
-                .add(block(VWBlocks.VERDANT_SPRUCE_SLAB))
-                .add(block(VWBlocks.VERDANT_SPRUCE_STAIRS))
-                .add(block(VWBlocks.VERDANT_SPRUCE_FENCE))
-                .add(block(VWBlocks.VERDANT_SPRUCE_FENCE_GATE))
-                .add(block(VWBlocks.VERDANT_SPRUCE_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_WALL_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_HANGING_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_WALL_HANGING_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_SHELF))
-                .add(block(VWBlocks.VERDANT_SPRUCE_BUTTON))
-                .add(block(VWBlocks.VERDANT_SPRUCE_PRESSURE_PLATE))
-                .add(block(VWBlocks.VERDANT_SPRUCE_DOOR));
+        for (Block verdantBlock : VWBlocks.VERDANT_BLOCKS) {
+            getOrCreateRawBuilder(VERDANT_BLOCKS)
+                    .add(block(verdantBlock));
+        }
+
+        for (Block verixiumBlock : VWBlocks.VERIXIUM_BLOCKS) {
+            getOrCreateRawBuilder(VERIXIUM_BLOCKS)
+                    .add(block(verixiumBlock));
+        }
 
         getOrCreateRawBuilder(VERDANT_MOSS_REPLACEABLE)
                 .addTag(BlockTags.DIRT.location())
@@ -95,22 +85,7 @@ public class VWBlockTags extends FabricTagsProvider.BlockTagsProvider {
                 .add(block(VWBlocks.IRIDESCENT_GLASS_PANE));
 
         getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_AXE)
-                .add(block(VWBlocks.VERDANT_SPRUCE_PLANKS))
-                .add(block(VWBlocks.VERDANT_SPRUCE_LOG))
-                .add(block(VWBlocks.VERDANT_SPRUCE_WOOD))
-                .add(block(VWBlocks.STRIPPED_VERDANT_SPRUCE_LOG))
-                .add(block(VWBlocks.STRIPPED_VERDANT_SPRUCE_WOOD))
-                .add(block(VWBlocks.VERDANT_SPRUCE_SLAB))
-                .add(block(VWBlocks.VERDANT_SPRUCE_STAIRS))
-                .add(block(VWBlocks.VERDANT_SPRUCE_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_WALL_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_HANGING_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_WALL_HANGING_SIGN))
-                .add(block(VWBlocks.VERDANT_SPRUCE_FENCE))
-                .add(block(VWBlocks.VERDANT_SPRUCE_FENCE_GATE))
-                .add(block(VWBlocks.VERDANT_SPRUCE_BUTTON))
-                .add(block(VWBlocks.VERDANT_SPRUCE_PRESSURE_PLATE))
-                .add(block(VWBlocks.VERDANT_SPRUCE_DOOR));
+                .addTag(VERDANT_BLOCKS.location());
 
         getOrCreateRawBuilder(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(block(VWBlocks.VERIXIUM_POWDER_BLOCK));
@@ -170,10 +145,6 @@ public class VWBlockTags extends FabricTagsProvider.BlockTagsProvider {
         getOrCreateRawBuilder(BlockTags.OVERWORLD_NATURAL_LOGS)
                 .addTag(VWBlockTags.VERDANT_SPRUCE_LOGS.location());
     }
-
-    public static final TagKey<Block> VERDANT_BLOCKS = create("verdant_blocks");
-    public static final TagKey<Block> VERDANT_SPRUCE_LOGS = create("verdant_spruce_logs");
-    public static final TagKey<Block> VERDANT_MOSS_REPLACEABLE = create("verdant_moss_replaceable");
 
     private static TagKey<Block> create(String name) {
         return TagKey.create(Registries.BLOCK, TOTVW.registerID(name));

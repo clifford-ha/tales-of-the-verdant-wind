@@ -3,6 +3,7 @@ package cliffordha.totvw.registry;
 import cliffordha.totvw.block.*;
 import cliffordha.totvw.block.custom.*;
 import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.fluid.VerixiumFluid;
 import cliffordha.totvw.world.tree.VWTreeGrowers;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -71,7 +73,7 @@ public class VWBlocks {
     public static final Block VERIXIUM_FLUID = registerBlock("verixium_fluid",
             (properties) -> new LiquidBlock(VWFluids.VERIXIUM_FLUID, properties
                     .mapColor(MapColor.COLOR_CYAN)
-                    .lightLevel(_ -> 14)
+                    .lightLevel(_ -> 13)
                     .noLootTable()
                     .liquid()
             ),
@@ -296,6 +298,41 @@ public class VWBlocks {
             .recipeGroupPrefix("wooden")
             .recipeUnlockedBy("has_planks")
             .getFamily();
+
+    public static List<Block> VERIXIUM_BLOCKS = List.of(
+            VERIXIUM_STONE_ORE,
+            VERIXIUM_DEEPSLATE_ORE,
+            VERIXIUM_FLUID,
+            VERIXIUM_POWDER_BLOCK
+    );
+    public static List<Block> VERDANT_BLOCKS = List.of(
+            VERDANT_SPRUCE_LOG,
+            STRIPPED_VERDANT_SPRUCE_LOG,
+            VERDANT_SPRUCE_LEAVES,
+            VERDANT_SPRUCE_WOOD,
+            STRIPPED_VERDANT_SPRUCE_WOOD,
+            VERDANT_SPRUCE_PLANKS,
+            VERDANT_SPRUCE_SLAB,
+            VERDANT_SPRUCE_STAIRS,
+
+            VERDANT_SPRUCE_DOOR,
+            VERDANT_SPRUCE_TRAPDOOR,
+            VERDANT_SPRUCE_FENCE,
+            VERDANT_SPRUCE_FENCE_GATE,
+            VERDANT_SPRUCE_SIGN,
+            VERDANT_SPRUCE_WALL_SIGN,
+            VERDANT_SPRUCE_BUTTON,
+            VERDANT_SPRUCE_PRESSURE_PLATE,
+            VERDANT_SPRUCE_SHELF,
+            VERDANT_SPRUCE_WALL_SIGN,
+            VERDANT_SPRUCE_WALL_HANGING_SIGN,
+            VERDANT_SPRUCE_STORAGE_BOX
+    );
+    public static List<Block> MISC_BLOCKS = List.of(
+            IRIDESCENT_GLASS,
+            IRIDESCENT_GLASS_PANE,
+            LODESTONE_WIND_CORE
+    );
 
 
     public static void register() {

@@ -15,7 +15,7 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-import static cliffordha.totvw.tag.VWTagHelpers.item;
+import static cliffordha.totvw.tag.TagHelpers.item;
 
 public class VWItemTags extends FabricTagsProvider.ItemTagsProvider {
     public VWItemTags(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {

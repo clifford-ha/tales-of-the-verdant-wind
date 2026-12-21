@@ -9,7 +9,10 @@ import cliffordha.totvw.registry.VWEnchantments;
 import cliffordha.totvw.registry.attachments.Runestone;
 import cliffordha.totvw.registry.attachments.WolfFragmentData;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-import cliffordha.totvw.util.TextUtil;
+import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.MessageSender;
+import cliffordha.totvw.util.SoundPlayer;
+import cliffordha.totvw.util.TextFormat;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -32,7 +35,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.StateGetter.*;
 
 public class WitheringEffect {
     public static final ParticleOptions FRAGMENT_PARTICLE = new DustParticleOptions(VWColors.WITHERING, 1.0f);
@@ -45,7 +48,7 @@ public class WitheringEffect {
             if (cooldown <= 0 && exclusive) trySummon(level, wolf, player, victim);
         }
 
-        restartEffect(victim, MobEffects.WITHER, ACTIVE_WITHERING + 2, Math.min(ACTIVE_WITHERING - 1, 2));
+        EffectManager.restartEffect(victim, MobEffects.WITHER, ACTIVE_WITHERING + 2, Math.min(ACTIVE_WITHERING - 1, 2));
     }
     private static void trySummon(ServerLevel level, Wolf wolf, LivingEntity player, LivingEntity victim) {
         if (!wolf.hasAttached(WolfAttachment.FRAGMENT_DATA) && player != null) {
@@ -100,13 +103,13 @@ public class WitheringEffect {
                 level.addFreshEntity(fragment);
 
                 SkillManager.startCooldown(wolf, WolfSkills.SUMMON_FRAGMENTED_WOLF, SkillCD.BASE_FRAGMENTED_WOLF_SUMMON);
-                sendToChat(player, true, TextUtil.nameWrap(wolf) + " A Fragmented Wolf has been summoned!");
+                MessageSender.sendToChat(player, true, TextFormat.nameWrap(wolf) + " A Fragmented Wolf has been summoned!");
             }
         }
     }
     public static void unloadFragmentedWolf(ServerLevel level, Wolf wolf) {
-        playSound(wolf, SoundEvents.BEACON_DEACTIVATE, SoundSource.NEUTRAL, false);
-        sendParticles(FRAGMENT_PARTICLE, level, wolf.blockPosition(), 24, 1.2);
+        SoundPlayer.playSound(wolf, SoundEvents.BEACON_DEACTIVATE, SoundSource.NEUTRAL, false);
+        EffectManager.sendParticles(FRAGMENT_PARTICLE, level, wolf.blockPosition(), 24, 1.2);
         wolf.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
     }
     public static void unloadPreviouslySummoned(ServerLevel level) {

@@ -33,7 +33,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 import java.util.*;
 
-import static cliffordha.totvw.util.ExtUtil.*;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
 
 public class VWCommands {
     public static void register() {

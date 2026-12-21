@@ -3,7 +3,6 @@ package cliffordha.totvw.datagen;
 import cliffordha.totvw.registry.VWBlocks;
 import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.tag.VWItemTags;
-import cliffordha.totvw.util.TimeUtil;
 
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;

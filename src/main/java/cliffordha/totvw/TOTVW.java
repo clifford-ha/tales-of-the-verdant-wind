@@ -23,6 +23,7 @@ public class TOTVW {
     }
 
     public static void sendClassRegisterLog(String className) {
+        if (!IN_DEVELOPMENT) return;
         TOTVW.LOGGER.info("{} registered!", className);
     }
 

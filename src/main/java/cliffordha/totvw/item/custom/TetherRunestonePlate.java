@@ -3,7 +3,7 @@ package cliffordha.totvw.item.custom;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
 import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.util.ExtUtil;
+import cliffordha.totvw.util.EffectManager;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-import static cliffordha.totvw.util.ExtUtil.sendToChat;
+import static cliffordha.totvw.util.MessageSender.sendToChat;
 
 public class TetherRunestonePlate extends Item {
     public TetherRunestonePlate(Properties properties) {
@@ -74,7 +74,7 @@ public class TetherRunestonePlate extends Item {
                             wolf.unRide();
                             wolf.setOrderedToSit(false);
                             wolf.dropLeash();
-                            ExtUtil.addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
+                            EffectManager.addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
 
                             wolf.teleportToPortalDestination(serverLevel,
                                     new TeleportTransition(
@@ -97,7 +97,7 @@ public class TetherRunestonePlate extends Item {
                         wolf.dropLeash();
 
                         wolf.teleportTo(player.getX(), player.getY(), player.getZ());
-                        ExtUtil.addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
+                        EffectManager.addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
                     }
                 }
                 int countA = recall.size();

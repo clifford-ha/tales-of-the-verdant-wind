@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import java.util.List;
 import java.util.function.Supplier;
 
-import static cliffordha.totvw.util.TextUtil.fText;
+import static cliffordha.totvw.util.TextFormat.fText;
 
 public class HandbookScreen extends VWScreen {
     public record Entry(String label, Supplier<String> info) {}
@@ -65,7 +65,8 @@ public class HandbookScreen extends VWScreen {
             new Entry(FeatureHandbook.titleVerdantTypeVillagers, FeatureHandbook::verdantTypeVillagers),
             new Entry(FeatureHandbook.titleRevivalByProxy, FeatureHandbook::revivalByProxy),
             new Entry(FeatureHandbook.titleBenedictionReturnPosition, FeatureHandbook::benedictionSpawnpointInfo),
-            new Entry(FeatureHandbook.titleTrustSystem, FeatureHandbook::trustSystemInfo)
+            new Entry(FeatureHandbook.titleTrustSystem, FeatureHandbook::trustSystemInfo),
+            new Entry(FeatureHandbook.titleTheWakingFog, FeatureHandbook::theWakingFog)
     );
 
     private static List<Entry> entries(int type) {

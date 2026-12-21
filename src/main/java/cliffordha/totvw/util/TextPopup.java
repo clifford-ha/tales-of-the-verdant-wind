@@ -34,7 +34,7 @@ public class TextPopup {
     );
 
     private static int lifetime() {
-        return ExtUtil.random.nextIntBetweenInclusive(17, 33);
+        return StateGetter.random.nextIntBetweenInclusive(17, 33);
     }
     private static final double RISE_PER_TICK = 0.04;
 
@@ -155,8 +155,8 @@ public class TextPopup {
             text.setBillboardConstraints(Display.BillboardConstraints.CENTER);
             text.setGlowingTag(true);
 
-            double d1 = ExtUtil.random.nextDouble() * (target.getBbWidth() * 1.3D) - (target.getBbWidth());
-            double d2 = ExtUtil.random.nextDouble() + ExtUtil.random.nextDouble() * (target.getBbWidth() * 1.3D) - (target.getBbWidth());
+            double d1 = StateGetter.random.nextDouble() * (target.getBbWidth() * 1.3D) - (target.getBbWidth());
+            double d2 = StateGetter.random.nextDouble() + StateGetter.random.nextDouble() * (target.getBbWidth() * 1.3D) - (target.getBbWidth());
             double ypos = target.getY() + (target.getBbHeight() * Math.clamp(level.getRandom().nextDouble(), 0.4, 0.8));
             ypos = name.contains("^") ? target.getY() - 2 : ypos;
 

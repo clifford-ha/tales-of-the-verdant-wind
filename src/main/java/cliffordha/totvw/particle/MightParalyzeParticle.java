@@ -62,10 +62,10 @@ public class MightParalyzeParticle extends SingleQuadParticle {
 
     private final float baseQuadSize;
 
-    public static class MightParalyzeParticleProvider implements ParticleProvider<SimpleParticleType> {
+    public static class Provider implements ParticleProvider<SimpleParticleType> {
         protected SpriteSet sprite;
 
-        public MightParalyzeParticleProvider(SpriteSet sprite) {
+        public Provider(SpriteSet sprite) {
             this.sprite = sprite;
         }
 
