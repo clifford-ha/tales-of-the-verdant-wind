@@ -30,6 +30,7 @@ public class VWOverworldBiomes {
         spawner.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityType.ZOMBIE, 2, 2));
         spawner.addSpawn(MobCategory.MONSTER, 30, new MobSpawnSettings.SpawnerData(EntityType.SKELETON, 2, 2));
 
+        spawner.addSpawn(MobCategory.WATER_AMBIENT, 1, new MobSpawnSettings.SpawnerData(EntityType.TROPICAL_FISH, 1, 1));
         spawner.build();
 
         addVerdantDefaults(biome);
@@ -69,6 +70,8 @@ public class VWOverworldBiomes {
 
         spawner.addSpawn(MobCategory.MONSTER, 30, new MobSpawnSettings.SpawnerData(EntityType.ZOMBIE, 2, 2));
         spawner.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityType.SKELETON, 2, 2));
+
+        spawner.addSpawn(MobCategory.WATER_AMBIENT, 1, new MobSpawnSettings.SpawnerData(EntityType.TROPICAL_FISH, 1, 1));
 
         spawner.build();
 
