@@ -2,9 +2,9 @@ package cliffordha.totvw.registry;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.entity.WolfBenedictionHelper;
-import cliffordha.totvw.registry.attachments.NameHolder;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.NameHolder;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -322,27 +322,6 @@ public class VWCommands {
                         context.getSource().sendSuccess(() -> Component.literal("Tried loading saved wolves from file"), true);
                         return 1;
                     }));
-            /*
-            dispatcher.register(Commands.literal("totvw")
-                    .then(Commands.literal("place-village-pools")
-                    .then(Commands.argument("root", IntegerArgumentType.integer(0, 1))
-                    .then(Commands.argument("type", BoolArgumentType.bool())
-                    .then(Commands.argument("folder", StringArgumentType.string())
-                    .executes(context -> {
-                        boolean type = context.getArgument("type", Boolean.class);
-                        String folder;
-                        if (!type) {
-                            folder = StringArgumentType.getString(context, "folder");
-                        } else {
-                            folder = "zombie/" + StringArgumentType.getString(context, "folder");
-                        }
-                        int root = IntegerArgumentType.getInteger(context, "root");
-                        return placeTaigaVillagePools(context.getSource(), root, folder);
-                    })
-                    ))))
-            );
-
-             */
         });
     }
     private static void removeOwnerFromAggressorList(Player player, List<Wolf> wolves) {

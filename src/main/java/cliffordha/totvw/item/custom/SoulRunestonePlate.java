@@ -2,10 +2,12 @@ package cliffordha.totvw.item.custom;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.util.CooldownManager;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.TextFormat;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;
 import net.minecraft.nbt.ListTag;
@@ -41,12 +43,11 @@ public class SoulRunestonePlate extends Item {
         super(properties);
     }
 
-    private static final Component SOUL = Component.literal("§lSoul Runestone Plate§r").withColor(VWColors.RUNESTONE_SOUL);
     private static boolean ACTIVE = false;
 
     @Override
     public Component getName(ItemStack itemStack) {
-        return ACTIVE ? SOUL : super.getName(itemStack);
+        return ACTIVE ? super.getName(itemStack).copy().withStyle(ChatFormatting.BOLD).withColor(VWColors.RUNESTONE_SOUL) : super.getName(itemStack);
     }
 
     @Override
@@ -57,8 +58,9 @@ public class SoulRunestonePlate extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        CooldownManager manager = CooldownManager.INSTANCE;
         if (!(player.level() instanceof ServerLevel serverLevel)) return InteractionResult.FAIL;
-        if (player.getCooldowns().isOnCooldown(new ItemStack(this))) return InteractionResult.FAIL;
+        if (manager.hasCooldown(player, this)) return InteractionResult.FAIL;
         if (!player.isCrouching()) return InteractionResult.FAIL;
 
         boolean notOnGround = player.isFallFlying() || level.getBlockState(player.blockPosition().below()).isAir();
@@ -66,7 +68,7 @@ public class SoulRunestonePlate extends Item {
             String errorGround = "You can only summon when on ground!";
             sendToChat(player, false, errorGround);
 
-            player.getCooldowns().addCooldown(new ItemStack(this), 20);
+            manager.addCooldown(player, this, 20);
             return InteractionResult.FAIL;
         }
         List<CompoundTag> souls = player.getAttachedOrElse(WOLF_SOULS, List.of());
@@ -74,14 +76,14 @@ public class SoulRunestonePlate extends Item {
         if (!player.hasAttached(WOLF_SOULS) || souls.isEmpty()) {
             sendToChat(player, false, "You currently have no wolf souls to summon!");
 
-            player.getCooldowns().addCooldown(new ItemStack(this), 20);
+            manager.addCooldown(player, this, 20);
             return InteractionResult.FAIL;
 
         } else {
             if (player.getAttachedOrElse(PlayerAttachment.WOLF_ATROCITY_COUNT, 0) > 10) {
                 sendToChat(player, VWColors.BLOODLUST_MUTED, false, "The runestone rejected your summoning request...");
 
-                player.getCooldowns().addCooldown(new ItemStack(this), 60);
+                manager.addCooldown(player, this, 60);
                 return InteractionResult.FAIL;
             }
 
@@ -104,7 +106,7 @@ public class SoulRunestonePlate extends Item {
             sendToChat(player, false, message);
 
             processAdditional(player, souls.size(), true);
-            player.getCooldowns().addCooldown(new ItemStack(this), 30);
+            manager.addCooldown(player, this, 40);
             return InteractionResult.SUCCESS;
         }
     }

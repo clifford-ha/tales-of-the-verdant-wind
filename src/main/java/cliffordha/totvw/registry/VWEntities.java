@@ -2,6 +2,7 @@ package cliffordha.totvw.registry;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.entity.GlobalEntityEvents;
+import cliffordha.totvw.util.TextPopup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -33,6 +34,7 @@ public class VWEntities {
 
     public static void register() {
         GlobalEntityEvents.register();
+        TextPopup.register();
         sendClassRegisterLog("Entities");
     }
 }

@@ -40,14 +40,13 @@ public class VWBlockTags extends FabricTagsProvider.BlockTagsProvider {
         }
 
         getOrCreateRawBuilder(VERDANT_MOSS_REPLACEABLE)
-                .addTag(BlockTags.DIRT.location())
+                .addOptionalTag(BlockTags.DIRT.location())
                 .addOptionalTag(BlockTags.STONE_ORE_REPLACEABLES.location())
                 .addOptionalTag(BlockTags.DEEPSLATE_ORE_REPLACEABLES.location())
                 .addOptionalTag(BlockTags.SAND.location())
                 .add(block(Blocks.GRAVEL))
                 .add(block(Blocks.GRASS_BLOCK))
                 .add(block(Blocks.MYCELIUM));
-
 
         getOrCreateRawBuilder(BlockTags.LEAVES)
                 .add(block(VWBlocks.VERDANT_SPRUCE_LEAVES));
@@ -57,7 +56,7 @@ public class VWBlockTags extends FabricTagsProvider.BlockTagsProvider {
                 .add(block(VWBlocks.VERDANT_SPRUCE_LOG))
                 .add(block(VWBlocks.VERDANT_SPRUCE_WOOD));
 
-        getOrCreateRawBuilder(BlockTags.DIRT)
+        getOrCreateRawBuilder(BlockTags.GRASS_BLOCKS)
                 .add(block(VWBlocks.VERDANT_MOSS_BLOCK));
 
         getOrCreateRawBuilder(BlockTags.FLOWERS)

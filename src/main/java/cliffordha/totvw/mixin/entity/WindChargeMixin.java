@@ -1,7 +1,7 @@
 package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.enchantment.ArcticWindsEffect;
-import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.StateGetter;
 import net.minecraft.core.particles.ParticleTypes;

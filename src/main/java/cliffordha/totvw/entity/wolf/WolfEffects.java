@@ -7,14 +7,15 @@ import cliffordha.totvw.entity.MobEnchantmentRecord;
 import cliffordha.totvw.entity.skill.*;
 import cliffordha.totvw.enchantment.ArcticWindsEffect;
 import cliffordha.totvw.enchantment.IgnitionEffect;
-import cliffordha.totvw.entity.skills.RunestoneEffects;
+import cliffordha.totvw.entity.runestone.RunestoneEffects;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
 import cliffordha.totvw.registry.VWSounds;
-import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.registry.attachments.WolfFragmentData;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.attachment.VWAttachment;
+import cliffordha.totvw.attachment.WolfFragmentData;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
+import cliffordha.totvw.util.NumberValidator;
 import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TextPopup;
 
@@ -34,6 +35,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
@@ -46,7 +48,7 @@ import static cliffordha.totvw.util.StateGetter.*;
 
 public class WolfEffects {
     public static void onPostAttack(Wolf wolf, ServerLevel level, @Nullable LivingEntity linkVictim, boolean exclusive) {
-        var victim = exclusive ? VWWolfBehaviors.CURRENT_VICTIM.get() : linkVictim;
+        var victim = exclusive ? WolfBehaviors.CURRENT_VICTIM.get() : linkVictim;
         if (victim == null) return;
         LivingEntity player = wolf.getOwner();
         RandomSource random = wolf.getRandom();
@@ -71,7 +73,7 @@ public class WolfEffects {
                 itemStack.setDamageValue(itemStack.getDamageValue() - repair);
                 if (random.nextFloat() < 0.33f) {
                     sendParticles(ParticleTypes.GLOW, level, wolf.blockPosition(), 3, 0.5);
-                    SoundPlayer.playSound(wolf, SoundEvents.WOLF_ARMOR_REPAIR, SoundSource.NEUTRAL, true);
+                    SoundPlayer.playSound(SoundEvents.WOLF_ARMOR_REPAIR, wolf, SoundSource.NEUTRAL);
                 }
             }
         }
@@ -89,7 +91,7 @@ public class WolfEffects {
 
         // ordered
         if (enchantment.hasIgnition()) {
-            IgnitionEffect.onAttack(level, wolf, victim, exclusive);
+            IgnitionEffect.onAttack(level, wolf, victim);
 
         } else if (enchantment.hasArcticWinds()) {
             ArcticWindsEffect.applyEffectsOnHit(wolf, victim, level, enchantment.getArcticWinds(), exclusive);
@@ -154,7 +156,7 @@ public class WolfEffects {
                     TextPopup.showBold(wolf, victim, "PARALYZED!", 1.7f + random.nextFloat());
                     SkillManager.startCooldown(wolf, skill, cooldownFromBase(level, SkillCD.BASE_PARALYZE));
 
-                    SoundPlayer.playSound(victim, VWSounds.WOLF_SKILL_PARALYZE, SoundSource.HOSTILE, 0.1f, 0.55f + level.getRandom().nextFloat(), false);
+                    SoundPlayer.playSound(VWSounds.WOLF_SKILL_PARALYZE, victim, SoundSource.HOSTILE);
                 }
             }
         }
@@ -184,7 +186,7 @@ public class WolfEffects {
                     int finalCD = cooldownFromBase(level, SkillCD.BASE_RUPTURE, decreaseTime);
                     BLEEDING_DMG += finalDMG;
                     sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, victim.blockPosition().below(), 1, 0);
-                    SoundPlayer.playSound(victim, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, true);
+                    SoundPlayer.playSound(SoundEvents.PLAYER_ATTACK_CRIT, victim, SoundSource.PLAYERS);
 
                     TextPopup.showBold(wolf, victim, "RUPTURED! " + Mth.floor(finalDMG), VWColors.MIGHT, 1.7f + random.nextFloat());
 
@@ -207,8 +209,9 @@ public class WolfEffects {
             if (player != null && player.getHealth() < player.getMaxHealth()) {
                 float healStrength = getHealStrength(MobEnchantmentRecord.of(player));
                 float baseCap = enchantment.getGnawing() > 1 ? player.getMaxHealth() * 0.4f : player.getMaxHealth() * 0.2f;
-                player.heal(Math.min(baseCap, healStrength));
-                TextPopup.show(wolf, player, "+" + (double) Math.min(baseCap, healStrength), VWColors.GNAWING, 1 + random.nextFloat());
+                double computedHeal = NumberValidator.getDouble(Math.min(baseCap, healStrength));
+                player.heal((float) computedHeal);
+                TextPopup.showBold(wolf, player, "+" + computedHeal, VWColors.GNAWING, 1.4 + random.nextDouble());
             }
         }
 
@@ -221,7 +224,7 @@ public class WolfEffects {
             armorTick(wolf, level);
         }
         Runestone type = Runestone.getType(wolf);
-        RunestoneEffects.onTickRunestoneEffect(wolf, level, type);
+        RunestoneEffects.INSTANCE.onTickRunestoneEffect(wolf, level, type);
         if (type != Runestone.EMPTY) {
             ParticleOptions t;
             int n;
@@ -266,7 +269,7 @@ public class WolfEffects {
             }
         }
     }
-    private static void armorTick(Wolf wolf, ServerLevel level) {
+    static void armorTick(Wolf wolf, ServerLevel level) {
         LivingEntity player = wolf.getOwner();
 
         var enchantment = WolfEnchantmentRecord.of(wolf);
@@ -314,6 +317,11 @@ public class WolfEffects {
     public static void applyFinalDamage(ServerLevel level, Wolf wolf, LivingEntity target, DamageSource source, float damage, boolean isFromEnchantment) {
         if (damage <= 0) return;
         if (target == null) return;
+        boolean hasRunestone = Runestone.hasTether(wolf);
+        source = hasRunestone ? VWDamageTypes.tetherProxy(level) : source;
+        if (hasRunestone && target instanceof Monster monster) {
+            monster.setTarget(wolf);
+        }
         if (!isFromEnchantment) {
             target.hurtServer(level, source, Mth.ceil(wolf.getAttributeValue(Attributes.ATTACK_DAMAGE)));
 

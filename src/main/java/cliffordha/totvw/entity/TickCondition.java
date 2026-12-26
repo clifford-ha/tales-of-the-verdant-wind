@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 public interface TickCondition {
     boolean test(ServerLevel level);
 
-    /*
     default TickCondition and(TickCondition other) {
         return (level) -> this.test(level) && other.test(level);
     }
@@ -16,7 +15,6 @@ public interface TickCondition {
     default TickCondition negate() {
         return (level) -> !this.test(level);
     }
-     */
 
     static TickCondition alwaysTrue() {return (_) -> true;}
 

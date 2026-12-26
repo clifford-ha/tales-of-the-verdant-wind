@@ -1,18 +1,19 @@
 package cliffordha.totvw.entity.skill;
 
+import cliffordha.totvw.attachment.AttachmentUtil;
 import cliffordha.totvw.config.VWConfig;
-import cliffordha.totvw.registry.VWSounds;
-import cliffordha.totvw.registry.attachments.PlayerPrefs;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-
+import cliffordha.totvw.attachment.PlayerPrefs;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.util.MessageSender;
-import cliffordha.totvw.util.SoundPlayer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
+
+import java.util.List;
+
+import static cliffordha.totvw.util.SoundPlayer.*;
 
 public class SkillManager {
     public static void startCooldown(LivingEntity entity, SkillDefinition skill, int duration) {
@@ -30,6 +31,13 @@ public class SkillManager {
         return entity.getAttachedOrElse(skill.cooldown(), 0) > 0;
     }
 
+    @SafeVarargs
+    public static void depleteCooldown(LivingEntity entity, AttachmentType<Integer>... skillList) {
+        for (AttachmentType<Integer> skillCD : skillList) {
+            depleteCooldown(entity, skillCD);
+        }
+    }
+
     public static void depleteCooldown(LivingEntity entity, AttachmentType<Integer> skillCD) {
         int current = entity.getAttachedOrElse(skillCD, 0);
         if (current <= 0) {
@@ -42,17 +50,22 @@ public class SkillManager {
     public static void playNotification(LivingEntity entity) {
         if (entity instanceof Player player) {
             if (cannotPlaySound(player)) return;
-            SoundPlayer.playStaticSound(player, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
+            playNotif(player);
 
         } else if (entity instanceof Wolf wolf && wolf.getOwner() instanceof Player player) {
             if (cannotPlaySound(player)) return;
-            SoundPlayer.playStaticSound(player, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
+            playNotif(player);
         }
     }
     private static boolean cannotPlaySound(Player player) {
         return !player.getAttachedOrElse(PlayerPrefs.ENABLE_NOTIFIERS, VWConfig.get().SYNCED_ENABLE_NOTIFIERS);
     }
 
+    public static void processCDNotify(LivingEntity entity, SkillDefinition... skill) {
+        for (SkillDefinition s : skill) {
+            processCDNotify(entity, s);
+        }
+    }
     public static void processCDNotify(LivingEntity entity, SkillDefinition skill) {
         int cd = entity.getAttachedOrElse(skill.cooldown(), 0);
         int notifyFlag = entity.getAttachedOrElse(skill.notifier(), 0);
@@ -63,32 +76,31 @@ public class SkillManager {
             } else if (entity instanceof Player player) {
                 MessageSender.sendToChat(player, false, skill.skillName() + " is ready!");
             }
-            SoundPlayer.playStaticSound(entity, VWSounds.NOTIFY, SoundSource.PLAYERS, false);
+            playNotif(entity);
             entity.removeAttached(skill.notifier());
         }
     }
 
     public static void setPlayerConfiguration(Player player) {
-        int CD_VERDANT_BLESSING = player.getAttachedOrElse(PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND, 0);
-        int CD_HAVOC_AMP = player.getAttachedOrElse(PlayerAttachment.CD_HAVOC, 0);
-
-        if (CD_VERDANT_BLESSING > 0) player.removeAttached(PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND);
-        if (CD_HAVOC_AMP > 0) player.removeAttached(PlayerAttachment.CD_HAVOC);
+        AttachmentUtil.removeAllIf(player, List.of(
+                PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND,
+                PlayerAttachment.CD_HAVOC
+        ));
     }
-
     public static void setPlayerOtherConfiguration(Player player) {
-        int COUNTER_VILLAGER_ATROCITY = player.getAttachedOrElse(PlayerAttachment.VILLAGER_ATROCITY_COUNT, 0);
-        int COUNTER_WOLF_ATROCITY = player.getAttachedOrElse(PlayerAttachment.WOLF_ATROCITY_COUNT, 0);
-
-        if (COUNTER_VILLAGER_ATROCITY > 0) player.removeAttached(PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND);
-        if (COUNTER_WOLF_ATROCITY > 0) player.removeAttached(PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND);
+        AttachmentUtil.removeAllIf(player, List.of(
+                PlayerAttachment.VILLAGER_ATROCITY_COUNT,
+                PlayerAttachment.WOLF_ATROCITY_COUNT
+        ));
     }
 
     public static void resetWolfCooldowns(Wolf wolf) {
-        wolf.removeAttached(WolfAttachment.CD_BLESSING_OF_THE_VERDANT_WIND);
-        wolf.removeAttached(WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE);
-        wolf.removeAttached(WolfAttachment.CD_MIGHT_SKILL_RUPTURE);
-        wolf.removeAttached(WolfAttachment.CD_IGNORE_HIGH_DAMAGE);
-        wolf.removeAttached(WolfAttachment.CD_WOLF_FRAGMENT_SUMMON);
+        AttachmentUtil.removeAllIf(wolf, List.of(
+                WolfAttachment.CD_BLESSING_OF_THE_VERDANT_WIND,
+                WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE,
+                WolfAttachment.CD_MIGHT_SKILL_RUPTURE,
+                WolfAttachment.CD_IGNORE_HIGH_DAMAGE,
+                WolfAttachment.CD_WOLF_FRAGMENT_SUMMON
+        ));
     }
 }

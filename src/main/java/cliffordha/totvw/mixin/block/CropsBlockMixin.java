@@ -1,11 +1,12 @@
 package cliffordha.totvw.mixin.block;
 
 import cliffordha.totvw.item.custom.EfflorescenceRunestonePlate;
-import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.StateGetter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -20,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -60,11 +60,11 @@ public abstract class CropsBlockMixin {
 
         if (wolfIsPresent) {
             entity = wolves.getFirst();
-            checkTick(entity, state, level, pos, random);
+            checkTick(entity, level, pos, random);
 
         } else if (playerIsPresent) {
             entity = players.getFirst();
-            checkTick(entity, state, level, pos, random);
+            checkTick(entity, level, pos, random);
 
         } else {
             alwaysTick = false;
@@ -72,30 +72,20 @@ public abstract class CropsBlockMixin {
     }
 
     @Unique
-    private void checkTick(LivingEntity entity, BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        CropBlock crop = (CropBlock) (Object) this;
-
-        for (int i = 0; i < crop.getMaxAge(); i++) {
-            crop.performBonemeal(level, random, pos, state, BonemealSource.MOB);
-        }
-
-        if (random.nextBoolean()) {
-            CropBlock cropNorth = getCropBlock(pos.north(), level);
-            applyBonemeal(cropNorth, level, pos.north());
-
-            CropBlock cropEast = getCropBlock(pos.east(), level);
-            applyBonemeal(cropEast, level, pos.east());
-        } else {
-            CropBlock cropSouth = getCropBlock(pos.south(), level);
-            applyBonemeal(cropSouth, level, pos.south());
-
-            CropBlock cropWest = getCropBlock(pos.west(), level);
-            applyBonemeal(cropWest, level, pos.west());
+    private void checkTick(LivingEntity entity, ServerLevel level, BlockPos pos, RandomSource random) {
+        for (Direction direction : Direction.values()) {
+            CropBlock block = getCropBlock(pos.relative(direction), level);
+            if (random.nextBoolean()) continue;
+            applyBonemeal(block, level, pos.relative(direction));
         }
 
         if (entity instanceof Player player) {
             int stack = player.getAttachedOrElse(VWAttachment.VERDANT_BLOOM_STACK, 0);
-            player.setAttached(VWAttachment.VERDANT_BLOOM_STACK, stack - 1);
+            if (stack > 0) {
+                player.setAttached(VWAttachment.VERDANT_BLOOM_STACK, Math.max(0, stack - 1));
+            } else {
+                player.removeAttached(VWAttachment.VERDANT_BLOOM_STACK);
+            }
         }
 
         alwaysTick = true;
@@ -109,8 +99,7 @@ public abstract class CropsBlockMixin {
     @Unique
     private static void applyBonemeal(CropBlock block, ServerLevel level, BlockPos pos) {
         if (block == null) return;
-        if (block.getAge(level.getBlockState(pos)) >= block.getMaxAge()) return;
-        block.performBonemeal(level, level.getRandom(), pos, block.defaultBlockState(), BonemealSource.MOB);
+        block.growCrops(level, pos, level.getBlockState(pos));
         particle(level, pos);
     }
     @Unique
@@ -134,7 +123,8 @@ public abstract class CropsBlockMixin {
     }
     @Inject(method = "entityInside", at = @At("HEAD"))
     private void wolfNear(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise, CallbackInfo ci) {
-        if (level.isClientSide()) return;
+        if (!(entity.level() instanceof ServerLevel serverLevel)) return;
+
         CropBlock crop = (CropBlock) (Object) this;
 
         boolean shouldGrowByWolf = crop.getAge(state) < crop.getMaxAge()
@@ -147,13 +137,14 @@ public abstract class CropsBlockMixin {
                 && player.getInventory().contains(new ItemStack(Items.BONE_MEAL));
 
         if (shouldGrowByWolf || shouldGrowByPlayer) {
-            crop.growCrops(level, pos, state);
-            particle((ServerLevel) level, pos);
+            crop.growCrops(serverLevel, pos, state);
+            particle(serverLevel, pos);
 
-            if (level.getRandom().nextFloat() < 0.2f && entity instanceof Player player) {
+            if (serverLevel.getRandom().nextFloat() < 0.2f && entity instanceof Player player) {
                 int currentStack = player.getAttachedOrElse(VWAttachment.VERDANT_BLOOM_STACK, 0);
                 player.setAttached(VWAttachment.VERDANT_BLOOM_STACK, Math.max(0, currentStack - 1));
 
+                if (player.isCreative()) return;
                 ItemStack stack = EfflorescenceRunestonePlate.getBonemeal(player);
                 boolean amount = StateGetter.isInBiome(player, BiomeTags.HAS_DESERT_PYRAMID);
                 if (stack != null) {

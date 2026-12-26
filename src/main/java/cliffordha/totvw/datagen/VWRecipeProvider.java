@@ -50,6 +50,9 @@ public class VWRecipeProvider extends FabricRecipeProvider {
 
             @Override
             public void buildRecipes() {
+                VWPotionBrewingBuilder potionBuilder = new VWPotionBrewingBuilder(output);
+                potionBuilder.buildRecipes();
+
                 shaped(RecipeCategory.MISC, VWBlocks.VERIXIUM_POWDER_BLOCK, 1)
                         .pattern("XXX")
                         .pattern("XXX")

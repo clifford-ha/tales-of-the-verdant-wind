@@ -1,6 +1,6 @@
 package cliffordha.totvw.mixin.entity;
 
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.animal.wolf.Wolf;

@@ -3,9 +3,9 @@ package cliffordha.totvw.mixin.entity;
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.entity.skill.SkillManager;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
-import cliffordha.totvw.registry.attachments.entity.VillagerAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.VillagerAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;

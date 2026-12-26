@@ -2,11 +2,11 @@ package cliffordha.totvw.effect;
 
 import cliffordha.totvw.entity.skill.SkillCD;
 import cliffordha.totvw.registry.VWColors;
-import cliffordha.totvw.registry.attachments.HavocData;
-import cliffordha.totvw.registry.attachments.HavocType;
+import cliffordha.totvw.attachment.HavocData;
+import cliffordha.totvw.attachment.HavocType;
 
-import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.VWAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.network.chat.Component;

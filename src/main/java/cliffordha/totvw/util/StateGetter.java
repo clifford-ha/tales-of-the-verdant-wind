@@ -11,6 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -22,8 +23,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.Nullable;
 
 public class StateGetter {
+    public static @Nullable Player resolveRecipient(Entity entity) {
+        return switch (entity) {
+            case Player player -> player;
+            case Wolf wolf when wolf.getOwner() instanceof Player player -> player;
+            case null, default -> null;
+        };
+    }
+
     public static boolean isInBiome(LivingEntity entity, TagKey<Biome> biome) {
         return entity.level().getBiome(entity.blockPosition()).is(biome);
     }

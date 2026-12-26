@@ -1,7 +1,7 @@
 package cliffordha.totvw.entity.status;
 
-import cliffordha.totvw.registry.attachments.*;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.*;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.animal.wolf.Wolf;

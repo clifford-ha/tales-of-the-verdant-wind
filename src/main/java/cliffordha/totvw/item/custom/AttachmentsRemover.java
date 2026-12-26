@@ -1,6 +1,6 @@
 package cliffordha.totvw.item.custom;
 
-import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.util.MessageSender;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.world.InteractionHand;

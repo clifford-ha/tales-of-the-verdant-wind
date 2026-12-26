@@ -2,6 +2,7 @@ package cliffordha.totvw.item.custom;
 
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -15,12 +16,11 @@ public class HavocRunestonePlate extends Item {
     public HavocRunestonePlate(Properties properties) {
         super(properties);
     }
-    private static final Component HAVOC = Component.literal("§lHavoc Runestone Plate§r").withColor(VWColors.RUNESTONE_HAVOC);
     private static boolean ACTIVE = false;
 
     @Override
     public Component getName(ItemStack itemStack) {
-        return ACTIVE ? HAVOC : super.getName(itemStack);
+        return ACTIVE ? super.getName(itemStack).copy().withStyle(ChatFormatting.BOLD).withColor(VWColors.RUNESTONE_HAVOC) : super.getName(itemStack);
     }
 
     @Override

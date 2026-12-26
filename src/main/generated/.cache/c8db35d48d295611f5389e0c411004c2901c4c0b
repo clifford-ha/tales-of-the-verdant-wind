@@ -1,0 +1,7 @@
+// 26.4.1	-999999999-01-01T00:00:00	Wolf Additions: TOTVW/Tags for minecraft:fluid
+0defad2ca7c6e4de09e5aa5c6b9f0726ca85d2de data/minecraft/tags/fluid/bubble_column_can_occupy.json
+0defad2ca7c6e4de09e5aa5c6b9f0726ca85d2de data/minecraft/tags/fluid/entity_floatable.json
+0defad2ca7c6e4de09e5aa5c6b9f0726ca85d2de data/minecraft/tags/fluid/supports_lily_pad.json
+0defad2ca7c6e4de09e5aa5c6b9f0726ca85d2de data/minecraft/tags/fluid/supports_sugar_cane_adjacently.json
+0defad2ca7c6e4de09e5aa5c6b9f0726ca85d2de data/minecraft/tags/fluid/swimmable.json
+fbe8d499a6db31ab971c023472515e02b43ac3eb data/tales-of-the-verdant-wind/tags/fluid/verixium_fluid.json

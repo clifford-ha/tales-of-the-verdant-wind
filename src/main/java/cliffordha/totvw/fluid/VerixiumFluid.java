@@ -2,6 +2,7 @@ package cliffordha.totvw.fluid;
 
 import cliffordha.totvw.registry.*;
 import cliffordha.totvw.tag.VWBiomeTags;
+import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.StateGetter;
 import cliffordha.totvw.util.RKTools;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
@@ -32,21 +33,19 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.*;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.OptionalDouble;
 
 import static cliffordha.totvw.util.EffectManager.*;
 import static cliffordha.totvw.util.StateGetter.*;
 
+@SuppressWarnings("NullableProblems")
 public class VerixiumFluid extends WaterFluid {
     private static final Direction[] ALL_DIRECTIONS = { Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN, Direction.UP};
 
@@ -92,12 +91,8 @@ public class VerixiumFluid extends WaterFluid {
 
     @Override
     public void animateTick(Level level, BlockPos pos, FluidState fluidState, RandomSource random) {
-        double glowX = (double)pos.getX() + random.nextDouble() * 9.0 - 3.0;
-        double glowY = (double)pos.getY() + random.nextDouble() * 3.0;
-        double glowZ = (double)pos.getZ() + random.nextDouble() * 9.0 - 3.0;
-
         if (random.nextDouble() <= 0.1) {
-            level.addParticle(VWParticles.VERDANT_BIOMES_AMBIENCE, glowX, glowY, glowZ, 3D, 1D, 3D);
+            sendParticles(VWParticles.VERDANT_BIOMES_AMBIENCE, level, pos, 1);
         }
         super.animateTick(level, pos, fluidState, random);
     }
@@ -107,14 +102,13 @@ public class VerixiumFluid extends WaterFluid {
         level.scheduleTick(pos, this, 20);
         convertToDeepslate(level, pos);
 
-        double randomD = level.getRandom().nextDouble();
-        float randomF = level.getRandom().nextFloat();
-        if (StateGetter.isInBiome(level, pos, BiomeTags.IS_NETHER) && randomF < 0.33f) {
+        if (StateGetter.isInBiome(level, pos, BiomeTags.IS_NETHER) && level.getRandom().nextFloat() < 0.33f) {
+            sendParticles(ParticleTypes.SMOKE, level, pos, 1);
+            SoundPlayer.playSound(SoundEvents.LAVA_EXTINGUISH, level, SoundSource.BLOCKS, pos);
             level.destroyBlock(pos, false);
-            level.addParticle(ParticleTypes.SMOKE, (double)pos.getX() + randomD, (double)pos.getY() + randomD, (double)pos.getZ() + randomD, 0.0F, 0.0F, 0.0F);
-            level.playLocalSound(pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.2F + randomF * 0.2F, 0.9F + randomF * 0.15F, false);
+        } else {
+            super.tick(level, pos, blockState, fluidState);
         }
-        super.tick(level, pos, blockState, fluidState);
     }
 
     @Override

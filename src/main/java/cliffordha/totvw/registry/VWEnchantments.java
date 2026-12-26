@@ -109,24 +109,14 @@ public class VWEnchantments {
     }
     public static int entityEnchantmentLVL(LivingEntity player, ResourceKey<Enchantment> enchantment) {
         if (player == null) return 0;
-        ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
-        ItemStack feet = player.getItemBySlot(EquipmentSlot.FEET);
-        ItemStack body = player.getItemBySlot(EquipmentSlot.BODY);
-        int helmetLVL = 0;
-        int chestLVL = 0;
-        int legsLVL = 0;
-        int feetLVL = 0;
-        int bodyLVL = 0;
 
-        if (!helmet.isEmpty()) helmetLVL = getEnchantment(helmet, player, enchantment);
-        if (!chest.isEmpty()) chestLVL = getEnchantment(chest, player, enchantment);
-        if (!legs.isEmpty()) legsLVL = getEnchantment(legs, player, enchantment);
-        if (!feet.isEmpty()) feetLVL = getEnchantment(feet, player, enchantment);
-        if (!body.isEmpty()) bodyLVL = getEnchantment(body, player, enchantment);
+        EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.BODY};
+        int total = 0;
 
-        return helmetLVL + chestLVL + legsLVL + feetLVL + bodyLVL;
+        for (EquipmentSlot slot : slots) {
+            total += entityEnchantmentLVL(player, slot, enchantment);
+        }
+        return total;
     }
     private static int getEnchantment(ItemStack stack, LivingEntity player, ResourceKey<Enchantment> enchantment) {
         return stack.getEnchantments().getLevel(player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(enchantment));
@@ -154,7 +144,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "benediction_of_the_verdant_mountains"),
+                                BENEDICTION_OF_THE_VERDANT_MOUNTAINS.identifier(),
                                 Attributes.ATTACK_DAMAGE,
                                 LevelBasedValue.perLevel(3.0f, 0.0f),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -174,7 +164,7 @@ public class VWEnchantments {
                         EquipmentSlotGroup.BODY
                 )).withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES, new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_armor_enhancement_kit"),
+                                WOLF_ARMOR_ENHANCEMENT_KIT.identifier(),
                                 Attributes.MAX_HEALTH,
                                 LevelBasedValue.constant(8),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -182,7 +172,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_armor_enhancement_kit"),
+                                WOLF_ARMOR_ENHANCEMENT_KIT.identifier(),
                                 Attributes.ATTACK_SPEED,
                                 LevelBasedValue.constant(1.0f),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -191,7 +181,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_armor_enhancement_kit"),
+                                WOLF_ARMOR_ENHANCEMENT_KIT.identifier(),
                                 Attributes.KNOCKBACK_RESISTANCE,
                                 LevelBasedValue.constant(0.1f),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -200,7 +190,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_armor_enhancement_kit"),
+                                WOLF_ARMOR_ENHANCEMENT_KIT.identifier(),
                                 Attributes.WATER_MOVEMENT_EFFICIENCY,
                                 LevelBasedValue.constant(0.15f),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -277,7 +267,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_effect_bloodlust"),
+                                WOLF_EFFECT_BLOODLUST.identifier(),
                                 Attributes.ATTACK_DAMAGE,
                                 LevelBasedValue.perLevel(1.0f, 1.0f),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -286,7 +276,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_effect_bloodlust"),
+                                WOLF_EFFECT_BLOODLUST.identifier(),
                                 Attributes.ATTACK_KNOCKBACK,
                                 LevelBasedValue.constant(2),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -308,7 +298,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_effect_might"),
+                                WOLF_EFFECT_MIGHT.identifier(),
                                 Attributes.ATTACK_DAMAGE,
                                 LevelBasedValue.perLevel(1.0f, 1.0f),
                                 AttributeModifier.Operation.ADD_VALUE
@@ -317,7 +307,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_effect_might"),
+                                WOLF_EFFECT_MIGHT.identifier(),
                                 Attributes.FALL_DAMAGE_MULTIPLIER,
                                 LevelBasedValue.perLevel(-0.10f, -0.05f),
                                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
@@ -365,7 +355,7 @@ public class VWEnchantments {
                 .withEffect(
                         EnchantmentEffectComponents.ATTRIBUTES,
                         new EnchantmentAttributeEffect(
-                                TOTVW.registerID( "wolf_effect_arctic_dominance"),
+                                WOLF_EFFECT_ARCTIC_WINDS.identifier(),
                                 Attributes.BURNING_TIME,
                                 LevelBasedValue.perLevel(-0.2f, -0.05f),
                                 AttributeModifier.Operation.ADD_VALUE

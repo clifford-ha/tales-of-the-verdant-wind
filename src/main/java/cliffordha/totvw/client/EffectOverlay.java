@@ -1,11 +1,12 @@
 package cliffordha.totvw.client;
 
-import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.attachment.AttachmentUtil;
+import cliffordha.totvw.attachment.ColorFade;
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.registry.VWBlocks;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -17,20 +18,50 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Player;
 
+import static cliffordha.totvw.TOTVW.registerID;
+
 public final class EffectOverlay {
-    private static final Identifier WAKING_FOG_OVERLAY = TOTVW.registerID("waking_fog_overlay");
-    private static final Identifier VERIXIUM_FLUID_OVERLAY = TOTVW.registerID("verixium_fluid_overlay");
-    private static final Identifier BLOODLUST_OVERLAY = TOTVW.registerID("bloodlust_overlay");
-    private static final Identifier PARALYZE_OVERLAY = TOTVW.registerID("paralyze_overlay");
+    private static final Identifier WAKING_FOG_OVERLAY = registerID("waking_fog_overlay");
+    private static final Identifier VERIXIUM_FLUID_OVERLAY = registerID("verixium_fluid_overlay");
+    private static final Identifier BLOODLUST_OVERLAY = registerID("bloodlust_overlay");
+    private static final Identifier PARALYZE_OVERLAY = registerID("paralyze_overlay");
+    private static final Identifier TOP_LAYER_OVERLAY = registerID("top_layer_overlay");
 
     private static final float BLOODLUST_PULSE_SPEED_MS = (float) (Math.PI * 2.0 / 2000.0);
-    public static float SINE = Mth.sin(Util.getMillis() * BLOODLUST_PULSE_SPEED_MS);
 
     public static void register() {
-        HudElementRegistry.addFirst(BLOODLUST_OVERLAY, EffectOverlay::bloodlustOverlay);
+        HudElementRegistry.addFirst(TOP_LAYER_OVERLAY, EffectOverlay::topLayerOverlay);
+        HudElementRegistry.attachElementAfter(TOP_LAYER_OVERLAY, BLOODLUST_OVERLAY, EffectOverlay::bloodlustOverlay);
         HudElementRegistry.attachElementAfter(BLOODLUST_OVERLAY, PARALYZE_OVERLAY, EffectOverlay::paralyzeOverlay);
         HudElementRegistry.attachElementAfter(PARALYZE_OVERLAY, WAKING_FOG_OVERLAY, EffectOverlay::wakingFogOverlay);
         HudElementRegistry.attachElementAfter(WAKING_FOG_OVERLAY, VERIXIUM_FLUID_OVERLAY, EffectOverlay::verixiumFluidOverlay);
+    }
+
+    private static void topLayerOverlay(GuiGraphicsExtractor graphics) {
+        if (player() == null || overlaysDisabled()) return;
+
+        ColorFade fade = player().getAttachedOrElse(PlayerAttachment.COLOR_FADE, ColorFade.NONE);
+        if (fade != ColorFade.NONE) {
+            graphics.fill(
+                    0, 0,
+                    getWidth(), getHeight(),
+                    ARGB.color(fade.opacity(), fade.color())
+            );
+
+            fade = player().getAttachedOrElse(PlayerAttachment.COLOR_FADE, ColorFade.NONE);
+            if (fade != ColorFade.NONE) {
+                player().setAttached(PlayerAttachment.COLOR_FADE, fade.type() == ColorFade.FADE.OUT ? fade.decrementOpacity() : fade.incrementOpacity());
+            }
+            if (fade.type() == ColorFade.FADE.IN) {
+                if (fade.opacity() >= 1.0f) {
+                    player().setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_OUT);
+                }
+            } else if (fade.type() == ColorFade.FADE.OUT) {
+                if (fade.opacity() <= 0.0f) {
+                    AttachmentUtil.removeIf(player(), PlayerAttachment.COLOR_FADE);
+                }
+            }
+        }
     }
 
     private static void wakingFogOverlay(GuiGraphicsExtractor graphics) {
@@ -51,7 +82,6 @@ public final class EffectOverlay {
         BlockPos pos = Minecraft.getInstance().gameRenderer.mainCamera().blockPosition();
         if (level().getBlockState(pos).is(VWBlocks.VERIXIUM_FLUID)) {
             graphics.fill(0, 0, getWidth(), getHeight(), ARGB.color(0.4f, VWColors.VERDANT_WIND));
-            graphics.blurBeforeThisStratum();
         }
     }
 

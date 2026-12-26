@@ -7,8 +7,8 @@ import cliffordha.totvw.util.TextPopup;
 import cliffordha.totvw.entity.wolf.WolfEnchantmentRecord;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEnchantments;
-import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.VWAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
@@ -33,7 +33,6 @@ import java.util.List;
 
 import static cliffordha.totvw.util.SoundPlayer.playSound;
 import static cliffordha.totvw.util.StateGetter.*;
-import static cliffordha.totvw.util.StateGetter.random;
 
 public class ArcticWindsEffect {
     public static void run(Wolf wolf, ServerLevel level, int enchantmentLevel) {
@@ -86,7 +85,7 @@ public class ArcticWindsEffect {
                 setFrostBound(victim, 1);
                 if (exclusive) setFlashFreeze(wolf, -trigger);
                 setAffliction(victim, -trigger);
-                playSound(victim, SoundEvents.PLAYER_HURT_FREEZE, SoundSource.HOSTILE, false);
+                playSound(SoundEvents.PLAYER_HURT_FREEZE, victim, SoundSource.HOSTILE);
             }
         }
 
@@ -135,7 +134,7 @@ public class ArcticWindsEffect {
         }
 
         EffectManager.sendParticles(ParticleTypes.LAVA, level, entity.blockPosition(), 9, 0.5);
-        playSound(entity, SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, false);
+        playSound(SoundEvents.FIRE_EXTINGUISH, entity, SoundSource.NEUTRAL);
 
     }
     private static float getDMGValue(LivingEntity entity, float initial) {
@@ -171,7 +170,7 @@ public class ArcticWindsEffect {
         List<Wolf> wolves = level.getEntitiesOfClass(Wolf.class,
                 scanArea(wolf, 8),
                 test -> VWEnchantments.getArcticWinds(test) > 0);
-        EffectManager.sendParticles(ParticleTypes.SNOWFLAKE, level, wolf.blockPosition(), Math.clamp(25 - (wolves.size() * 2L), 4, 24) + enchantmentLVL, 8.0 + enchantmentLVL, -5.0f);
+        EffectManager.sendParticles(ParticleTypes.SNOWFLAKE, level, wolf.blockPosition(), Math.clamp(25 - (wolves.size() * 2L), 4, 24) + enchantmentLVL, 8.0 + enchantmentLVL, -5.0f, false);
     }
 
     public static boolean negateFireDamageForOwner(Player owner, ServerLevel level, DamageSource source, float dmg) {
@@ -188,7 +187,7 @@ public class ArcticWindsEffect {
                 Wolf wolf = wolves.getFirst();
                 if (level.getRandom().nextFloat() < 0.7f) {
                     setFlashFreeze(wolf, - Math.clamp(Mth.ceil(dmg), 1, 3));
-                    playSound(owner, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, false);
+                    playSound(SoundEvents.FIRE_EXTINGUISH, owner, SoundSource.PLAYERS);
                 }
                 owner.extinguishFire();
                 return true;
@@ -209,7 +208,7 @@ public class ArcticWindsEffect {
                 if (flashFreezeStack(wolf) > 0) {
                     if (random.nextFloat() < 0.7f) setFlashFreeze(wolf, -1);
                     wolf.extinguishFire();
-                    playSound(wolf, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, false);
+                    playSound(SoundEvents.FIRE_EXTINGUISH, wolf, SoundSource.PLAYERS);
                     return true;
 
                 } else {

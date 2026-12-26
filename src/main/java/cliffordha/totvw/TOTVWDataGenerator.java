@@ -31,7 +31,7 @@ public class TOTVWDataGenerator implements DataGeneratorEntrypoint {
 
 		pack.addProvider(VWModelProvider::new);
 		pack.addProvider(VWSoundsProvider::new);
-		pack.addProvider(VWEngLangProvider::new);
+		pack.addProvider(VWLanguageProvider::new);
 		pack.addProvider(VWRegistryProvider::new);
 		pack.addProvider(VWBlockLootTableProvider::new);
 		pack.addProvider(VWRecipeProvider::new);
@@ -40,19 +40,19 @@ public class TOTVWDataGenerator implements DataGeneratorEntrypoint {
 	}
 
 	@Override
-	public void buildRegistry(RegistrySetBuilder registryBuilder) {
-		registryBuilder.add(Registries.ENCHANTMENT, VWEnchantments::bootstrap);
-		registryBuilder.add(Registries.DAMAGE_TYPE, VWDamageTypes::bootstrap);
+	public void buildRegistry(RegistrySetBuilder builder) {
+		builder.add(Registries.ENCHANTMENT, VWEnchantments::bootstrap);
+		builder.add(Registries.DAMAGE_TYPE, VWDamageTypes::bootstrap);
 
-		registryBuilder.add(Registries.VILLAGER_TRADE, VWVillagerTrades::bootstrap);
+		builder.add(Registries.VILLAGER_TRADE, VWVillagerTrades::bootstrap);
 
-		registryBuilder.add(Registries.WOLF_VARIANT, VWWolfVariants::bootstrap);
+		builder.add(Registries.WOLF_VARIANT, VWWolfVariants::bootstrap);
 
-		registryBuilder.add(Registries.BIOME, VWBiomes::bootstrap);
-		registryBuilder.add(Registries.FEATURE, VWConfiguredFeatures::configure);
-		registryBuilder.add(Registries.PLACED_FEATURE, VWPlacedFeatures::configure);
+		builder.add(Registries.BIOME, VWBiomes::bootstrap);
+		builder.add(Registries.FEATURE, VWConfiguredFeatures::configure);
+		builder.add(Registries.PLACED_FEATURE, VWPlacedFeatures::configure);
 
-		registryBuilder.add(Registries.LEVEL_STEM, VWDimensions::bootstrapStem);
-		registryBuilder.add(Registries.DIMENSION_TYPE, VWDimensions::bootstrapType);
+		builder.add(Registries.LEVEL_STEM, VWDimensions::bootstrapStem);
+		builder.add(Registries.DIMENSION_TYPE, VWDimensions::bootstrapType);
 	}
 }

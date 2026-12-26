@@ -2,7 +2,7 @@ package cliffordha.totvw.client;
 
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.tag.VWItemTags;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -37,15 +37,15 @@ public class VWTooltips {
     private static void onTooltip(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> lines) {
         if (mc.level == null) return;
 
-        List<Component> injected = new ArrayList<>();
+        List<Component> addedValues = new ArrayList<>();
 
-        handleBenedictionToolLines(stack, injected);
-        handleBenedictionItemLines(stack, injected);
-        handleLoreLines(stack, injected);
+        handleBenedictionToolLines(stack, addedValues);
+        handleBenedictionItemLines(stack, addedValues);
+        handleLoreLines(stack, addedValues);
 
-        if (!injected.isEmpty()) {
+        if (!addedValues.isEmpty()) {
             int insertAt = Math.min(1, lines.size());
-            lines.addAll(insertAt, injected);
+            lines.addAll(insertAt, addedValues);
         }
     }
 
@@ -89,7 +89,7 @@ public class VWTooltips {
         boolean ACTIVE_BENEDICTION = entityEnchantmentLVL(player, EquipmentSlot.CHEST, VWEnchantments.BENEDICTION_OF_THE_VERDANT_MOUNTAINS) > 0;
 
         String itemVerixiumArmor = "A light yet durable armor";
-        String itemVerixium = "A subtle hint of wind emanates from this item...";;
+        String itemVerixium = "A subtle hint of wind emanates from this item...";
         
         String LORE_soulRunestonePlate = "My only regret is that I won't be able to be by your side as you grow up... and, do so forgive me for entrusting you with a heavy burden.";
         String LORE_soulRunestoneFragment1 = "\"There will always be those who try to defy the absolute limit of this world. Though sacrifices were uncomfortably high, the ingenuity always take precedence to overcome the obstacles that stand in the way of the living.\"";

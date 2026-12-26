@@ -1,9 +1,8 @@
 package cliffordha.totvw.registry;
 
 import cliffordha.totvw.block.*;
-import cliffordha.totvw.block.custom.*;
 import cliffordha.totvw.TOTVW;
-import cliffordha.totvw.fluid.VerixiumFluid;
+import cliffordha.totvw.block.extension.*;
 import cliffordha.totvw.world.tree.VWTreeGrowers;
 
 import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
@@ -16,6 +15,7 @@ import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -44,9 +44,7 @@ public class VWBlocks {
                     .mapColor(MapColor.DEEPSLATE)
                     .requiresCorrectToolForDrops()
                     .lightLevel(_ -> 9)
-                    .strength(3.5F, 60F)),
-            BlockBehaviour.Properties.of(),
-            true
+                    .strength(3.5F, 60F))
     );
     public final static Block VERIXIUM_STONE_ORE = registerBlock("verixium_stone_ore",
             properties -> new VerixiumOreBlock(properties
@@ -54,9 +52,7 @@ public class VWBlocks {
                     .mapColor(MapColor.STONE)
                     .requiresCorrectToolForDrops()
                     .lightLevel(_ -> 9)
-                    .strength(3.0F, 30F)),
-            BlockBehaviour.Properties.of(),
-            true
+                    .strength(3.0F, 30F))
     );
     public final static Block VERIXIUM_POWDER_BLOCK = registerBlock("verixium_powder_block",
             properties -> new VerixiumPowderBlock(new ColorRGBA(VWColors.VERDANT_WIND), properties
@@ -66,191 +62,125 @@ public class VWBlocks {
                     .noOcclusion()
                     .lightLevel(_ -> 15)
                     .pushReaction(PushReaction.POPPED)
-                    .strength(1.5F, 90F)),
-            BlockBehaviour.Properties.of(),
-            true
+                    .strength(1.5F, 90F))
     );
-    public static final Block VERIXIUM_FLUID = registerBlock("verixium_fluid",
+    public static final Block VERIXIUM_FLUID = registerBlockCopy("verixium_fluid",
             (properties) -> new LiquidBlock(VWFluids.VERIXIUM_FLUID, properties
                     .mapColor(MapColor.COLOR_CYAN)
                     .lightLevel(_ -> 13)
                     .noLootTable()
                     .liquid()
             ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.WATER),
-            false
+            Blocks.WATER
     );
-    public static final Block VERDANT_SPRUCE_LEAVES = registerBlock("verdant_spruce_leaves",
-            properties -> new VerdantSpruceLeavesBlock( 0.00f, ParticleTypes.ASH, properties
-                    .mapColor(MapColor.WARPED_WART_BLOCK)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_LEAVES),
-            true
+    public static final Block VERDANT_SPRUCE_LEAVES = registerBlockCopy("verdant_spruce_leaves",
+            properties -> new VerdantSpruceLeavesBlock( 0.00f, ParticleTypes.ASH, properties.mapColor(MapColor.WARPED_WART_BLOCK)),
+            Blocks.SPRUCE_LEAVES
     );
-    public static final Block VERDANT_SPRUCE_SAPLING = registerBlock("verdant_spruce_sapling",
-            properties -> new VWSaplingBlock(VWTreeGrowers.VERDANT, properties
-                    .mapColor(MapColor.WARPED_WART_BLOCK)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SAPLING),
-            true
+    public static final Block VERDANT_SPRUCE_SAPLING = registerBlockCopy("verdant_spruce_sapling",
+            properties -> new ModSaplingBlock(VWTreeGrowers.VERDANT, BlockTags.GRASS_BLOCKS, properties.mapColor(MapColor.WARPED_WART_BLOCK)),
+            Blocks.SPRUCE_SAPLING
     );
-    public static final Block POTTED_VERDANT_SPRUCE_SAPLING = registerBlock( "potted_verdant_spruce_sapling",
-            properties -> new FlowerPotBlock(VERDANT_SPRUCE_SAPLING, properties
-                    .mapColor(MapColor.WARPED_WART_BLOCK)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_SPRUCE_SAPLING),
-            false
+    public static final Block POTTED_VERDANT_SPRUCE_SAPLING = registerBlockCopy( "potted_verdant_spruce_sapling",
+            properties -> new FlowerPotBlock(VERDANT_SPRUCE_SAPLING, properties.mapColor(MapColor.WARPED_WART_BLOCK)),
+            Blocks.POTTED_SPRUCE_SAPLING
     );
-    public final static Block VERDANT_MOSS_BLOCK = registerBlock("verdant_moss_block",
-            properties -> new GrassBlock(properties
-                    .mapColor(MapColor.WARPED_WART_BLOCK)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_BLOCK),
-            true
+    public final static Block VERDANT_MOSS_BLOCK = registerBlockCopy("verdant_moss_block",
+            properties -> new GrassBlock(properties.mapColor(MapColor.WARPED_WART_BLOCK)),
+            Blocks.MOSS_BLOCK
     );
-    public final static Block VERDANT_SPRUCE_PLANKS = registerBlock("verdant_spruce_planks",
-            properties -> new Block(properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_PLANKS),
-            true
+    public final static Block VERDANT_SPRUCE_PLANKS = registerBlockCopy("verdant_spruce_planks",
+            properties -> new Block(properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_PLANKS
     );
-    public final static Block VERDANT_SPRUCE_SLAB = registerBlock("verdant_spruce_slab",
-            properties -> new SlabBlock(properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(VERDANT_SPRUCE_PLANKS),
-            true
+    public final static Block VERDANT_SPRUCE_SLAB = registerBlockCopy("verdant_spruce_slab",
+            properties -> new SlabBlock(properties.mapColor(MapColor.WARPED_STEM)),
+            VERDANT_SPRUCE_PLANKS
     );
-    public final static Block VERDANT_SPRUCE_STAIRS = registerBlock("verdant_spruce_stairs",
-            properties -> new StairBlock(VERDANT_SPRUCE_PLANKS.defaultBlockState(), properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_STAIRS),
-            true
+    public final static Block VERDANT_SPRUCE_STAIRS = registerBlockCopy("verdant_spruce_stairs",
+            properties -> new StairBlock(VERDANT_SPRUCE_PLANKS.defaultBlockState(), properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_STAIRS
     );
-    public final static Block VERDANT_SPRUCE_BUTTON = registerBlock("verdant_spruce_button",
-            properties -> new ButtonBlock(VERDANT_SPRUCE_SET, 10, properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_BUTTON),
-            true
+    public final static Block VERDANT_SPRUCE_BUTTON = registerBlockCopy("verdant_spruce_button",
+            properties -> new ButtonBlock(VERDANT_SPRUCE_SET, 10, properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_BUTTON
     );
-    public final static Block VERDANT_SPRUCE_PRESSURE_PLATE = registerBlock("verdant_spruce_pressure_plate",
-            properties -> new PressurePlateBlock(VERDANT_SPRUCE_SET, properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_PRESSURE_PLATE),
-            true
+    public final static Block VERDANT_SPRUCE_PRESSURE_PLATE = registerBlockCopy("verdant_spruce_pressure_plate",
+            properties -> new PressurePlateBlock(VERDANT_SPRUCE_SET, properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_PRESSURE_PLATE
     );
-    public final static Block VERDANT_SPRUCE_FENCE = registerBlock("verdant_spruce_fence",
-            properties -> new FenceBlock(properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_FENCE),
-            true
+    public final static Block VERDANT_SPRUCE_FENCE = registerBlockCopy("verdant_spruce_fence",
+            properties -> new FenceBlock(properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_FENCE
     );
-    public final static Block VERDANT_SPRUCE_FENCE_GATE = registerBlock("verdant_spruce_fence_gate",
-            properties -> new FenceGateBlock(VERDANT_SPRUCE_WOOD_TYPE, properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_FENCE_GATE),
-            true
+    public final static Block VERDANT_SPRUCE_FENCE_GATE = registerBlockCopy("verdant_spruce_fence_gate",
+            properties -> new FenceGateBlock(VERDANT_SPRUCE_WOOD_TYPE, properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_FENCE_GATE
     );
-    public final static Block VERDANT_SPRUCE_TRAPDOOR = registerBlock("verdant_spruce_trapdoor",
-            properties -> new TrapDoorBlock(VERDANT_SPRUCE_SET, properties
-                    .mapColor(MapColor.WARPED_NYLIUM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_TRAPDOOR),
-            true
+    public final static Block VERDANT_SPRUCE_TRAPDOOR = registerBlockCopy("verdant_spruce_trapdoor",
+            properties -> new TrapDoorBlock(VERDANT_SPRUCE_SET, properties.mapColor(MapColor.WARPED_NYLIUM)),
+            Blocks.SPRUCE_TRAPDOOR
     );
-    public final static Block VERDANT_SPRUCE_DOOR = registerBlock("verdant_spruce_door",
-            properties -> new DoorBlock(VERDANT_SPRUCE_SET, properties
-                    .mapColor(MapColor.WARPED_NYLIUM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_DOOR),
-            true
+    public final static Block VERDANT_SPRUCE_DOOR = registerBlockCopy("verdant_spruce_door",
+            properties -> new DoorBlock(VERDANT_SPRUCE_SET, properties.mapColor(MapColor.WARPED_NYLIUM)),
+            Blocks.SPRUCE_DOOR
     );
-    public final static Block VERDANT_SPRUCE_LOG = registerBlock("verdant_spruce_log",
-            properties -> new RotatedPillarBlock(properties
-                    .mapColor(MapColor.WARPED_NYLIUM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_LOG),
-            true
+    public final static Block VERDANT_SPRUCE_LOG = registerBlockCopy("verdant_spruce_log",
+            properties -> new RotatedPillarBlock(properties.mapColor(MapColor.WARPED_NYLIUM)),
+            Blocks.SPRUCE_LOG
     );
-    public final static Block VERDANT_SPRUCE_WOOD = registerBlock("verdant_spruce_wood",
-            properties -> new RotatedPillarBlock(properties
-                    .mapColor(MapColor.WARPED_NYLIUM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_WOOD),
-            true
+    public final static Block VERDANT_SPRUCE_WOOD = registerBlockCopy("verdant_spruce_wood",
+            properties -> new RotatedPillarBlock(properties.mapColor(MapColor.WARPED_NYLIUM)),
+            Blocks.SPRUCE_WOOD
     );
-    public final static Block STRIPPED_VERDANT_SPRUCE_LOG = registerBlock("stripped_verdant_spruce_log",
+    public final static Block STRIPPED_VERDANT_SPRUCE_LOG = registerBlockCopy("stripped_verdant_spruce_log",
             RotatedPillarBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(VERDANT_SPRUCE_LOG),
-            true
+            VERDANT_SPRUCE_LOG
     );
-    public final static Block STRIPPED_VERDANT_SPRUCE_WOOD = registerBlock("stripped_verdant_spruce_wood",
+    public final static Block STRIPPED_VERDANT_SPRUCE_WOOD = registerBlockCopy("stripped_verdant_spruce_wood",
             RotatedPillarBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(VERDANT_SPRUCE_WOOD),
-            true
+            VERDANT_SPRUCE_WOOD
     );
-    public static final Block VERDANT_SPRUCE_SIGN = registerBlock("verdant_spruce_sign",
-            properties -> new VWStandingSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SIGN),
+    public static final Block VERDANT_SPRUCE_SIGN = registerBlockCopy("verdant_spruce_sign",
+            properties -> new ModStandingSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_SIGN,
             false
     );
-    public static final Block VERDANT_SPRUCE_HANGING_SIGN = registerBlock("verdant_spruce_hanging_sign",
-            properties -> new VWCeilingHangingSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_HANGING_SIGN),
+    public static final Block VERDANT_SPRUCE_HANGING_SIGN = registerBlockCopy("verdant_spruce_hanging_sign",
+            properties -> new ModCeilingHangingSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_HANGING_SIGN,
             false
     );
     public static final Block VERDANT_SPRUCE_WALL_SIGN = registerBlock("verdant_spruce_wall_sign",
-            properties -> new VWWallSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties),
+            properties -> new ModWallSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_WALL_SIGN)
                     .overrideDescription(VERDANT_SPRUCE_SIGN.getDescriptionId())
                     .overrideLootTable(VERDANT_SPRUCE_SIGN.getLootTable()),
             false
     );
     public static final Block VERDANT_SPRUCE_WALL_HANGING_SIGN = registerBlock("verdant_spruce_wall_hanging_sign",
-            properties -> new VWWallHangingSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties),
+            properties -> new ModWallHangingSignBlock(VERDANT_SPRUCE_WOOD_TYPE, properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_WALL_HANGING_SIGN)
                     .overrideDescription(VERDANT_SPRUCE_HANGING_SIGN.getDescriptionId())
                     .overrideLootTable(VERDANT_SPRUCE_HANGING_SIGN.getLootTable()),
             false
     );
-    public static final Block VERDANT_SPRUCE_SHELF = registerBlock("verdant_spruce_shelf",
-            properties -> new VWShelfBlock(properties
-                    .mapColor(MapColor.WARPED_STEM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_SHELF),
-            true
+    public static final Block VERDANT_SPRUCE_SHELF = registerBlockCopy("verdant_spruce_shelf",
+            properties -> new ModShelfBlock(properties.mapColor(MapColor.WARPED_STEM)),
+            Blocks.SPRUCE_SHELF
     );
-    public static final Block VERDANT_SPRUCE_STORAGE_BOX = registerBlock("verdant_spruce_storage_box",
-            properties -> new StorageBlock(properties
-                    .mapColor(MapColor.WARPED_NYLIUM)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL),
-            true
+    public static final Block VERDANT_SPRUCE_STORAGE_BOX = registerBlockCopy("verdant_spruce_storage_box",
+            properties -> new StorageBlock(properties.mapColor(MapColor.WARPED_NYLIUM)),
+            Blocks.BARREL
     );
 
-    public final static Block IRIDESCENT_GLASS = registerBlock("iridescent_glass",
-            properties -> new TransparentBlock(properties
-                    .lightLevel(_ -> 9)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS),
-            true
+    public final static Block IRIDESCENT_GLASS = registerBlockCopy("iridescent_glass",
+            properties -> new TransparentBlock(properties.lightLevel(_ -> 9)),
+            Blocks.GLASS
     );
-    public final static Block IRIDESCENT_GLASS_PANE = registerBlock("iridescent_glass_pane",
-            properties -> new StainedGlassPaneBlock(DyeColor.CYAN, properties
-                    .lightLevel(_ -> 9)
-            ),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS_PANE),
-            true
+    public final static Block IRIDESCENT_GLASS_PANE = registerBlockCopy("iridescent_glass_pane",
+            properties -> new StainedGlassPaneBlock(DyeColor.CYAN, properties.lightLevel(_ -> 9)),
+            Blocks.GLASS_PANE
     );
     public final static Block LODESTONE_WIND_CORE = registerBlock("lodestone_wind_core",
             properties -> new LodestoneWindCoreBlock(properties
@@ -259,26 +189,18 @@ public class VWBlocks {
                     .mapColor(MapColor.STONE)
                     .pushReaction(PushReaction.IMMOVEABLE)
                     .lightLevel((state) -> state.getValue(LodestoneWindCoreBlock.ACTIVE) ? 15 : 0)
-            ),
-            BlockBehaviour.Properties.of(),
-            true
+            )
     );
 
 
 
-    public static final Block AIR_PLACEHOLDER = registerBlock("air_placeholder",
-            Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.AIR),
-            true
-    );
+    public static final Block AIR_PLACEHOLDER = registerBlockCopy("air_placeholder", Block::new, Blocks.AIR);
     public static final Block FARMLAND_PLACER = registerBlock("farmland_placer",
             properties -> new FarmlandPlacerBlock(properties
                     .sound(BlockSoundSets.GRASS)
                     .mapColor(MapColor.DIRT)
                     .strength(1.0f, 1.0f)
-            ),
-            BlockBehaviour.Properties.of(),
-            true
+            )
     );
 
 
@@ -347,10 +269,24 @@ public class VWBlocks {
             return WoodTypeBuilder.copyOf(woodType).build(TOTVW.registerID(name), blockSetType);
         }
 
-        public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean registerBlock, Component... tooltips) {
+        public static Block registerBlockCopy(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Block block, boolean register, Component... tooltips) {
+            return registerBlock(name, blockFactory, BlockBehaviour.Properties.ofFullCopy(block), register, tooltips);
+        }
+        public static Block registerBlockCopy(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Block block, Component... tooltips) {
+            return registerBlock(name, blockFactory, BlockBehaviour.Properties.ofFullCopy(block), true, tooltips);
+        }
+
+        public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Component... tooltips) {
+            return registerBlock(name, blockFactory, BlockBehaviour.Properties.of(), true, tooltips);
+        }
+        public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, boolean register, Component... tooltips) {
+            return registerBlock(name, blockFactory, BlockBehaviour.Properties.of(), register, tooltips);
+        }
+
+        public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean register, Component... tooltips) {
             ResourceKey<Block> blockKey = keyOfBlock(name);
             Block block = blockFactory.apply(settings.setId(blockKey));
-            if (registerBlock) {
+            if (register) {
                 ResourceKey<Item> itemKey = keyOfItem(name);
                 BlockItem blockItem = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()){
                     @Override

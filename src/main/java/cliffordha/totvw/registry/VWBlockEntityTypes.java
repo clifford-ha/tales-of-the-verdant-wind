@@ -1,10 +1,10 @@
 package cliffordha.totvw.registry;
 
 import cliffordha.totvw.TOTVW;
-import cliffordha.totvw.block.entity.VWHangingSignBlockEntity;
-import cliffordha.totvw.block.entity.VWShelfBlockEntity;
-import cliffordha.totvw.block.entity.VWSignBlockEntity;
-import cliffordha.totvw.block.entity.custom.StorageBlockEntity;
+import cliffordha.totvw.block.extension.entity.ModHangingSignBlockEntity;
+import cliffordha.totvw.block.extension.entity.ModShelfBlockEntity;
+import cliffordha.totvw.block.extension.entity.ModSignBlockEntity;
+import cliffordha.totvw.block.entity.StorageBlockEntity;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -17,16 +17,16 @@ import java.util.Set;
 public class VWBlockEntityTypes {
     public static final ArrayList<Pair<Identifier, BlockEntityType<?>>> BLOCK_ENTITY_TYPES = new ArrayList<>();
 
-    public static final BlockEntityType<VWSignBlockEntity> SIGN = create("sign",
-            new BlockEntityType<>(VWSignBlockEntity::new,
+    public static final BlockEntityType<ModSignBlockEntity> SIGN = create("sign",
+            new BlockEntityType<>(ModSignBlockEntity::new,
                     Set.of(VWBlocks.VERDANT_SPRUCE_SIGN, VWBlocks.VERDANT_SPRUCE_WALL_SIGN)));
 
-    public static final BlockEntityType<VWHangingSignBlockEntity> HANGING_SIGN = create("hanging_sign",
-            new BlockEntityType<>(VWHangingSignBlockEntity::new,
+    public static final BlockEntityType<ModHangingSignBlockEntity> HANGING_SIGN = create("hanging_sign",
+            new BlockEntityType<>(ModHangingSignBlockEntity::new,
                     Set.of(VWBlocks.VERDANT_SPRUCE_HANGING_SIGN, VWBlocks.VERDANT_SPRUCE_WALL_HANGING_SIGN)));
 
-    public static final BlockEntityType<VWShelfBlockEntity> SHELF = create("shelf",
-            new BlockEntityType<>(VWShelfBlockEntity::new,
+    public static final BlockEntityType<ModShelfBlockEntity> SHELF = create("shelf",
+            new BlockEntityType<>(ModShelfBlockEntity::new,
                     Set.of(VWBlocks.VERDANT_SPRUCE_SHELF)));
 
     public static final BlockEntityType<StorageBlockEntity> STORAGE_BOX = create("storage_box",

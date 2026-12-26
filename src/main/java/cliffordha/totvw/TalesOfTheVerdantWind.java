@@ -1,12 +1,10 @@
 package cliffordha.totvw;
 
-import cliffordha.totvw.util.TextPopup;
-import cliffordha.totvw.networking.ServerboundPackets;
-import cliffordha.totvw.networking.VWNetworking;
+import cliffordha.totvw.data.networking.VWNetworking;
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.loot.VWLootTables;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.world.*;
 import cliffordha.totvw.world.tree.VWRootPlacerTypes;
 
@@ -16,7 +14,7 @@ import terrablender.api.TerraBlenderApi;
 public class TalesOfTheVerdantWind implements ModInitializer, TerraBlenderApi {
 	public TalesOfTheVerdantWind() {}
 
-	public static final boolean IN_DEVELOPMENT = false;
+	public static boolean IN_DEVELOPMENT = true;
 	@Override
 	public void onInitialize() {
 		TOTVW.sendStat(TOTVW.MOD_NAME_LONG + " (or TOTVW for short) started initializing...");
@@ -24,7 +22,6 @@ public class TalesOfTheVerdantWind implements ModInitializer, TerraBlenderApi {
 
 		VWItems.register();
 		VWBlocks.register();
-
 		VWBlockProperties.register();
 		VWFluids.register();
 
@@ -35,21 +32,15 @@ public class TalesOfTheVerdantWind implements ModInitializer, TerraBlenderApi {
 
 		VWEffects.register();
 		VWPotions.register();
-		VWPotionBrewing.register();
 		VWParticles.register();
 		VWSounds.register();
 
 		VWRootPlacerTypes.register();
-		VWBiomeModifications.register();
-		WorldEvents.register();
-
-		TextPopup.register();
+		VWWorldModifications.register();
 
 		VWCommands.register();
 		VWLootTables.register();
-
 		VWNetworking.register();
-		ServerboundPackets.register();
 		TOTVW.sendStat(TOTVW.MOD_NAME_LONG + " is up and running!");
 	}
 

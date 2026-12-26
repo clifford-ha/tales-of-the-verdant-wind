@@ -3,11 +3,12 @@
   "package": "cliffordha.totvw.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "AbstractFurnaceMixin",
+    "block.entity.AbstractFurnaceBlockEntityMixin",
     "ItemsMixin",
     "block.BerryBushBlockMixin",
     "block.BrittleIceBlockMixin",
     "block.CropsBlockMixin",
+    "block.FarmlandBlockMixin",
     "block.PowderSnowBlockMixin",
     "entity.IronGolemEntityMixin",
     "entity.LivingEntityMixin",
@@ -24,10 +25,10 @@
     "requireAnnotations": true
   },
   "client": [
-    "LivingEntityRendererMixin",
-    "LivingEntityRenderStateMixin",
-    "misc.ArrowNameColorMixin",
-    "misc.EffectNameColorMixin",
-    "misc.EnchantmentNameColorMixin"
+    "client.LivingEntityRendererMixin",
+    "client.LivingEntityRenderStateMixin",
+    "client.ArrowNameColorMixin",
+    "client.EffectNameColorMixin",
+    "client.EnchantmentNameColorMixin"
   ]
 }

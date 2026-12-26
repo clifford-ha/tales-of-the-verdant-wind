@@ -1,22 +1,15 @@
 package cliffordha.totvw.util;
 
 import cliffordha.totvw.config.VWConfig;
-import cliffordha.totvw.registry.attachments.PlayerPrefs;
+import cliffordha.totvw.attachment.PlayerPrefs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
-import org.jspecify.annotations.Nullable;
+
+import static cliffordha.totvw.util.StateGetter.resolveRecipient;
 
 public class MessageSender {
-    private static @Nullable Player resolveRecipient(LivingEntity entity) {
-        return switch (entity) {
-            case Player player -> player;
-            case Wolf wolf when wolf.getOwner() instanceof Player player -> player;
-            case null, default -> null;
-        };
-    }
     private static void sendToMain(Player player, boolean overlay, String msg) {
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.sendSystemMessage(Component.literal(msg), overlay);

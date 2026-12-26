@@ -9,7 +9,6 @@ import java.util.Map;
 
 public class ColorizeText {
     private final static Map<String, Integer> KEY_COLORS = new HashMap<>();
-    private ColorizeText() {}
 
     public static void register(int rgb, List<String> keys) {
         for (String key : keys) {

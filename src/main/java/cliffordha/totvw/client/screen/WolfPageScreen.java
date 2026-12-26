@@ -1,12 +1,12 @@
 package cliffordha.totvw.client.screen;
 
 import cliffordha.totvw.item.pages.FTextColor;
-import cliffordha.totvw.networking.packets.WolfEventsPayload;
+import cliffordha.totvw.data.networking.packets.WolfEventsPayload;
 import cliffordha.totvw.registry.VWColors;
-import cliffordha.totvw.registry.attachments.ReturnPointData;
-import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.registry.attachments.TetherData;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.ReturnPointData;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.attachment.TetherData;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;

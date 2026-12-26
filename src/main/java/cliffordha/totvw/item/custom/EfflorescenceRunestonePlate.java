@@ -1,19 +1,23 @@
 package cliffordha.totvw.item.custom;
 
 import cliffordha.totvw.registry.VWColors;
-import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.attachment.VWAttachment;
+import cliffordha.totvw.util.CooldownManager;
 import cliffordha.totvw.util.MessageSender;
 import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TimeManager;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -26,40 +30,48 @@ public class EfflorescenceRunestonePlate extends Item {
     public EfflorescenceRunestonePlate(Properties properties) {
         super(properties);
     }
-    private static final Component EFFLORESCENCE = Component.literal("§lEfflorescence Runestone Plate§r").withColor(VWColors.RUNESTONE_EFFLORESCENCE);
     private static boolean ACTIVE = false;
 
     @Override
     public Component getName(ItemStack itemStack) {
-        return ACTIVE ? EFFLORESCENCE : super.getName(itemStack);
+        return ACTIVE ? super.getName(itemStack).copy().withStyle(ChatFormatting.BOLD).withColor(VWColors.RUNESTONE_EFFLORESCENCE) : super.getName(itemStack);
     }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (player.getCooldowns().isOnCooldown(new ItemStack(this))) return InteractionResult.FAIL;
+        boolean isCreative = player.isCreative();
         ItemStack stack = getBonemeal(player);
 
-        if (stack == null || stack.count() < 5) {
-            MessageSender.sendToChat(player, true, "You need at least 5 bonemeal to use this!");
-            player.getCooldowns().addCooldown(new ItemStack(this), 10);
-            return InteractionResult.FAIL;
-        }
-
-        if (stack.count() >= 5) {
-            int currentStacks = player.getAttachedOrElse(VWAttachment.VERDANT_BLOOM_STACK, 0);
-            player.setAttached(VWAttachment.VERDANT_BLOOM_STACK, currentStacks + 50);
-            stack.consume(5, player);
-            player.getCooldowns().addCooldown(new ItemStack(this), TimeManager.tickDuration(1, 30));
-
-            if (level.isClientSide()) {
-                SoundPlayer.playSound(player, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, true);
-                MessageSender.sendToChat(player, false, "You gained 50 Verdant Bloom stacks!");
+        if (!isCreative) {
+            if (stack == null || stack.count() < 5) {
+                MessageSender.sendToChat(player, true, "You need at least 5 bonemeal to use this!");
+                player.getCooldowns().addCooldown(new ItemStack(this), 10);
+                return InteractionResult.FAIL;
+            } else {
+                grantVerdantBloom(player);
+                return InteractionResult.SUCCESS;
             }
-
-            return InteractionResult.SUCCESS;
+        } else {
+            grantVerdantBloom(player);
         }
 
         return super.use(level, player, hand);
+    }
+
+    void grantVerdantBloom(Player player) {
+        boolean pass = false;
+        if (player instanceof ServerPlayer serverPlayer) {
+            int currentStacks = serverPlayer.getAttachedOrElse(VWAttachment.VERDANT_BLOOM_STACK, 0);
+            if (currentStacks > 450) return;
+            serverPlayer.setAttached(VWAttachment.VERDANT_BLOOM_STACK, Math.min(currentStacks + 50, 500));
+            MessageSender.sendToChat(serverPlayer, false, "You gained 50 Verdant Bloom stacks!");
+            pass = true;
+            CooldownManager.INSTANCE.addCooldown(player, this, TimeManager.tickDuration(1, 30));
+        }
+
+        if (pass && player.level().isClientSide()) {
+            SoundPlayer.playSound(SoundEvents.BONE_MEAL_USE, player, SoundSource.PLAYERS);
+        }
     }
 
     @Override
@@ -85,7 +97,8 @@ public class EfflorescenceRunestonePlate extends Item {
     }
 
     public static @Nullable ItemStack getBonemeal(Player player) {
-        return player.getInventory().contains(new ItemStack(Items.BONE_MEAL)) ?
-                player.getInventory().getItem(player.getInventory().findSlotMatchingItem(new ItemStack(Items.BONE_MEAL))) : null;
+        Inventory inventory = player.getInventory();
+        return inventory.contains(new ItemStack(Items.BONE_MEAL)) ?
+                inventory.getItem(inventory.findSlotMatchingItem(new ItemStack(Items.BONE_MEAL))) : null;
     }
 }

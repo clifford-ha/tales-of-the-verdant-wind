@@ -2,15 +2,15 @@ package cliffordha.totvw.entity;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.config.VWConfig;
-import cliffordha.totvw.data.WolfStorage;
-import cliffordha.totvw.entity.skills.RevivalByProxy;
-import cliffordha.totvw.entity.skills.VerdantWindBlessing;
+import cliffordha.totvw.data.WolfFileStorage;
+import cliffordha.totvw.entity.mechanics.RevivalByProxy;
+import cliffordha.totvw.entity.mechanics.VerdantWindBlessing;
 import cliffordha.totvw.item.custom.SoulRunestonePlate;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
-import cliffordha.totvw.registry.attachments.PlayerPrefs;
-import cliffordha.totvw.registry.attachments.ReturnPointData;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.PlayerPrefs;
+import cliffordha.totvw.attachment.ReturnPointData;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.*;
@@ -22,6 +22,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.level.storage.LevelData;
 import net.minecraft.world.level.storage.TagValueInput;
@@ -111,7 +112,8 @@ public class WolfBenedictionHelper {
         Predicate<Wolf> valid = w -> w != main && w.isTame() && w.getOwner() == owner;
         Set<ServerLevel> scanned = new HashSet<>();
 
-        if (main.level() instanceof ServerLevel mainLevel && scanned.add(mainLevel)) {
+        if (main.level() instanceof ServerLevel mainLevel) {
+            scanned.add(mainLevel);
             targets.addAll(mainLevel.getEntitiesOfClass(Wolf.class, scanArea(main, range), valid));
         }
         if (owner.level() instanceof ServerLevel ownerLevel && scanned.add(ownerLevel)) {
@@ -167,7 +169,7 @@ public class WolfBenedictionHelper {
     public static TeleportTransition teleporter(ServerLevel level, LivingEntity entity) {
         ServerLevel newLevel = entity.level() instanceof ServerLevel serverLevel ? serverLevel : level;
         Vec3 pos = entity.position();
-        if (!RevivalByProxy.validLevel(entity)) {
+        if (!validLevel(entity)) {
             LevelData.RespawnData respawn = newLevel.getRespawnData();
             ServerLevel respawnLevel = newLevel.getServer().getLevel(respawn.dimension());
             if (respawnLevel != null) newLevel = respawnLevel;
@@ -181,6 +183,10 @@ public class WolfBenedictionHelper {
                 newLevel.getRespawnData().pitch(),
                 TeleportTransition.PLACE_PORTAL_TICKET
         );
+    }
+    static boolean validLevel(LivingEntity entity) {
+        int y = entity.blockPosition().getY();
+        return isDimension(entity, Level.END) ? y >= -32 : y >= -63;
     }
     private static void tryTeleport(Wolf wolf, LivingEntity owner) {
         if (owner.getAttachedOrElse(PlayerPrefs.BENEDICTION_WOLF_TP_METHOD, VWConfig.get().SYNCED_WOLF_TP_METHOD) < 1) {
@@ -199,7 +205,7 @@ public class WolfBenedictionHelper {
         }
     }
     public static void saveWolfFile(MinecraftServer server, Wolf wolf) {
-        if (WolfStorage.saveWolfNbt(server, wolf)) {
+        if (WolfFileStorage.saveWolfNbt(server, wolf)) {
             wolf.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
         }
     }
@@ -233,7 +239,7 @@ public class WolfBenedictionHelper {
             addHiddenEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
 
             if (fromRecords) {
-                WolfStorage.deleteWolfNBTFile(level.getServer(), player.getUUID(), wolf.getUUID());
+                WolfFileStorage.deleteWolfNBTFile(level.getServer(), player.getUUID(), wolf.getUUID());
             }
         }
         return true;
@@ -256,7 +262,7 @@ public class WolfBenedictionHelper {
     }
     public static boolean loadWolfFiles(Player player, ServerLevel level) {
         try {
-            Path path = WolfStorage.benedictionDirectory(level.getServer(), player.getUUID());
+            Path path = WolfFileStorage.benedictionDirectory(level.getServer(), player.getUUID());
             if (!Files.exists(path)) return false;
             try(DirectoryStream<Path> files = Files.newDirectoryStream(path, "*.nbt")) {
 
@@ -285,7 +291,7 @@ public class WolfBenedictionHelper {
     }
     public static void deleteLoadedWolfFiles(Player player, ServerLevel level) {
         try {
-            Path path = WolfStorage.benedictionDirectory(level.getServer(), player.getUUID());
+            Path path = WolfFileStorage.benedictionDirectory(level.getServer(), player.getUUID());
             if (!Files.exists(path)) return;
             List<Path> files = Files.list(path).toList();
             if (files.isEmpty()) return;
@@ -297,7 +303,7 @@ public class WolfBenedictionHelper {
                 UUID wolfID = UUIDUtil.uuidFromIntArray(tag.getIntArray("UUID").orElse(empty));
                 if (wolfID.equals(UUIDUtil.uuidFromIntArray(empty))) return;
 
-                WolfStorage.deleteWolfNBTFile(level.getServer(), player.getUUID(), wolfID);
+                WolfFileStorage.deleteWolfNBTFile(level.getServer(), player.getUUID(), wolfID);
             }
 
         } catch (IOException _) {

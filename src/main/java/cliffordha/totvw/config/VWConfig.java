@@ -12,7 +12,7 @@ import java.nio.file.Path;
 
 public class VWConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().serializeNulls().create();
-    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("tales-of-the-verdant-wind.json");
+    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve(TOTVW.MOD_ID + ".json");
 
     private static VWConfig INSTANCE = new VWConfig();
 

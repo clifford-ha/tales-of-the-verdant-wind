@@ -2,10 +2,10 @@ package cliffordha.totvw.client.screen;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.item.pages.FTextStyle;
-import cliffordha.totvw.networking.packets.TetherDataPayload;
+import cliffordha.totvw.data.networking.packets.TetherDataPayload;
 import cliffordha.totvw.registry.VWColors;
-import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.registry.attachments.TetherData;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.attachment.TetherData;
 import cliffordha.totvw.util.TextFormat;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;

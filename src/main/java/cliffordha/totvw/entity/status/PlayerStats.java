@@ -1,8 +1,8 @@
 package cliffordha.totvw.entity.status;
 
-import cliffordha.totvw.registry.attachments.HavocData;
-import cliffordha.totvw.registry.attachments.NameHolder;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.HavocData;
+import cliffordha.totvw.attachment.NameHolder;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-import static cliffordha.totvw.registry.attachments.entity.PlayerAttachment.*;
+import static cliffordha.totvw.attachment.entity.PlayerAttachment.*;
 
 public record PlayerStats(
         String name,

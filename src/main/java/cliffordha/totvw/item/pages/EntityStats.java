@@ -6,9 +6,9 @@ import cliffordha.totvw.entity.wolf.WolfEnchantmentRecord;
 import cliffordha.totvw.entity.status.WolfStats;
 import cliffordha.totvw.registry.VWEnchantments;
 import cliffordha.totvw.registry.VWItems;
-import cliffordha.totvw.registry.attachments.*;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.*;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.util.StateGetter;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
 
@@ -31,7 +31,6 @@ import java.util.List;
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
 import static cliffordha.totvw.util.TextFormat.*;
-import static cliffordha.totvw.util.TextFormat.nextLine;
 
 public class EntityStats {
     private static final String SKILL_BLESSING = "Blessing of the Verdant Wind";

@@ -6,37 +6,39 @@ import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.item.VerixiumMaterials;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.function.Function;
 
 import static cliffordha.totvw.TOTVW.sendClassRegisterLog;
 import static cliffordha.totvw.registry.VWItems.Util.*;
+import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 
 public class VWItems {
+    static final Identifier VERIXIUM_ID = VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED;
+
     public static final Item VERIXIUM_HELMET = registerItem("verixium_helmet",
             properties -> new Item(properties
                     .humanoidArmor(VerixiumMaterials.ARMOR, ArmorType.HELMET)
                     .fireResistant()
                     .attributes(
-                            VerixiumMaterials.ARMOR.createAttributes(ArmorType.HELMET)
-                                    .withModifierAdded(
-                                            Attributes.OXYGEN_BONUS,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    0.2F,
-                                                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                                            ),
-                                            EquipmentSlotGroup.HEAD
-                                    )
+                            createAttributeModifiers(
+                                    VerixiumMaterials.ARMOR, EquipmentSlot.HEAD,
+                                    new ArmorModifier(Attributes.OXYGEN_BONUS, new AttributeModifier(VERIXIUM_ID, 0.2F, ADD_MULTIPLIED_TOTAL)))
                     )
             ));
     public static final Item VERIXIUM_CHESTPLATE = registerItem("verixium_chestplate",
@@ -44,26 +46,11 @@ public class VWItems {
                     .humanoidArmor(VerixiumMaterials.ARMOR, ArmorType.CHESTPLATE)
                     .fireResistant()
                     .attributes(
-                            VerixiumMaterials.ARMOR.createAttributes(ArmorType.CHESTPLATE)
-                                    .withModifierAdded(
-                                            Attributes.KNOCKBACK_RESISTANCE,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    0.1F,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.CHEST
-                                    )
-                                    .withModifierAdded(
-                                            Attributes.ARMOR_TOUGHNESS,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    2,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.CHEST
-                                    )
-
+                            createAttributeModifiers(
+                                    VerixiumMaterials.ARMOR, EquipmentSlot.CHEST,
+                                    new ArmorModifier(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(VERIXIUM_ID, 0.1f, ADD_VALUE)),
+                                    new ArmorModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(VERIXIUM_ID, 2, ADD_VALUE))
+                            )
                     )
             ));
     public static final Item VERIXIUM_LEGGINGS = registerItem("verixium_leggings",
@@ -71,34 +58,12 @@ public class VWItems {
                     .humanoidArmor(VerixiumMaterials.ARMOR, ArmorType.LEGGINGS)
                     .fireResistant()
                     .attributes(
-                            VerixiumMaterials.ARMOR.createAttributes(ArmorType.LEGGINGS)
-                                    .withModifierAdded(
-                                            Attributes.SNEAKING_SPEED,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    0.15F,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.LEGS
-                                    )
-                                    .withModifierAdded(
-                                            Attributes.KNOCKBACK_RESISTANCE,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    0.1F,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.LEGS
-                                    )
-                                    .withModifierAdded(
-                                            Attributes.ARMOR_TOUGHNESS,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    2,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.LEGS
-                                    )
+                            createAttributeModifiers(
+                                    VerixiumMaterials.ARMOR, EquipmentSlot.LEGS,
+                                    new ArmorModifier(Attributes.SNEAKING_SPEED, new AttributeModifier(VERIXIUM_ID, 0.15, ADD_VALUE)),
+                                    new ArmorModifier(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(VERIXIUM_ID, 0.1F, ADD_VALUE)),
+                                    new ArmorModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(VERIXIUM_ID, 2, ADD_VALUE))
+                            )
                     )
             ));
     public static final Item VERIXIUM_BOOTS = registerItem("verixium_boots",
@@ -106,34 +71,13 @@ public class VWItems {
                     .humanoidArmor(VerixiumMaterials.ARMOR, ArmorType.BOOTS)
                     .fireResistant()
                     .attributes(
-                            VerixiumMaterials.ARMOR.createAttributes(ArmorType.BOOTS)
-                                    .withModifierAdded(
-                                            Attributes.MOVEMENT_EFFICIENCY,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    0.3F,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.FEET
-                                    )
-                                    .withModifierAdded(
-                                            Attributes.KNOCKBACK_RESISTANCE,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    0.1F,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.FEET
-                                    )
-                                    .withModifierAdded(
-                                            Attributes.ARMOR_TOUGHNESS,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED,
-                                                    2,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.FEET
-                                    )
+                            createAttributeModifiers(
+                                    VerixiumMaterials.ARMOR,
+                                    EquipmentSlot.FEET,
+                                    new ArmorModifier(Attributes.MOVEMENT_EFFICIENCY, new AttributeModifier(VERIXIUM_ID, 0.3F, ADD_VALUE)),
+                                    new ArmorModifier(Attributes.KNOCKBACK_RESISTANCE, new AttributeModifier(VERIXIUM_ID, 0.1F, ADD_VALUE)),
+                                    new ArmorModifier(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(VERIXIUM_ID, 2, ADD_VALUE))
+                            )
                     )
             ));
     public static final Item VERIXIUM_WOLF_ARMOR = registerItem("verixium_wolf_armor",
@@ -142,16 +86,10 @@ public class VWItems {
                     .wolfArmor(VerixiumMaterials.ENTITY_ARMOR)
                     .enchantable(15)
                     .attributes(
-                            VerixiumMaterials.ENTITY_ARMOR.createAttributes(ArmorType.BODY)
-                                    .withModifierAdded(
-                                            Attributes.MOVEMENT_SPEED,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_WOLF_ARMOR_EQUIPPED,
-                                                    0.05,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.BODY
-                                    )
+                            createAttributeModifiers(
+                                    VerixiumMaterials.ENTITY_ARMOR, EquipmentSlot.FEET,
+                                    new ArmorModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(VERIXIUM_ID, 0.05, ADD_VALUE))
+                            )
                     )
             ));
 
@@ -161,25 +99,11 @@ public class VWItems {
                     .horseArmor(VerixiumMaterials.ENTITY_ARMOR)
                     .enchantable(15)
                     .attributes(
-                            VerixiumMaterials.ENTITY_ARMOR.createAttributes(ArmorType.BODY)
-                                    .withModifierAdded(
-                                            Attributes.JUMP_STRENGTH,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_HORSE_ARMOR_EQUIPPED,
-                                                    0.5,
-                                                    AttributeModifier.Operation.ADD_VALUE
-                                            ),
-                                            EquipmentSlotGroup.BODY
-                                    )
-                                    .withModifierAdded(
-                                            Attributes.FALL_DAMAGE_MULTIPLIER,
-                                            new AttributeModifier(
-                                                    VWIdentifiers.VERIXIUM_HORSE_ARMOR_EQUIPPED,
-                                                    -0.2f,
-                                                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                                            ),
-                                            EquipmentSlotGroup.BODY
-                                    )
+                            createAttributeModifiers(
+                                    VerixiumMaterials.ENTITY_ARMOR, EquipmentSlot.BODY,
+                                    new ArmorModifier(Attributes.JUMP_STRENGTH, new AttributeModifier(VWIdentifiers.VERIXIUM_HORSE_ARMOR_EQUIPPED, 0.5, ADD_VALUE)),
+                                    new ArmorModifier(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(VWIdentifiers.VERIXIUM_HORSE_ARMOR_EQUIPPED, -0.2f, ADD_MULTIPLIED_TOTAL))
+                            )
                     )
             )
     );
@@ -259,7 +183,6 @@ public class VWItems {
     public static final Item SOUL_RUNESTONE_PLATE = registerItem("soul_runestone_plate",
             properties -> new SoulRunestonePlate(properties
                     .stacksTo(1)
-                    .fireResistant()
             ));
     public static final Item SOUL_RUNESTONE_FRAGMENT_1 = registerItem("soul_runestone_fragment_1",
             properties -> new Item(properties
@@ -284,12 +207,10 @@ public class VWItems {
     public static final Item TETHER_RUNESTONE_PLATE = registerItem("tether_runestone_plate",
             properties -> new TetherRunestonePlate(properties
                     .stacksTo(1)
-                    .fireResistant()
             ));
     public static final Item GENESIS_RUNESTONE_PLATE = registerItem("genesis_runestone_plate",
             properties -> new GenesisRunestonePlate(properties
                     .stacksTo(1)
-                    .fireResistant()
             ));
     public static final Item HAVOC_RUNESTONE_PLATE = registerItem("havoc_runestone_plate",
             properties -> new HavocRunestonePlate(properties
@@ -302,10 +223,35 @@ public class VWItems {
                     .fireResistant()
             ));
 
+    public static final Item ENCHAINED_PRIMORDIAL_RUNESTONE_PLATE = registerItem("enchained_primordial_runestone_plate",
+            properties -> new Item(properties
+                    .stacksTo(1)
+                    .fireResistant()
+                    .rarity(Rarity.EPIC)
+            ));
+
     public static final Item EMPTY = registerItem("empty",
             properties -> new Item(properties
                     .stacksTo(1)
             ));
+
+    static ArmorType getArmorType(EquipmentSlot slot) {
+        return switch (slot) {
+            case HEAD -> ArmorType.HELMET;
+            case CHEST -> ArmorType.CHESTPLATE;
+            case LEGS -> ArmorType.LEGGINGS;
+            case FEET -> ArmorType.BOOTS;
+            default -> ArmorType.BODY;
+        };
+    }
+    record ArmorModifier(Holder<Attribute> attribute, AttributeModifier modifier) {}
+    static ItemAttributeModifiers createAttributeModifiers(ArmorMaterial material, EquipmentSlot slot, ArmorModifier... modifiers) {
+        ItemAttributeModifiers created = material.createAttributes(getArmorType(slot));
+        for (ArmorModifier modifier : modifiers) {
+            created.withModifierAdded(modifier.attribute(), modifier.modifier(), EquipmentSlotGroup.bySlot(slot));
+        }
+        return created;
+    }
 
     public static class Pages {
 
@@ -374,12 +320,10 @@ public class VWItems {
     
     public static class Util {
         public static Item registerItem(String name, Function<Item.Properties, Item> function) {
-            return Registry.register(BuiltInRegistries.ITEM, TOTVW.registerID(name),
-                    function.apply(
-                            new Item.Properties().setId(
-                                    ResourceKey.create(Registries.ITEM, TOTVW.registerID(name))
-                            )
-                    )
+            return Registry.register(
+                    BuiltInRegistries.ITEM,
+                    TOTVW.registerID(name),
+                    function.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, TOTVW.registerID(name))))
             );
         }
 

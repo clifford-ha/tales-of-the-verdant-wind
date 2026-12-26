@@ -1,12 +1,17 @@
 package cliffordha.totvw.item.custom;
 
+import cliffordha.totvw.data.networking.PlayerFlags;
+import cliffordha.totvw.data.networking.VWNetworking;
+import cliffordha.totvw.data.networking.packets.PlayerEventsPayload;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWParticles;
-import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
+import cliffordha.totvw.util.CooldownManager;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.MessageSender;
 import cliffordha.totvw.worldgen.dimension.VWDimensions;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -35,12 +40,12 @@ public class GenesisRunestonePlate extends Item {
         super(properties);
     }
 
-    private static final Component GENESIS = Component.literal("§lGenesis Runestone Plate§r").withColor(VWColors.RUNESTONE_GENESIS);
     private static boolean ACTIVE = false;
+    static boolean pass = false;
 
     @Override
     public Component getName(ItemStack itemStack) {
-        return ACTIVE ? GENESIS : super.getName(itemStack);
+        return ACTIVE ? super.getName(itemStack).copy().withStyle(ChatFormatting.BOLD).withColor(VWColors.RUNESTONE_GENESIS) : super.getName(itemStack);
     }
 
     @Override
@@ -51,14 +56,13 @@ public class GenesisRunestonePlate extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!level.isClientSide() && !player.getCooldowns().isOnCooldown(new ItemStack(this))) {
+        if (!level.isClientSide() && !CooldownManager.INSTANCE.hasCooldown(player, this)) {
             player.getCooldowns().addCooldown(new ItemStack(this), 100);
             if (!isDimension(player, VWDimensions.NOLAYAN_LEVEL_KEY) && !isDimension(player, VWDimensions.OVERWORLD)) {
                 MessageSender.sendToChat(player, false, "You must be in the Overworld to establish connection");
                 return InteractionResult.FAIL;
             }
             player.teleport(getPortalDestination((player)));
-            return InteractionResult.SUCCESS;
         }
         return super.use(level, player, hand);
     }
@@ -121,6 +125,8 @@ public class GenesisRunestonePlate extends Item {
             // Save current overworld pos before leaving
             player.setAttached(VWAttachment.LAST_OVERWORLD_POS, player.blockPosition());
         }
+
+        VWNetworking.sendToPlayer(player, new PlayerEventsPayload(PlayerFlags.SCREEN_FADE_OUT));
 
         return new TeleportTransition(
                 targetLevel,

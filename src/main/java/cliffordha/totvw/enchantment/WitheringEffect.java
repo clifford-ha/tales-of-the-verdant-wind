@@ -6,9 +6,9 @@ import cliffordha.totvw.entity.skill.SkillManager;
 import cliffordha.totvw.entity.skill.WolfSkills;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEnchantments;
-import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.registry.attachments.WolfFragmentData;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.attachment.WolfFragmentData;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.MessageSender;
 import cliffordha.totvw.util.SoundPlayer;
@@ -108,7 +108,7 @@ public class WitheringEffect {
         }
     }
     public static void unloadFragmentedWolf(ServerLevel level, Wolf wolf) {
-        SoundPlayer.playSound(wolf, SoundEvents.BEACON_DEACTIVATE, SoundSource.NEUTRAL, false);
+        SoundPlayer.playSound(SoundEvents.BEACON_DEACTIVATE, wolf, SoundSource.NEUTRAL);
         EffectManager.sendParticles(FRAGMENT_PARTICLE, level, wolf.blockPosition(), 24, 1.2);
         wolf.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
     }

@@ -2,7 +2,6 @@ package cliffordha.totvw.effect;
 
 import cliffordha.totvw.registry.VWIdentifiers;
 import cliffordha.totvw.registry.VWColors;
-
 import cliffordha.totvw.util.EffectManager;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.Identifier;
@@ -65,7 +64,7 @@ public class BlessingOfTheVerdantWindEffect extends MobEffect {
         if (serverLevel.getRandom().nextInt(60) == 0) {
             entity.heal(heal);
             if (!entity.hasEffect(MobEffects.INVISIBILITY)) {
-                EffectManager.sendParticles(blessing, (ServerLevel) entity.level(), entity.blockPosition(), 8, 0);
+                EffectManager.sendParticles(blessing, entity.level(), entity.blockPosition(), 8, 0);
             }
             if (entity.hasEffect(PARALYZE)) {
                 entity.removeEffect(PARALYZE);

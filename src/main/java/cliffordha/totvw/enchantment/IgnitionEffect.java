@@ -3,8 +3,8 @@ package cliffordha.totvw.enchantment;
 import cliffordha.totvw.datagen.VWDamageTypes;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEnchantments;
-import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.registry.attachments.VWAttachment;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TextPopup;
@@ -18,10 +18,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.level.Level;
 
-import static cliffordha.totvw.util.StateGetter.*;
+import static cliffordha.totvw.util.StateGetter.isDimension;
 
 public class IgnitionEffect {
-    public static void onAttack(ServerLevel level, Wolf wolf, LivingEntity victim, boolean exclusive) {
+    public static void onAttack(ServerLevel level, Wolf wolf, LivingEntity victim) {
         int ACTIVE_IGNITION = VWEnchantments.getIgnition(wolf);
         int burnTime = ACTIVE_IGNITION * 3;
 
@@ -39,7 +39,7 @@ public class IgnitionEffect {
         float scorchingDamage = 2;
 
         int arcticAffliction = ArcticWindsEffect.afflictionStack(victim);
-        if (scorchingPoint > 6 && random.nextFloat() < arcticAffliction * 0.035) {
+        if (scorchingPoint > 6 && level.getRandom().nextFloat() < arcticAffliction * 0.035) {
             ArcticWindsEffect.applyThermalBurn(level, wolf, victim, computedTime);
             return;
         }
@@ -62,7 +62,7 @@ public class IgnitionEffect {
             scorchingDamage += ACTIVE_IGNITION * computedTime;
             EffectManager.sendParticles(ParticleTypes.LAVA, level, victim.blockPosition(), 9, 0.5);
             victim.removeAttached(VWAttachment.SCORCHING_HEAT);
-            SoundPlayer.playSound(victim, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, false);
+            SoundPlayer.playSound(SoundEvents.FIRE_EXTINGUISH, victim, SoundSource.HOSTILE);
 
         } else {
             victim.setAttached(VWAttachment.SCORCHING_HEAT, Math.min(scorchingPoint + ACTIVE_IGNITION, 9));
@@ -70,7 +70,7 @@ public class IgnitionEffect {
 
         if (scorchingDamage > 4) {
             if (scorchingDamage > 30) {
-                TextPopup.showBold(wolf, victim, "Scorched! " + Mth.floor(scorchingDamage), VWColors.IGNITION, 1.3f + random.nextFloat());
+                TextPopup.showBold(wolf, victim, "Scorched! " + Mth.floor(scorchingDamage), VWColors.IGNITION, 1.3f + level.getRandom().nextFloat());
             } else {
                 TextPopup.show(wolf, victim, "Scorched! " + Mth.floor(scorchingDamage), VWColors.IGNITION);
             }

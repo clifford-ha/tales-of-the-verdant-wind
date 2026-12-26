@@ -1,11 +1,11 @@
 package cliffordha.totvw.client.screen;
 
 import cliffordha.totvw.item.pages.FTextStyle;
-import cliffordha.totvw.networking.packets.ProcessAlliancePayload;
+import cliffordha.totvw.data.networking.packets.ProcessAlliancePayload;
 import cliffordha.totvw.registry.VWColors;
-import cliffordha.totvw.registry.attachments.AttachmentUtil;
-import cliffordha.totvw.registry.attachments.NameHolder;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.AttachmentUtil;
+import cliffordha.totvw.attachment.NameHolder;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.util.TextFormat;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;

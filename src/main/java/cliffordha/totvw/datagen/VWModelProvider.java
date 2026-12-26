@@ -1,8 +1,8 @@
 package cliffordha.totvw.datagen;
 
 import cliffordha.totvw.TOTVW;
-import cliffordha.totvw.block.custom.LodestoneWindCoreBlock;
-import cliffordha.totvw.block.custom.StorageBlock;
+import cliffordha.totvw.block.LodestoneWindCoreBlock;
+import cliffordha.totvw.block.StorageBlock;
 import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.registry.VWItems.Pages;
 import cliffordha.totvw.registry.VWBlocks;
@@ -141,7 +141,9 @@ public class VWModelProvider extends FabricModelProvider {
                 VWItems.TETHER_RUNESTONE_PLATE,
                 VWItems.GENESIS_RUNESTONE_PLATE,
                 VWItems.HAVOC_RUNESTONE_PLATE,
-                VWItems.EFFLORESCENCE_RUNESTONE_PLATE
+                VWItems.EFFLORESCENCE_RUNESTONE_PLATE,
+
+                VWItems.ENCHAINED_PRIMORDIAL_RUNESTONE_PLATE
         );
 
         add(item, ModelTemplates.FLAT_HANDHELD_ITEM,

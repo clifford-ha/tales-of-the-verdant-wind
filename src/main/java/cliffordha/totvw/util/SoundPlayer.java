@@ -2,53 +2,33 @@ package cliffordha.totvw.util;
 
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.registry.VWSounds;
-import cliffordha.totvw.registry.attachments.PlayerPrefs;
+import cliffordha.totvw.attachment.PlayerPrefs;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-
-import static cliffordha.totvw.util.StateGetter.random;
 
 public class SoundPlayer {
-    public static void playNotification(Player player) {
+    public static void playNotif(Entity entity) {
+        entity.level().playSound(entity, entity.blockPosition(), VWSounds.NOTIFY, SoundSource.PLAYERS);
+        Player player = StateGetter.resolveRecipient(entity);
+        if (player == null) return;
         if (!player.getAttachedOrElse(PlayerPrefs.ENABLE_NOTIFIERS, VWConfig.get().SYNCED_ENABLE_NOTIFIERS)) return;
-        player.level().playSound(null, player.blockPosition(), VWSounds.NOTIFY, SoundSource.PLAYERS);
+        player.level().playSound(player, player.blockPosition(), VWSounds.NOTIFY, SoundSource.PLAYERS);
     }
-    public static void playStaticSound(LevelAccessor accessor, BlockPos pos, SoundEvent sound, SoundSource source, boolean local) {
-        if (local) {
-            if (!(accessor instanceof Level level && level.isClientSide())) return;
-            level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), sound, source, 1.0f, 1.0f, false);
-        } else {
-            if (!(accessor instanceof ServerLevel level)) return;
-            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), sound, source, 1.0f, 1.0f);
-        }
+    public static void playSound(SoundEvent sound, Entity entity, SoundSource source) {
+        RandomSource random = entity.level().getRandom();
+        BlockPos pos = entity.blockPosition();
+        entity.level().playSound(null, pos.getX(), pos.getY(), pos.getZ(), sound, source, 0.5f + random.nextFloat(), 0.7f + random.nextFloat());
     }
-    public static void playStaticSound(LivingEntity entity, SoundEvent sound, SoundSource source, boolean local) {
-        if (local) {
-            if (!(entity.level() instanceof Level level && level.isClientSide())) return;
-            level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), sound, source, 1.0f, 1.0f, false);
-        } else {
-            if (!(entity.level() instanceof ServerLevel level)) return;
-            BlockPos pos = entity.blockPosition();
-            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), sound, source, 1.0f, 1.0f);
-        }
+    public static void playSound(SoundEvent sound, Level level, SoundSource source, BlockPos pos) {
+        RandomSource random = level.getRandom();
+        level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), sound, source, 0.5f + random.nextFloat(), 0.7f + random.nextFloat());
     }
-    public static void playSound(LivingEntity entity, SoundEvent sound, SoundSource source, boolean local) {
-        playSound(entity, sound, source, 0.3f + random.nextFloat(), 0.5f + random.nextFloat(), local);
-    }
-    public static void playSound(LivingEntity entity, SoundEvent sound, SoundSource source, float volume, float pitch, boolean local) {
-        if (local) {
-            if (!(entity.level() instanceof Level level && level.isClientSide())) return;
-            level.playLocalSound(entity.getX(), entity.getY(), entity.getZ(), sound, source, volume, pitch, false);
-        } else {
-            if (!(entity.level() instanceof ServerLevel level)) return;
-            BlockPos pos = entity.blockPosition();
-            level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), sound, source, volume, pitch);
-        }
+    public static void playSound(SoundEvent sound, Level level, SoundSource source, BlockPos pos, float volume, float pitch) {
+        level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), sound, source, volume, pitch);
     }
 }

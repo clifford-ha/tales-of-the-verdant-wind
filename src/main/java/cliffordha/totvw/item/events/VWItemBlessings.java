@@ -2,9 +2,10 @@ package cliffordha.totvw.item.events;
 
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
 import cliffordha.totvw.tag.VWItemTags;
+import cliffordha.totvw.util.CooldownManager;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -26,20 +27,21 @@ import java.util.function.Predicate;
 import static cliffordha.totvw.util.EffectManager.addOrStackEffect;
 import static cliffordha.totvw.util.StateGetter.*;
 import static cliffordha.totvw.util.MessageSender.sendToChat;
-import static cliffordha.totvw.util.SoundPlayer.playNotification;
-import static cliffordha.totvw.util.SoundPlayer.playSound;
+import static cliffordha.totvw.util.SoundPlayer.*;
 
 public class VWItemBlessings {
     private static final int TICK_SECONDS = 20;
     private static final int TICK_MINUTES = TICK_SECONDS * 60;
     private static int setDuration(int min, int sec) {return ((TICK_MINUTES * min) + (TICK_SECONDS * sec));}
 
+    static CooldownManager COOLDOWN = CooldownManager.INSTANCE;
+
     private static boolean isItem(Player player, TagKey<Item> tag) {
         ItemStack mainHandItem = player.getItemBySlot(EquipmentSlot.MAINHAND);
         return mainHandItem.tags().anyMatch(Predicate.isEqual(tag));
     }
     public static boolean tryApply(Player player) {
-        if (player.getCooldowns().isOnCooldown(player.getMainHandItem()) && VWConfig.get().SERVER_ITEM_COOLDOWNS) return false;
+        if (COOLDOWN.hasCooldown(player, player.getMainHandItem()) && VWConfig.get().SERVER_ITEM_COOLDOWNS) return false;
         boolean hasSword = isItem(player, ItemTags.SWORDS);
         boolean hasAxe = isItem(player, ItemTags.AXES);
         boolean hasPickaxe = isItem(player, ItemTags.PICKAXES);
@@ -61,13 +63,13 @@ public class VWItemBlessings {
         player.getMainHandItem().hurtAndBreak(5, player, EquipmentSlot.MAINHAND);
         if (!VWConfig.get().SERVER_ITEM_COOLDOWNS) return;
         int cooldown = isInBiome(player, VWBiomeTags.IS_VERDANT_BIOMES) ? (cdBiome) : (cd);
-        player.getCooldowns().addCooldown(player.getItemBySlot(EquipmentSlot.MAINHAND), cooldown);
+        COOLDOWN.addCooldown(player, player.getMainHandItem(), cooldown);
     }
     private static void setCooldown(Player player, int cd) {
         if (player.isCreative()) return;
         player.getMainHandItem().hurtAndBreak(5, player, EquipmentSlot.MAINHAND);
         if (!VWConfig.get().SERVER_ITEM_COOLDOWNS) return;
-        player.getCooldowns().addCooldown(player.getItemBySlot(EquipmentSlot.MAINHAND), cd);
+        COOLDOWN.addCooldown(player, player.getMainHandItem(), cd);
     }
     private static void grantEffect(Player player, Holder<MobEffect> effect, int inBiome, int enhancedAmp, TagKey<Biome> biomeTag) {
         int notInBiome = (int) Math.floor(inBiome * 0.7);
@@ -76,7 +78,7 @@ public class VWItemBlessings {
         if (player.level().getBiome(player.blockPosition()).is(biomeTag)) {
             player.addEffect(new MobEffectInstance(effect, inBiome, enhancedAmp));
         } else {player.addEffect(new MobEffectInstance(effect, notInBiome, basicAmp));}
-        playSound(player, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.AMBIENT, true);
+        playSound(SoundEvents.ENCHANTMENT_TABLE_USE, player, SoundSource.AMBIENT);
     }
     private static void grantEffectTierBased(Player player, boolean tier0, boolean tier1, boolean tier2, Holder<MobEffect> effect, int inBiome, int enhancedAmp, int cdBiome, int cd) {
         int basicAmp = enhancedAmp - 1;
@@ -127,8 +129,8 @@ public class VWItemBlessings {
         } else {
             sendToChat(player, VWColors.VERDANT_WIND, "Granted: §n" + effect.getRegisteredName().replaceAll("^[^:]*:", "").toUpperCase() + "§r for §e" + targetDurationSec + "§r sec");}
         VWParticles.showBlessingParticle(player, 2);
-        playSound(player, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.AMBIENT, true);
-        playNotification(player);
+        playSound(SoundEvents.ENCHANTMENT_TABLE_USE, player, SoundSource.AMBIENT);
+        playNotif(player);
 
         player.getMainHandItem().hurtAndBreak(3, player, EquipmentSlot.MAINHAND);
         setCooldown(player, cdBiome, cd);

@@ -1,0 +1,48 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/a_world_lost_in_time",
+  "criteria": {
+    "the_precursors_legacy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tales-of-the-verdant-wind:genesis_runestone_plate"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:soul_runestone_plate"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:tether_runestone_plate"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:efflorescence_runestone_plate"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:havoc_runestone_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Obtain all the manifestations of the Fragmented World's influence"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "id": "tales-of-the-verdant-wind:old_scattered_page"
+    },
+    "title": {
+      "color": "#DCFAFA",
+      "text": "The Precursor's Legacy"
+    }
+  },
+  "requirements": [
+    [
+      "the_precursors_legacy"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

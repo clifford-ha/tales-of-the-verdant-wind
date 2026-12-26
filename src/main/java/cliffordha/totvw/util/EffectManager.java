@@ -8,6 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 
 public class EffectManager {
@@ -80,23 +81,32 @@ public class EffectManager {
         return false;
     }
 
-    public static void sendParticles(ParticleOptions type, LevelAccessor level, BlockPos pos, int count, double deviation) {
+    public static void sendParticles(ParticleOptions type, Level accessor, BlockPos pos, int count, double deviation) {
+        sendParticles(type, accessor, pos, count, deviation, 0, true);
+    }
+    public static void sendParticles(ParticleOptions type, Level level, BlockPos pos, int count) {
+        sendParticles(type, level, pos, count, 0, 0, true);
+    }
+    public static void sendParticles(ParticleOptions type, Level accessor, BlockPos pos, int count, double deviation, double yDist, boolean random) {
         for (int i = 0; i < count; i++) {
-            if (level instanceof ServerLevel serverLevel) {
-                serverLevel.sendParticles(type, pos.getX(), pos.getY(), pos.getZ(), 1, deviation, deviation, deviation, 0);
+            double xd =  deviation + (random ? accessor.getRandom().nextDouble() * deviation * 2 - deviation : 0);
+            double yd = deviation + (random ? accessor.getRandom().nextDouble() * deviation * 2 - deviation : 0) + yDist;
+            double zd = deviation + (random ? accessor.getRandom().nextDouble() * deviation * 2 - deviation : 0);
+            double x = pos.getX() + (random ? accessor.getRandom().nextDouble() : 0);
+            double y = pos.getY() + (random ? accessor.getRandom().nextDouble() : 0);
+            double z = pos.getZ() + (random ? accessor.getRandom().nextDouble() : 0);
+            if (accessor instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(type, x, y, z, 1, xd, yd, zd, 0);
             } else {
-                level.addParticle(type, pos.getX(), pos.getY(), pos.getZ(), deviation, deviation, deviation);
+                accessor.addParticle(type, x, y, z, xd, yd, zd);
             }
         }
     }
-    public static void sendParticles(ParticleOptions type, ServerLevel level, BlockPos pos, int count) {
-        for (int i = 0; i < count; i++) {
-            level.sendParticles(type, pos.getX(), pos.getY(), pos.getZ(), 1, 0, 0, 0, 0);
-        }
+    public static void sendParticles(ParticleOptions type, LevelAccessor accessor, BlockPos pos, int count, double deviation, double yDist) {
+        if (!(accessor instanceof Level level)) return;
+        sendParticles(type, level, pos, count, deviation, yDist, true);
     }
-    public static void sendParticles(ParticleOptions type, ServerLevel level, BlockPos pos, int count, double deviation, float yDist) {
-        for (int i = 0; i < count; i++) {
-            level.sendParticles(type, pos.getX(), pos.getY(), pos.getZ(), 1, deviation, yDist, deviation, 0);
-        }
+    public static void sendParticles(ParticleOptions type, Level level, BlockPos pos, int count, double deviation, double yDist) {
+        sendParticles(type, level, pos, count, deviation, yDist, true);
     }
 }

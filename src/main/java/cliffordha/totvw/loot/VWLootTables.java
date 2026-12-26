@@ -77,10 +77,6 @@ public class VWLootTables {
 
             builder.pool(page1001.build()).pool(page1002.build());
         }
-        if (BuiltInLootTables.END_CITY_TREASURE.equals(key)) {
-            LootPool.Builder genesisRunestone = addItemChance(VWItems.GENESIS_RUNESTONE_PLATE,1, 0.07f);
-            builder.pool(genesisRunestone.build());
-        }
         if (BuiltInLootTables.BASTION_TREASURE.equals(key)) {
             LootPool.Builder havocRunestone = addItemChance(VWItems.HAVOC_RUNESTONE_PLATE,1, 0.33f);
             builder.pool(havocRunestone.build());

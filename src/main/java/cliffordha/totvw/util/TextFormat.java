@@ -17,6 +17,12 @@ public class TextFormat {
     public static String nameWrap(LivingEntity entity) {
         return "[" + entity.getPlainTextName() + "]";
     }
+    public static String wrap(String text) {
+        return "[" + text + "] ";
+    }
+    public static String wrap(long val) {
+        return "[" + val + "] ";
+    }
 
     // TEXT FORMATTING UTIL
     public static String cooldownText(float value, float max) {

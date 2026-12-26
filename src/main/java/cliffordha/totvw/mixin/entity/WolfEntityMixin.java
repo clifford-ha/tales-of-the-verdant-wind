@@ -2,8 +2,8 @@ package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.entity.WolfBenedictionHelper;
-import cliffordha.totvw.registry.attachments.entity.VillagerAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.entity.VillagerAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
 import cliffordha.totvw.registry.*;
 import cliffordha.totvw.tag.VWItemTags;
@@ -193,7 +193,9 @@ public abstract class WolfEntityMixin extends LivingEntity {
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void onInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         Wolf wolf = (Wolf) (Object) this;
-        if (wolf.hasAttached(WolfAttachment.FRAGMENT_DATA)) cir.setReturnValue(InteractionResult.PASS);
+        if (wolf.hasAttached(WolfAttachment.FRAGMENT_DATA)) {
+            cir.setReturnValue(InteractionResult.PASS);
+        }
     }
 
     @Inject(method = "die", at = @At("HEAD"), cancellable = true)

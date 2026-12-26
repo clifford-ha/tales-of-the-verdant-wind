@@ -2,7 +2,7 @@ package cliffordha.totvw.client.screen;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.config.VWConfig;
-import cliffordha.totvw.networking.packets.ClientPrefsPayload;
+import cliffordha.totvw.data.networking.packets.ClientPrefsPayload;
 import cliffordha.totvw.registry.VWColors;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;

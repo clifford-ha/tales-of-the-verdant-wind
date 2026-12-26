@@ -2,8 +2,8 @@ package cliffordha.totvw.world;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.registry.VWColors;
-import cliffordha.totvw.registry.attachments.VWAttachment;
-import cliffordha.totvw.registry.attachments.WakingFog;
+import cliffordha.totvw.attachment.VWAttachment;
+import cliffordha.totvw.attachment.WakingFog;
 import cliffordha.totvw.tag.VWBiomeTags;
 import cliffordha.totvw.util.MessageSender;
 import cliffordha.totvw.util.StateGetter;
@@ -12,11 +12,10 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-
-import static cliffordha.totvw.util.StateGetter.random;
 
 public class WorldEvents {
     public static void register() {
@@ -26,6 +25,7 @@ public class WorldEvents {
 
     private static void onLevelTick(MinecraftServer server) {
         for (ServerLevel level : server.getAllLevels()) {
+            if (level.players().isEmpty()) continue;
             levelTick(level);
         }
     }
@@ -38,6 +38,8 @@ public class WorldEvents {
             }
         }
     }
+
+    static RandomSource random = RandomSource.create();
 
     static void fogTick(ServerLevel level) {
         WakingFog fog = level.getAttachedOrElse(VWAttachment.WAKING_FOG, WakingFog.DEFAULT);

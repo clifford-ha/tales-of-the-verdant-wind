@@ -1,6 +1,6 @@
 package cliffordha.totvw.client.screen;
 
-import cliffordha.totvw.networking.packets.ProcessAlliancePayload;
+import cliffordha.totvw.data.networking.packets.ProcessAlliancePayload;
 import cliffordha.totvw.registry.VWColors;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;

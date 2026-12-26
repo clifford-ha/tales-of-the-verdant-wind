@@ -22,7 +22,6 @@ public class VWDamageTypeTags extends FabricTagsProvider<DamageType> {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-
         getOrCreateRawBuilder(DamageTypeTags.NO_KNOCKBACK)
                 .add(type(BLOODLUST))
                 .add(type(BLEEDING));
@@ -31,8 +30,7 @@ public class VWDamageTypeTags extends FabricTagsProvider<DamageType> {
                 .add(type(BLOODLUST))
                 .add(type(BLEEDING))
                 .add(type(HAVOC))
-                .add(type(LODESTONE_WIND_CORE_PULSE))
-                .add(type(SCORCHING_HEAT));
+                .add(type(LODESTONE_WIND_CORE_PULSE));
 
         getOrCreateRawBuilder(DamageTypeTags.BYPASSES_WOLF_ARMOR)
                 .add(type(BLOODLUST))
@@ -49,20 +47,17 @@ public class VWDamageTypeTags extends FabricTagsProvider<DamageType> {
         getOrCreateRawBuilder(DamageTypeTags.BYPASSES_RESISTANCE)
                 .add(type(HAVOC))
                 .add(type(BLEEDING))
-                .add(type(LODESTONE_WIND_CORE_PULSE))
-                .add(type(SCORCHING_HEAT))
-                .add(type(BLOODLUST));
+                .add(type(LODESTONE_WIND_CORE_PULSE));
 
         getOrCreateRawBuilder(DamageTypeTags.BYPASSES_SHIELD)
                 .add(type(HAVOC))
                 .add(type(LODESTONE_WIND_CORE_PULSE))
-                .add(type(SCORCHING_HEAT));
+                .add(type(SCORCHING_HEAT))
+                .add(type(WINTERBREEZE_SHOCK));
 
         getOrCreateRawBuilder(DamageTypeTags.BYPASSES_EFFECTS)
                 .add(type(LODESTONE_WIND_CORE_PULSE))
-                .add(type(BLEEDING))
-                .add(type(HAVOC))
-                .add(type(SCORCHING_HEAT));
+                .add(type(BLEEDING));
 
         getOrCreateRawBuilder(BENEDICTION_CAN_REDUCE_HIGH_DAMAGE)
                 .add(type(DamageTypes.SONIC_BOOM))

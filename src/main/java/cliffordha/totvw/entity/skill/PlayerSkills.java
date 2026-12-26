@@ -1,6 +1,6 @@
 package cliffordha.totvw.entity.skill;
 
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 
 public class PlayerSkills {
     public static final SkillDefinition VERDANT_BLESSING = new SkillDefinition(

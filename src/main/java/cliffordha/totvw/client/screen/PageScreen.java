@@ -3,7 +3,6 @@ package cliffordha.totvw.client.screen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 

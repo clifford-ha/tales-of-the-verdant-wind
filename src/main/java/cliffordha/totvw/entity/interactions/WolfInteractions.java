@@ -1,13 +1,15 @@
 package cliffordha.totvw.entity.interactions;
 
-import cliffordha.totvw.entity.skills.RunestoneEffects;
+import cliffordha.totvw.datagen.VWAdvancements;
 import cliffordha.totvw.item.custom.SoulRunestonePlate;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.ReturnPointData;
-import cliffordha.totvw.registry.attachments.Runestone;
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.ReturnPointData;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWItemTags;
+import cliffordha.totvw.util.AdvancementManager;
+import cliffordha.totvw.util.CooldownManager;
 import cliffordha.totvw.util.EffectManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -41,9 +43,7 @@ public class WolfInteractions {
         }
     }
     
-    private static InteractionResult wildInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
-        String name = wolf.getPlainTextName();
-
+    static InteractionResult wildInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
         int atrocityCount = PlayerAttachment.getWolfAtrocityCount(player);
         if (stack.is(Items.BONE) && !wolf.isAngry() && atrocityCount > 20) {
             sendToChat(player, VWColors.DEFAULT_MUTED, false, "Something is preventing you from taming this wolf. Try again later.\nWolf atrocity count: " + atrocityCount);
@@ -56,40 +56,8 @@ public class WolfInteractions {
         }
         return InteractionResult.PASS;
     }
-    private static InteractionResult tamedInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
+    static InteractionResult tamedInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
         String name = wolf.getPlainTextName();
-
-        /*
-        if (wolf.hasAttached(WolfAttachment.WITHERWOLF_DATA)) {
-            if (stack.is(Items.WITHER_ROSE)) {
-                int current = WitherwolfData.getExtension(wolf);
-                if (current < 3) {
-                    WitherwolfData.addExtension(wolf, 1);
-                    WitherwolfData.addLifespan(wolf, 60);
-                    playStaticSound(wolf, SoundEvents.SOUL_SAND_BREAK, SoundSource.NEUTRAL, false);
-                    sendParticles(ParticleTypes.SOUL_FIRE_FLAME, level, wolf.blockPosition(), 12, 0.5);
-                    consumeItem(player, stack);
-                    return InteractionResult.SUCCESS;
-
-                } else {
-                    sendToChat(player, VWColors.WITHERING, true, name + " has reached the maximum extension");
-                    return InteractionResult.FAIL;
-                }
-            } else if (stack.is(VWItems.GENESIS_RUNESTONE_PLATE)) {
-                wolf.removeAttached(WolfAttachment.WITHERWOLF_DATA);
-                wolf.setVariant(level.registryAccess().lookupOrThrow(Registries.WOLF_VARIANT).getOrThrow(WolfVariants.WOODS));
-                wolf.setCustomNameVisible(false);
-                ExtUtil.addEffect(player, VWEffects.PARALYZE, 3, 0);
-                playStaticSound(wolf, SoundEvents.BEACON_ACTIVATE, SoundSource.NEUTRAL, false);
-                sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, wolf.blockPosition(), 9, 3.5);
-                sendToChat(player, false, name + " has been released from the Witherwolf's grasp.");
-                consumeItem(player, stack);
-                return InteractionResult.SUCCESS;
-            }
-            return InteractionResult.PASS;
-        }
-
-         */
         
         if (stack.is(ItemTags.BEDS) && player instanceof ServerPlayer serverPlayer) {
             ServerPlayer.RespawnConfig config = serverPlayer.getRespawnConfig();
@@ -106,13 +74,14 @@ public class WolfInteractions {
             }
 
         } else if (stack.is(VWItemTags.RUNESTONE_PLATES)) {
-            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            CooldownManager manager = CooldownManager.INSTANCE;
+            if (manager.hasCooldown(player, stack)) return InteractionResult.FAIL;
 
             InteractionResult updateRunestone;
             if (stack.is(VWItems.SOUL_RUNESTONE_PLATE)) {
                 if (player.getAttachedOrElse(PlayerAttachment.WOLF_ATROCITY_COUNT, 0) > 10) {
                     sendToChat(player, VWColors.BLOODLUST_MUTED, true, "The runestone did not respond...");
-                    player.getCooldowns().addCooldown(stack, 60);
+                    manager.addCooldown(player, stack, 60);
                     return InteractionResult.FAIL;
                 }
 
@@ -125,7 +94,7 @@ public class WolfInteractions {
                     wolf.extinguishFire();
                     wolf.stopRiding();
                     wolf.setOrderedToSit(false);
-                    wolf.removeAttached(RunestoneEffects.TETHERED_ENTITIES);
+                    wolf.removeAttached(WolfAttachment.TETHER_DATA);
 
                     TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, wolf.registryAccess());
                     wolf.save(output);
@@ -141,6 +110,8 @@ public class WolfInteractions {
                     SoulRunestonePlate.processAdditional(player, souls.size(), false);
                     ItemStack plate = new ItemStack(VWItems.SOUL_RUNESTONE_PLATE);
                     player.getCooldowns().addCooldown(plate, 10);
+
+                    AdvancementManager.award(player, VWAdvancements.A_LIGHT_COMPANION);
                     return InteractionResult.SUCCESS;
 
                 } else {

@@ -1,0 +1,47 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/tales_of_the_verdant_wind",
+  "criteria": {
+    "weightless_minerals": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tales-of-the-verdant-wind:verixium_chunk"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:verixium_sediment"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:condensed_verixium"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:verixium_shard"
+          },
+          {
+            "items": "tales-of-the-verdant-wind:verixium_powder"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "color": "#00BF9C",
+      "text": "Obtain a Verixium Chunk"
+    },
+    "icon": {
+      "id": "tales-of-the-verdant-wind:verixium_chunk"
+    },
+    "title": {
+      "color": "#00FFD0",
+      "text": "Weightless Minerals"
+    }
+  },
+  "requirements": [
+    [
+      "weightless_minerals"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

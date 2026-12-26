@@ -1,6 +1,6 @@
 package cliffordha.totvw.client.screen;
 
-import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
@@ -19,10 +19,7 @@ public class PlayerPageScreen extends ScrollableTextScreen {
     protected void init() {
         super.init();
         this.addRenderableWidget(
-                Button.builder(Component.literal("Trusted Players"), b -> {
-                    Minecraft.getInstance().setScreenAndShow(new TrustedPlayerScreen(() -> player, PlayerAttachment.getTrustedPlayers(player), this));
-
-                }).bounds(closeButtonX() - 100, this.topPos + 3, 95, XY_SIZE).build()
+                Button.builder(Component.literal("Trusted Players"), b -> Minecraft.getInstance().setScreenAndShow(new TrustedPlayerScreen(() -> player, PlayerAttachment.getTrustedPlayers(player), this))).bounds(closeButtonX() - 100, this.topPos + 3, 95, XY_SIZE).build()
         );
     }
 

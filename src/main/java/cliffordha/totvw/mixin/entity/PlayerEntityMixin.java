@@ -1,8 +1,8 @@
 package cliffordha.totvw.mixin.entity;
 
-import cliffordha.totvw.entity.skills.RunestoneEffects;
+import cliffordha.totvw.entity.runestone.HavocManager;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -26,7 +26,7 @@ public abstract class PlayerEntityMixin {
         Entity attacker = source.getEntity();
 
         if (player.hasEffect(VWEffects.HAVOC)) {
-            RunestoneEffects.getHavocForPlayer(player, attacker, dmg);
+            HavocManager.getHavocForPlayer(player, attacker, dmg);
         }
     }
 

@@ -18,6 +18,16 @@ repositories {
 
 loom {
 	accessWidenerPath = file("src/main/resources/totvw.classtweaker")
+	runs {
+		configureEach {
+			preferGradleTask = false
+			getGenerateRunConfig().set(true)
+		}
+
+		client {
+			getProgramArguments().addAll("--user", "CliffordHA", "--uuid", "bbc3dd88-dc6f-4476-9e17-2a1124508504")
+		}
+	}
 
 }
 

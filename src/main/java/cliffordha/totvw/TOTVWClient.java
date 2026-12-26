@@ -4,12 +4,12 @@ import cliffordha.totvw.client.VWTooltips;
 import cliffordha.totvw.client.screen.ConfigScreen;
 import cliffordha.totvw.item.pages.ScatteredPageItem;
 import cliffordha.totvw.client.VWKeymap;
-import cliffordha.totvw.networking.ClientboundPackets;
+import cliffordha.totvw.data.networking.ClientboundPackets;
 import cliffordha.totvw.particle.*;
 import cliffordha.totvw.registry.*;
 import cliffordha.totvw.client.VWModelLayerProvider;
 import cliffordha.totvw.client.EffectOverlay;
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.util.ColorizeText;
 
 import net.fabricmc.api.ClientModInitializer;

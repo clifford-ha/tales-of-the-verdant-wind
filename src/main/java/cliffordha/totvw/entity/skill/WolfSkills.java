@@ -1,6 +1,6 @@
 package cliffordha.totvw.entity.skill;
 
-import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
+import cliffordha.totvw.attachment.entity.WolfAttachment;
 
 public class WolfSkills {
     public static final SkillDefinition VERDANT_BLESSING =

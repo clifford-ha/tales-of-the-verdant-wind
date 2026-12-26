@@ -2,9 +2,11 @@ package cliffordha.totvw.item.custom;
 
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
-import cliffordha.totvw.registry.attachments.Runestone;
+import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.util.CooldownManager;
 import cliffordha.totvw.util.EffectManager;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -29,12 +31,11 @@ public class TetherRunestonePlate extends Item {
         super(properties);
     }
 
-    private static final Component TETHER = Component.literal("§lTether Runestone Plate§r").withColor(VWColors.RUNESTONE_TETHER);
     private static boolean ACTIVE = false;
 
     @Override
     public Component getName(ItemStack itemStack) {
-        return ACTIVE ? TETHER : super.getName(itemStack);
+        return ACTIVE ? super.getName(itemStack).copy().withStyle(ChatFormatting.BOLD).withColor(VWColors.RUNESTONE_TETHER) : super.getName(itemStack);
     }
 
     @Override
@@ -50,7 +51,8 @@ public class TetherRunestonePlate extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (player.getCooldowns().isOnCooldown(new ItemStack(this))) return InteractionResult.FAIL;
+        CooldownManager manager = CooldownManager.INSTANCE;
+        if (manager.hasCooldown(player, this)) return InteractionResult.FAIL;
         if (level instanceof ServerLevel serverLevel && player.isCrouching()) {
             List<Wolf> recall = new ArrayList<>(serverLevel.getEntities(EntityTypes.WOLF,
                     t -> t.getOwner() == player
@@ -67,7 +69,6 @@ public class TetherRunestonePlate extends Item {
                 sendToChat(player, true, "No tamed wolves to recall!");
                 return InteractionResult.FAIL;
             } else {
-                int t = 0;
                 if (!multiLevelRecall.isEmpty()) {
                     for (Wolf wolf : multiLevelRecall) {
                         if (wolf.canTeleport(wolf.level(), player.level())) {
@@ -86,7 +87,6 @@ public class TetherRunestonePlate extends Item {
                                             TeleportTransition.PLACE_PORTAL_TICKET
                                     )
                             );
-                            t++;
                         }
                     }
                 }
@@ -113,7 +113,7 @@ public class TetherRunestonePlate extends Item {
                 } else {
                     sendToChat(player, false, "Recalled " + main + " and " + other + " from other dimensions");
                 }
-                player.getCooldowns().addCooldown(new ItemStack(this), 200);
+                manager.addCooldown(player, this, 10);
                 return InteractionResult.SUCCESS_SERVER;
             }
         }

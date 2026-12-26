@@ -1,0 +1,24 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/weightless_minerals",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Find your two peas in a pod"
+    },
+    "icon": {
+      "id": "minecraft:heart_pottery_sherd"
+    },
+    "title": "A Path Towards Tomorrow"
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

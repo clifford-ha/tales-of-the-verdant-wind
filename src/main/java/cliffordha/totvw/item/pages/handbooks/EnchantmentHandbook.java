@@ -1,7 +1,7 @@
 package cliffordha.totvw.item.pages.handbooks;
 
 import cliffordha.totvw.config.VWConfig;
-import cliffordha.totvw.registry.attachments.PlayerPrefs;
+import cliffordha.totvw.attachment.PlayerPrefs;
 import net.minecraft.world.entity.player.Player;
 
 import static cliffordha.totvw.item.pages.FTextColor.*;

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "tales-of-the-verdant-wind:verdant_forest",
+    "minecraft:dark_forest",
+    {
+      "id": "#minecraft:is_taiga",
+      "required": false
+    }
+  ]
+}

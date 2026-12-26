@@ -31,10 +31,6 @@ public class VWBiomeTags extends FabricTagsProvider<Biome> {
 
     @Override
     protected void addTags(HolderLookup.@NonNull Provider registries) {
-
-        /*getOrCreateRawBuilder(BiomeTags.IS_OVERWORLD)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());*/
-
         getOrCreateRawBuilder(AFFECTED_BY_THE_WAKING_FOG)
                 .add(biome(VWBiomes.VERDANT_FOREST))
                 .add(biome(Biomes.DARK_FOREST))

@@ -1,0 +1,28 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/power_beyond_reason",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Carry your wolf companion's soul with you"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "tales-of-the-verdant-wind:soul_runestone_plate"
+    },
+    "title": {
+      "color": "#00FFD0",
+      "text": "A Light Companion"
+    }
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

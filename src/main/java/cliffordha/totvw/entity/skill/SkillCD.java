@@ -1,6 +1,6 @@
 package cliffordha.totvw.entity.skill;
 
-import cliffordha.totvw.registry.attachments.HavocType;
+import cliffordha.totvw.attachment.HavocType;
 import net.minecraft.world.entity.player.Player;
 
 public class SkillCD {
