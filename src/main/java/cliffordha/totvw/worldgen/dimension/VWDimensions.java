@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Optional;
 
 public class VWDimensions {
+    public static final ResourceKey<Level> NONE = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("none"));
     public static final ResourceKey<Level> OVERWORLD = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("overworld"));
     public static final ResourceKey<Level> NETHER = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("the_nether"));
     public static final ResourceKey<Level> END = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("the_end"));
@@ -60,7 +61,7 @@ public class VWDimensions {
                         .set(EnvironmentAttributes.FOG_COLOR, 0xBEFDFF)
                         .set(EnvironmentAttributes.SKY_COLOR, OverworldBiomes.calculateSkyColor(0.35f))
                         .set(EnvironmentAttributes.CLOUD_COLOR, 0xBEFDFF)
-                        .set(EnvironmentAttributes.SUNRISE_SUNSET_COLOR, 0x17484D)
+                        .set(EnvironmentAttributes.SUNRISE_SUNSET_COLOR,  0x17484D)
                         .set(EnvironmentAttributes.SNOW_GOLEM_MELTS, false)
                         .set(EnvironmentAttributes.CLOUD_HEIGHT, 256F)
                         .set(EnvironmentAttributes.BACKGROUND_MUSIC, BackgroundMusic.OVERWORLD)

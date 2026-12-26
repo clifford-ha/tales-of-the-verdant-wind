@@ -1,24 +1,21 @@
 package cliffordha.totvw.datagen;
 
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-
 import cliffordha.totvw.registry.VWBlocks;
 import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.tag.VWItemTags;
-import cliffordha.totvw.util.VWUtil;
-import net.minecraft.advancements.Advancement;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.*;
-import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 import static net.minecraft.data.recipes.SingleItemRecipeBuilder.stonecutting;
 
@@ -92,6 +89,16 @@ public class VWRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.CRAFTING_TABLE), has(Items.CRAFTING_TABLE))
                         .save(output);
 
+                shaped(RecipeCategory.MISC, VWItems.VERIXIUM_CHUNK, 3)
+                        .pattern("XXX")
+                        .pattern("XVX")
+                        .pattern("XXX")
+                        .define('X', Items.WIND_CHARGE)
+                        .define('V', VWItems.VERIXIUM_SEDIMENT)
+                        .group("verixium_raw_materials")
+                        .unlockedBy(getHasName(Items.CRAFTING_TABLE), has(Items.CRAFTING_TABLE))
+                        .save(output);
+
                 stonecutting(Ingredient.of(VWItems.CONDENSED_VERIXIUM), RecipeCategory.MISC, VWItems.VERIXIUM_SHARD, 1)
                         .unlockedBy(getHasName(Items.CRAFTING_TABLE), has(Items.CRAFTING_TABLE))
                         .group("verixium_raw_materials")
@@ -102,7 +109,7 @@ public class VWRecipeProvider extends FabricRecipeProvider {
                         RecipeCategory.MISC,
                         CookingBookCategory.MISC,
                         VWItems.VERIXIUM_POWDER,
-                        650.0F,
+                        50.0F,
                         20 * 90,
                         "verixium_raw_materials"
                 );
@@ -110,9 +117,9 @@ public class VWRecipeProvider extends FabricRecipeProvider {
                         List.of(VWItems.VERIXIUM_FLUID_BUCKET),
                         RecipeCategory.MISC,
                         CookingBookCategory.MISC,
-                        VWItems.VERIXIUM_CHUNK,
+                        VWItems.VERIXIUM_SEDIMENT,
                         900.0F,
-                        VWUtil.TimeUtil.duration(3, 45),
+                        ((20 * 60) * 3) + (20 * 30),
                         "verixium_raw_materials"
                 );
                 shaped(RecipeCategory.COMBAT, VWItems.VERIXIUM_SPEAR, 1)

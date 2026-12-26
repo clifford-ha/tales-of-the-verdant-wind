@@ -3,9 +3,11 @@ package cliffordha.totvw.registry;
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.registry.VWItems.Pages;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
@@ -13,10 +15,10 @@ import net.minecraft.world.item.ItemStack;
 
 public class VWCreativeTabs {
     public static final ResourceKey<CreativeModeTab> TOTVW_ITEMS_TAB_KEY = ResourceKey.create(
-            BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(TOTVW.MOD_ID, "items_tab"));
+            BuiltInRegistries.CREATIVE_MODE_TAB.key(), TOTVW.registerID("items_tab"));
 
     public static final ResourceKey<CreativeModeTab> TOTVW_SCATTERED_PAGES_TAB_KEY = ResourceKey.create(
-            BuiltInRegistries.CREATIVE_MODE_TAB.key(), Identifier.fromNamespaceAndPath(TOTVW.MOD_ID, "scattered_pages_tab"));
+            BuiltInRegistries.CREATIVE_MODE_TAB.key(), TOTVW.registerID("scattered_pages_tab"));
 
     public static final CreativeModeTab TOTVW_ITEMS_TAB = FabricCreativeModeTab.builder()
             .icon(() -> new ItemStack(VWItems.VERIXIUM_CHUNK))
@@ -58,9 +60,10 @@ public class VWCreativeTabs {
                 output.accept(VWItems.VERIXIUM_SHARD);
                 output.accept(VWItems.VERIXIUM_POWDER);
                 output.accept(VWItems.VERIXIUM_INGOT);
-                output.accept(VWItems.VERIXIUM_FLUID_BUCKET);
+                output.accept(VWItems.VERIXIUM_SEDIMENT);
                 output.accept(VWItems.VERIXIUM_PAPER);
                 output.accept(VWItems.VERIXIUM_ARMOR_UPGRADE_TEMPLATE);
+                output.accept(VWItems.VERIXIUM_FLUID_BUCKET);
 
                 output.accept(VWItems.GENESIS_RUNESTONE_PLATE);
                 output.accept(VWItems.EFFLORESCENCE_RUNESTONE_PLATE);
@@ -116,6 +119,8 @@ public class VWCreativeTabs {
                 output.accept(Pages.SP_ID_1004);
                 output.accept(Pages.SP_ID_1005);
                 output.accept(Pages.SP_ID_1006);
+                output.accept(Pages.SP_ID_1007);
+                output.accept(Pages.SP_ID_1008);
 
                 output.accept(Pages.LODESTONE_WIND_CORE_MANUAL);
 

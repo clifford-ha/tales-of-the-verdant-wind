@@ -5,8 +5,7 @@ import cliffordha.totvw.registry.VWFluids;
 import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.tag.VWBiomeTags;
-import cliffordha.totvw.tag.VWFluidTags;
-import cliffordha.totvw.util.VWUtil;
+import cliffordha.totvw.util.ExtUtil;
 
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.EntityTypeTags;
@@ -48,7 +47,7 @@ import net.minecraft.world.level.material.FluidState;
 
 import java.util.Optional;
 
-import static cliffordha.totvw.util.VWUtil.addHiddenEffect;
+import static cliffordha.totvw.util.ExtUtil.*;
 
 @SuppressWarnings("NullableProblems")
 public abstract class VerixiumFluid extends FlowingFluid {
@@ -80,7 +79,7 @@ public abstract class VerixiumFluid extends FlowingFluid {
             level.addParticle(ParticleTypes.UNDERWATER, (double)pos.getX() + random.nextDouble(), (double)pos.getY() + random.nextDouble(), (double)pos.getZ() + random.nextDouble(), 0.0F, 0.0F, 0.0F);
         }
         if (random.nextDouble() <= 0.1) {
-            level.addParticle(VWParticles.VERDANT_BIOMES_ENVIRONMENT_AMBIANCE, glowX, glowY, glowZ, 3D, 1D, 3D);
+            level.addParticle(VWParticles.VERDANT_BIOMES_AMBIENCE, glowX, glowY, glowZ, 3D, 1D, 3D);
         }
     }
 
@@ -91,7 +90,7 @@ public abstract class VerixiumFluid extends FlowingFluid {
 
         double randomD = level.getRandom().nextDouble();
         float randomF = level.getRandom().nextFloat();
-        if (VWUtil.isInBiome(level, pos, BiomeTags.IS_NETHER) && randomF < 0.33f) {
+        if (ExtUtil.isInBiome(level, pos, BiomeTags.IS_NETHER) && randomF < 0.33f) {
             level.destroyBlock(pos, false);
             level.addParticle(ParticleTypes.SMOKE, (double)pos.getX() + randomD, (double)pos.getY() + randomD, (double)pos.getZ() + randomD, 0.0F, 0.0F, 0.0F);
             level.playLocalSound(pos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.2F + randomF * 0.2F, 0.9F + randomF * 0.15F, false);
@@ -149,7 +148,7 @@ public abstract class VerixiumFluid extends FlowingFluid {
 
     @Nullable
     @Override
-    public ParticleOptions getDripParticle() { return VWParticles.VERDANT_BIOMES_ENVIRONMENT_AMBIANCE; }
+    public ParticleOptions getDripParticle() { return VWParticles.VERDANT_BIOMES_AMBIENCE; }
 
     @Override
     protected boolean canConvertToSource(ServerLevel world) {
@@ -175,7 +174,7 @@ public abstract class VerixiumFluid extends FlowingFluid {
         if (!(world instanceof ServerLevel) || !(entity instanceof LivingEntity livingEntity)) return;
 
         if (world.getGameTime() % 60 == 0) {
-            if (VWUtil.isInBiome(livingEntity, VWBiomeTags.IS_VERDANT_BIOMES)) {
+            if (ExtUtil.isInBiome(livingEntity, VWBiomeTags.IS_VERDANT_BIOMES)) {
                 if (livingEntity.is(EntityTypeTags.UNDEAD) || livingEntity.is(EntityTypeTags.ILLAGER)) return;
                 if (livingEntity.hasEffect(MobEffects.WITHER)) {
                     livingEntity.removeEffect(MobEffects.POISON);
@@ -192,14 +191,14 @@ public abstract class VerixiumFluid extends FlowingFluid {
         int time;
         int amplifier;
         if (entity.level().getBiome(entity.blockPosition()).is(VWBiomeTags.IS_VERDANT_BIOMES)) {
-            bossTime = setTime(1, 30);
+            bossTime = 90;
             bossAmp = 1;
-            time = setTime(0, 12);
+            time = 12;
             amplifier = 0;
         } else {
-            bossTime = setTime(0, 40);
+            bossTime = 40;
             bossAmp = 0;
-            time = setTime(0, 3);
+            time = 3;
             amplifier = -1;
         }
         switch (entity) {
@@ -218,9 +217,7 @@ public abstract class VerixiumFluid extends FlowingFluid {
                 if (wolf.isBaby()) return;
                 evaluateSlowness(wolf);
             }
-            case Sniffer sniffer -> {
-                addHiddenEffect(sniffer, MobEffects.REGENERATION, time, amplifier);
-            }
+            case Sniffer sniffer -> addHiddenEffect(sniffer, MobEffects.REGENERATION, time, amplifier);
             case Villager villager -> {
                 addHiddenEffect(villager, MobEffects.REGENERATION, Mth.ceil(time * 1.2), amplifier);
                 if (villager.isBaby()) return;
@@ -241,9 +238,9 @@ public abstract class VerixiumFluid extends FlowingFluid {
     private static void evaluateSlowness(LivingEntity livingEntity) {
         int defaultDuration;
         int defaultAmp;
-        boolean inVerdantBiome = livingEntity.level().getBiome(livingEntity.blockPosition()).is(VWBiomeTags.IS_VERDANT_BIOMES);
-        boolean inForest = livingEntity.level().getBiome(livingEntity.blockPosition()).is(BiomeTags.IS_FOREST);
-        boolean inEnd = livingEntity.level().getBiome(livingEntity.blockPosition()).is(BiomeTags.IS_END);
+        boolean inVerdantBiome = isInBiome(livingEntity, VWBiomeTags.IS_VERDANT_BIOMES);
+        boolean inForest = isInBiome(livingEntity, BiomeTags.IS_FOREST);
+        boolean inEnd = isDimension(livingEntity, Level.END);
         if (inVerdantBiome) {
             defaultDuration = setTime(0, 3);
             defaultAmp = 0;
@@ -275,7 +272,7 @@ public abstract class VerixiumFluid extends FlowingFluid {
 
     @Override
     public boolean canBeReplacedWith(final FluidState state, final BlockGetter level, final BlockPos pos, final Fluid other, final Direction direction) {
-        return direction == Direction.DOWN && !other.is(VWFluidTags.VERIXIUM_FLUID);
+        return direction == Direction.DOWN && (!other.isSame(VWFluids.VERIXIUM_FLUID) || !other.isSame(VWFluids.FLOWING_VERIXIUM_FLUID));
     }
 
     @Override

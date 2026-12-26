@@ -19,47 +19,47 @@ import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public class VWOverworldBiomes {
-        public static Biome verdantMountains(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
-            MobSpawnSettings.Builder spawner = new MobSpawnSettings.Builder();
-            BiomeGenerationSettings.Builder biome = new BiomeGenerationSettings.Builder(placedFeatureGetter, carverGetter);
+    public static Biome verdantMountains(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
+        MobSpawnSettings.Builder spawner = new MobSpawnSettings.Builder();
+        BiomeGenerationSettings.Builder biome = new BiomeGenerationSettings.Builder(placedFeatureGetter, carverGetter);
 
-            spawner.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(EntityTypes.WOLF, 1, 2));
-            spawner.addSpawn(MobCategory.CREATURE, 1, new MobSpawnSettings.SpawnerData(EntityTypes.SNIFFER, 1, 1));
-            spawner.addSpawn(MobCategory.CREATURE, 4, new MobSpawnSettings.SpawnerData(EntityTypes.CHICKEN, 2, 4));
-            spawner.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(EntityTypes.GOAT, 4, 4));
+        spawner.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(EntityTypes.WOLF, 1, 2));
+        spawner.addSpawn(MobCategory.CREATURE, 1, new MobSpawnSettings.SpawnerData(EntityTypes.SNIFFER, 1, 1));
+        spawner.addSpawn(MobCategory.CREATURE, 4, new MobSpawnSettings.SpawnerData(EntityTypes.CHICKEN, 2, 4));
+        spawner.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(EntityTypes.GOAT, 4, 4));
 
-            spawner.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.ZOMBIE, 2, 2));
-            spawner.addSpawn(MobCategory.MONSTER, 30, new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, 2, 2));
+        spawner.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.ZOMBIE, 2, 2));
+        spawner.addSpawn(MobCategory.MONSTER, 30, new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, 2, 2));
 
-            spawner.addSpawn(MobCategory.WATER_AMBIENT, 1, new MobSpawnSettings.SpawnerData(EntityTypes.TROPICAL_FISH, 1, 1));
+        spawner.addSpawn(MobCategory.WATER_AMBIENT, 1, new MobSpawnSettings.SpawnerData(EntityTypes.TROPICAL_FISH, 1, 1));
 
-            spawner.build();
+        spawner.build();
 
-            addVerdantDefaults(biome);
-            biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VWPlacedFeatures.VERDANT_FARMLANDS_PATCH_KEY);
-            biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VWPlacedFeatures.VERDANT_PILLARS_KEY);
-            biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VWPlacedFeatures.VERDANT_SPRUCE_TREE_LOWER_KEY);
+        addVerdantDefaults(biome);
+        biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VWPlacedFeatures.VERDANT_FARMLANDS_PATCH_KEY);
+        biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VWPlacedFeatures.VERDANT_PILLARS_KEY);
+        biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VWPlacedFeatures.VERDANT_SPRUCE_TREE_LOWER_KEY);
 
 
-            return new Biome.BiomeBuilder()
-                    .hasPrecipitation(true)
-                    .temperature(0.45F)
-                    .downfall(0.85F)
+        return new Biome.BiomeBuilder()
+                .hasPrecipitation(true)
+                .temperature(0.45F)
+                .downfall(0.85F)
 
-                    .specialEffects((new BiomeSpecialEffects.Builder()
-                            .waterColor(0x48bcd9)
-                            .grassColorOverride(0x286B60) //0x0f6b5a
-                            .foliageColorOverride(0x0b9c78)
-                            .dryFoliageColorOverride(0x0b9c78)
-                            ).build())
-                    .mobSpawnSettings(spawner.build()).generationSettings(biome.build())
-                    .setAttribute(EnvironmentAttributes.INCREASED_FIRE_BURNOUT, true)
-                    .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 1024f)
-                    .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x48d9c1)
-                    .setAttribute(EnvironmentAttributes.WATER_FOG_END_DISTANCE, 128f)
-                    .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_JAGGED_PEAKS))
-                    .build();
-        }
+                .specialEffects((new BiomeSpecialEffects.Builder()
+                        .waterColor(0x48bcd9)
+                        .grassColorOverride(0x286B60) //0x0f6b5a
+                        .foliageColorOverride(0x0b9c78)
+                        .dryFoliageColorOverride(0x0b9c78)
+                ).build())
+                .mobSpawnSettings(spawner.build()).generationSettings(biome.build())
+                .setAttribute(EnvironmentAttributes.INCREASED_FIRE_BURNOUT, true)
+                .setAttribute(EnvironmentAttributes.FOG_END_DISTANCE, 1024f)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x48d9c1)
+                .setAttribute(EnvironmentAttributes.WATER_FOG_END_DISTANCE, 128f)
+                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_JAGGED_PEAKS))
+                .build();
+    }
 
     public static Biome verdantForest(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
         MobSpawnSettings.Builder spawner = new MobSpawnSettings.Builder();
@@ -74,7 +74,6 @@ public class VWOverworldBiomes {
         spawner.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, 2, 2));
 
         spawner.addSpawn(MobCategory.WATER_AMBIENT, 1, new MobSpawnSettings.SpawnerData(EntityTypes.TROPICAL_FISH, 1, 1));
-        spawner.addSpawn(MobCategory.UNDERGROUND_WATER_CREATURE, 1, new MobSpawnSettings.SpawnerData(EntityTypes.NAUTILUS, 1, 1));
 
         spawner.build();
 

@@ -1,11 +1,12 @@
 package cliffordha.totvw;
 
+import cliffordha.totvw.util.TextPopup;
 import cliffordha.totvw.networking.ServerboundPackets;
 import cliffordha.totvw.networking.VWNetworking;
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.loot.VWLootTables;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.registry.attachments.VWAttachments;
+import cliffordha.totvw.registry.attachments.VWAttachment;
 import cliffordha.totvw.world.*;
 
 import net.fabricmc.api.ModInitializer;
@@ -24,7 +25,7 @@ public class TalesOfTheVerdantWind implements ModInitializer, TerraBlenderApi {
 		VWBlockProperties.register();
 		VWFluids.register();
 
-		VWAttachments.register();
+		VWAttachment.register();
 		VWEntities.register();
 		VWBlockEntityTypes.register();
 		VWEnchantments.register();
@@ -37,12 +38,12 @@ public class TalesOfTheVerdantWind implements ModInitializer, TerraBlenderApi {
 
 		VWBiomeModifications.register();
 
+		TextPopup.register();
 
 		VWCommands.register();
 		VWLootTables.registerModifiers();
 
-		VWConfig.load();
-		VWConfig.save();
+		VWConfig.loadAndVerify();
 
 		VWNetworking.register();
 		ServerboundPackets.register();

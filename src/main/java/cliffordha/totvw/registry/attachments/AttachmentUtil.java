@@ -2,87 +2,45 @@ package cliffordha.totvw.registry.attachments;
 
 import cliffordha.totvw.TOTVW;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import oshi.util.tuples.Pair;
+import net.minecraft.world.effect.MobEffectInstance;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class AttachmentUtil {
     public static final UUID EMPTY_UUID = new UUID(0L, 0L);
 
-    private static final Codec<Pair<String, UUID>> ENTITY_DATA_CODEC = RecordCodecBuilder.create(
-            pair -> pair.group(
-                    Codec.STRING.fieldOf("name").forGetter(Pair::getA),
-                    UUIDUtil.CODEC.fieldOf("uuid").forGetter(Pair::getB)
-            ).apply(pair, Pair::new)
-    );
-    private static final StreamCodec<FriendlyByteBuf, Pair<String, UUID>> ENTITY_DATA_CODEC_STREAM = StreamCodec.composite(
-            ByteBufCodecs.STRING_UTF8, Pair::getA,
-            UUIDUtil.STREAM_CODEC, Pair::getB,
-            Pair::new
-    );
-    public static final Codec<Pair<String, Boolean>> STRING_BOOLEAN_CODEC = RecordCodecBuilder.create(
-            pair -> pair.group(
-                    Codec.STRING.fieldOf("id").forGetter(Pair::getA),
-                    Codec.BOOL.fieldOf("value").forGetter(Pair::getB)
-            ).apply(pair, Pair::new)
-    );
-    public static final StreamCodec<FriendlyByteBuf, Pair<String, Boolean>> STRING_BOOLEAN_CODEC_STREAM = StreamCodec.composite(
-            ByteBufCodecs.STRING_UTF8, Pair::getA,
-            ByteBufCodecs.BOOL, Pair::getB,
-            Pair::new
-    );
-
-    public static AttachmentType<HavocType> registerHavocType(String name, boolean copyOnDeath) {
+    public static AttachmentType<HavocData> registerHavocData(String name) {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
-                builder -> {
-                    builder.persistent(HavocType.CODEC)
-                            .syncWith(ByteBufCodecs.fromCodec(HavocType.CODEC), AttachmentSyncPredicate.all())
-                            .initializer(() -> HavocType.NONE);
-                    if (copyOnDeath) builder.copyOnDeath();
-                }
+                builder -> builder.persistent(HavocData.CODEC)
+                        .syncWith(ByteBufCodecs.fromCodec(HavocData.CODEC), AttachmentSyncPredicate.all())
+                        .initializer(() -> HavocData.NONE)
         );
     }
-    public static AttachmentType<Runestone> registerRunestone(String name, boolean copyOnDeath) {
+    public static AttachmentType<Runestone> registerRunestone(String name) {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
-                builder -> {
-                    builder.persistent(Runestone.CODEC)
-                            .syncWith(ByteBufCodecs.fromCodec(Runestone.CODEC), AttachmentSyncPredicate.all())
-                            .initializer(() -> Runestone.EMPTY);
-                    if (copyOnDeath) builder.copyOnDeath();
-                }
+                builder -> builder.persistent(Runestone.CODEC)
+                        .syncWith(ByteBufCodecs.fromCodec(Runestone.CODEC), AttachmentSyncPredicate.all())
+                        .initializer(() -> Runestone.EMPTY)
         );
     }
-    public static AttachmentType<List<Pair<String, UUID>>> registerListPair(String name, boolean copyOnDeath) {
-        return AttachmentRegistry.create(
-                TOTVW.registerID(name),
-                builder -> {
-                    builder.persistent(ENTITY_DATA_CODEC.listOf())
-                            .syncWith(ENTITY_DATA_CODEC_STREAM.apply(ByteBufCodecs.list()), AttachmentSyncPredicate.all())
-                            .initializer(ArrayList::new);
-                    if (copyOnDeath) builder.copyOnDeath();
-                }
-        );
+    public static AttachmentType<List<NameHolder>> registerTrustData(String name) {
+        return registerTrustData(name, false);
     }
-    public static AttachmentType<List<Pair<String, Boolean>>> registerListPairEntities(String name, boolean copyOnDeath) {
+    public static AttachmentType<List<NameHolder>> registerTrustData(String name, boolean copyOnDeath) {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
                 builder -> {
-                    builder.persistent(STRING_BOOLEAN_CODEC.listOf())
-                            .syncWith(STRING_BOOLEAN_CODEC_STREAM.apply(ByteBufCodecs.list()), AttachmentSyncPredicate.all())
+                    builder.persistent(NameHolder.CODEC.listOf())
+                            .syncWith(ByteBufCodecs.fromCodec(NameHolder.CODEC.listOf()), AttachmentSyncPredicate.all())
                             .initializer(ArrayList::new);
                     if (copyOnDeath) builder.copyOnDeath();
                 }
@@ -99,27 +57,16 @@ public class AttachmentUtil {
                 }
         );
     }
-    public static AttachmentType<List<String>> registerStringList(String name, boolean copyOnDeath) {
+    public static AttachmentType<List<String>> registerStringList(String name) {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
-                builder -> {
-                    builder.persistent(Codec.STRING.listOf())
-                            .syncWith(ByteBufCodecs.fromCodec(Codec.STRING.listOf()), AttachmentSyncPredicate.all())
-                            .initializer(ArrayList::new);
-                    if (copyOnDeath) builder.copyOnDeath();
-                }
+                builder -> builder.persistent(Codec.STRING.listOf())
+                        .syncWith(ByteBufCodecs.fromCodec(Codec.STRING.listOf()), AttachmentSyncPredicate.all())
+                        .initializer(ArrayList::new)
         );
     }
-    public static AttachmentType<List<UUID>> registerUUIDList(String name, boolean copyOnDeath) {
-        return AttachmentRegistry.create(
-                TOTVW.registerID(name),
-                builder -> {
-                    builder.persistent(UUIDUtil.CODEC.listOf())
-                            .syncWith(ByteBufCodecs.fromCodec(UUIDUtil.CODEC.listOf()), AttachmentSyncPredicate.all())
-                            .initializer(ArrayList::new);
-                    if (copyOnDeath) builder.copyOnDeath();
-                }
-        );
+    public static AttachmentType<UUID> registerUUID(String name) {
+        return registerUUID(name, false);
     }
     public static AttachmentType<UUID> registerUUID(String name, boolean copyOnDeath) {
         return AttachmentRegistry.create(
@@ -132,6 +79,17 @@ public class AttachmentUtil {
                 }
         );
     }
+    public static AttachmentType<ReturnPointData> registerReturnPointData(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> builder.persistent(ReturnPointData.CODEC)
+                        .syncWith(ByteBufCodecs.fromCodec(ReturnPointData.CODEC), AttachmentSyncPredicate.all())
+                        .initializer(() -> ReturnPointData.DEFAULT)
+        );
+    }
+    public static AttachmentType<BlockPos> registerBlockPos(String name) {
+        return registerBlockPos(name, false);
+    }
     public static AttachmentType<BlockPos> registerBlockPos(String name, boolean copyOnDeath) {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
@@ -142,6 +100,63 @@ public class AttachmentUtil {
                     if (copyOnDeath) builder.copyOnDeath();
                 }
         );
+    }
+    public static <E> Codec<Collection<E>> collectionOf(Codec<E> elementCodec) {
+        return elementCodec.listOf().xmap(
+                ArrayList::new,
+                ArrayList::new
+        );
+    }
+    public static final Codec<Collection<MobEffectInstance>> EFFECT_COLLECTION_CODEC = collectionOf(MobEffectInstance.CODEC);
+    public static AttachmentType<Collection<MobEffectInstance>> registerEffectsCollection(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> builder
+                        .initializer(ArrayList::new)
+        );
+    }
+    public static AttachmentType<List<ArmorData>> registerArmorList(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> builder.persistent(ArmorData.CODEC.listOf())
+                        .syncWith(ByteBufCodecs.fromCodec(ArmorData.CODEC.listOf()), AttachmentSyncPredicate.all())
+                        .initializer(ArrayList::new)
+        );
+    }
+    public static AttachmentType<ArmorData> registerArmorData(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> {
+                    builder.persistent(ArmorData.CODEC)
+                            .syncWith(ByteBufCodecs.fromCodec(ArmorData.CODEC), AttachmentSyncPredicate.all())
+                            .initializer(() -> ArmorData.NONE);
+                }
+        );
+    }
+    public static AttachmentType<TetherData> registerTetherData(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> builder.persistent(TetherData.CODEC)
+                        .syncWith(ByteBufCodecs.fromCodec(TetherData.CODEC), AttachmentSyncPredicate.all())
+                        .initializer(() -> TetherData.EMPTY)
+        );
+    }
+    public static AttachmentType<WolfFragmentData> registerWitherwolf(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> builder.persistent(WolfFragmentData.CODEC)
+                        .syncWith(ByteBufCodecs.fromCodec(WolfFragmentData.CODEC), AttachmentSyncPredicate.all())
+                        .initializer(() -> WolfFragmentData.EMPTY)
+        );
+    }
+    public static AttachmentType<Integer> registerUnsyncedInt(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(name),
+                builder -> builder.initializer(() -> 0)
+        );
+    }
+    public static AttachmentType<Integer> registerInt(String name) {
+        return registerInt(name, false);
     }
     public static AttachmentType<Integer> registerInt(String name, boolean copyOnDeath) {
         return AttachmentRegistry.create(
@@ -154,6 +169,9 @@ public class AttachmentUtil {
                 }
         );
     }
+    public static AttachmentType<Boolean> registerBool(String name) {
+        return registerBool(name, false);
+    }
     public static AttachmentType<Boolean> registerBool(String name, boolean copyOnDeath) {
         return AttachmentRegistry.create(
                 TOTVW.registerID(name),
@@ -161,17 +179,6 @@ public class AttachmentUtil {
                     builder.persistent(Codec.BOOL)
                             .syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
                             .initializer(() -> false);
-                    if (copyOnDeath) builder.copyOnDeath();
-                }
-        );
-    }
-    public static AttachmentType<List<Boolean>> registerBoolList(String name, boolean copyOnDeath) {
-        return AttachmentRegistry.create(
-                TOTVW.registerID(name),
-                builder -> {
-                    builder.persistent(Codec.BOOL.listOf())
-                            .syncWith(ByteBufCodecs.fromCodec(Codec.BOOL.listOf()), AttachmentSyncPredicate.all())
-                            .initializer(ArrayList::new);
                     if (copyOnDeath) builder.copyOnDeath();
                 }
         );

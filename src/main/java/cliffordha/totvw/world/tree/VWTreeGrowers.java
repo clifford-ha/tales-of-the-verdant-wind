@@ -2,6 +2,7 @@ package cliffordha.totvw.world.tree;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.worldgen.VWConfiguredFeatures;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.grower.TreeGrower;
 
 import java.util.Optional;

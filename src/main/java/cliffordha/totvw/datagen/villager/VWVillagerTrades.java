@@ -87,8 +87,8 @@ public class VWVillagerTrades {
                 defaultFloat(),
                 Optional.empty(),
                 enchantedBook(items, HolderSet.direct(
-                        enchantments.getOrThrow(VWEnchantments.WOLF_EFFECT_LIFTING), 
-                        enchantments.getOrThrow(VWEnchantments.WOLF_EFFECT_MIGHT), 
+                        enchantments.getOrThrow(VWEnchantments.WOLF_EFFECT_LIFTING),
+                        enchantments.getOrThrow(VWEnchantments.WOLF_EFFECT_MIGHT),
                         enchantments.getOrThrow(VWEnchantments.WOLF_EFFECT_OOZING)
                 )),
                 HolderSet.empty()

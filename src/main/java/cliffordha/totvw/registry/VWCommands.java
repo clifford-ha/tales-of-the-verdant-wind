@@ -1,33 +1,43 @@
 package cliffordha.totvw.registry;
 
 import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.entity.WolfBenedictionHelper;
+import cliffordha.totvw.registry.attachments.NameHolder;
 import cliffordha.totvw.registry.attachments.entity.PlayerAttachment;
 import cliffordha.totvw.registry.attachments.entity.WolfAttachment;
-
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.Vec3i;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import oshi.util.tuples.Pair;
+import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
+import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
 
-import static cliffordha.totvw.util.VWUtil.sendToChat;
+import static cliffordha.totvw.util.ExtUtil.*;
 
 public class VWCommands {
-    private static final AttachmentType<List<Pair<String, UUID>>> TRUST_DATA = PlayerAttachment.TRUSTED_PLAYERS;
-    private static final AttachmentType<List<Pair<String, UUID>>> WOLF_TRUST_DATA = WolfAttachment.TRUSTED_PLAYERS;
-
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("totvw")
@@ -40,14 +50,14 @@ public class VWCommands {
                             return 0;
                         }
 
-                        List<Pair<String, UUID>> data = player.getAttachedOrElse(TRUST_DATA, List.of());
+                        List<NameHolder> data = PlayerAttachment.getTrustedPlayers(player);
                         if (!data.isEmpty()) {
                             String firstPart = data.size() > 1 ? "These are currently " : "There is currently ";
                             sendSuccess(context, false, firstPart + data.size() + " player" + (data.size() > 1 ? "s" : "") + " you trust.");
 
                             sendToChat(player, false, "Index  |  Name");
-                            for (Pair<String, UUID> pair : player.getAttachedOrElse(TRUST_DATA, List.of())) {
-                                sendToChat(player, false, data.indexOf(pair) + 1 + " " + pair.getA());
+                            for (NameHolder pair : data) {
+                                sendToChat(player, false, data.indexOf(pair) + 1 + " " + pair.name());
                             }
 
                             return data.size();
@@ -70,7 +80,7 @@ public class VWCommands {
                         }
 
                         int index = context.getArgument("entity", Integer.class);
-                        List<Pair<String, UUID>> data = new ArrayList<>(player.getAttachedOrElse(TRUST_DATA, List.of()));
+                        List<NameHolder> data = new ArrayList<>(PlayerAttachment.getTrustedPlayers(player));
 
                         if (!data.isEmpty()) {
                             if (index < 1 || index > data.size()) {
@@ -78,10 +88,10 @@ public class VWCommands {
                                 return 0;
                             }
 
-                            Pair<String, UUID> removed = data.get(index - 1);
-                            sendSuccess(context, false, "You removed " + removed.getA() + " from your list of trusted players.");
+                            NameHolder removed = data.get(index - 1);
+                            sendSuccess(context, false, "You removed " + removed.name() + " from your list of trusted players.");
                             data.remove(index - 1);
-                            player.setAttached(TRUST_DATA, data);
+                            player.setAttached(PlayerAttachment.TRUSTED_PLAYERS, data);
                             return data.size();
                         } else {
                             sendFail(context, "No trust data to remove.");
@@ -101,9 +111,9 @@ public class VWCommands {
                             return 0;
                         }
 
-                        int data = player.getAttachedOrElse(TRUST_DATA, List.of()).size();
+                        int data = PlayerAttachment.getTrustedPlayers(player).size();
                         if (data > 0) {
-                            player.removeAttached(TRUST_DATA);
+                            player.removeAttached(PlayerAttachment.TRUSTED_PLAYERS);
                             sendSuccess(context, false, "You removed your list of trusted players (" + data + ").");
                             return data;
                         } else {
@@ -141,62 +151,6 @@ public class VWCommands {
 
                         String w = wolves.size() > 1 ? "nearby wolves" : wolves.getFirst().getPlainTextName();
                         sendSuccess(context, false, "Removed the aggressor list of " + w + ".");
-                        return wolves.size();
-                    }
-                    )))));
-
-            dispatcher.register(Commands.literal("totvw")
-                    .then(Commands.literal("trust_data")
-                    .then(Commands.literal("wolf")
-                    .then(Commands.literal("sync")
-                    .executes(context -> {
-                        ServerPlayer player = getPlayer(context);
-                        if (player == null) {
-                            failed(context);
-                            return 0;
-                        }
-                        ServerLevel level = player.level();
-
-                        List<Wolf> wolves = level.getEntities(
-                                EntityTypes.WOLF,
-                                player.getBoundingBox().inflate(16),
-                                t -> t.getOwner() == player);
-
-                        if (wolves.isEmpty()) {
-                            sendFail(context, "No nearby wolves to sync to!");
-                            return 0;
-                        }
-
-                        int aggressors = 0;
-                        List<Pair<String, UUID>> trustData = player.getAttachedOrElse(TRUST_DATA, List.of());
-                        for (Wolf wolf : wolves) {
-                            List<Pair<String, UUID>> aggressorList = new ArrayList<>(wolf.getAttachedOrElse(WolfAttachment.AGGRESSOR_LIST, List.of()));
-
-                            if (!trustData.isEmpty()) {
-                                wolf.setAttached(WOLF_TRUST_DATA, trustData);
-
-                                if (!aggressorList.isEmpty()) {
-                                    for (Pair<String, UUID> data : aggressorList) {
-                                        if (aggressorList.contains(data)) {
-                                            aggressors++;
-                                            aggressorList.remove(data);
-                                            wolf.setAttached(WolfAttachment.AGGRESSOR_LIST, aggressorList);
-                                        }
-                                    }
-                                }
-
-                            } else {
-                                wolf.removeAttached(WOLF_TRUST_DATA);
-                            }
-                        }
-
-                        String wolfCount = wolves.size() > 1 ? "nearby wolves" : wolves.getFirst().getPlainTextName();
-                        String removedAggressors = aggressors > 0 ? " and removed " + aggressors + " aggressor" + (aggressors > 1 ? "s" : "") + "." : ".";
-                        String count = "Synced " + trustData.size() + " trusted players to " + wolfCount + removedAggressors;
-
-                        String finalize = trustData.isEmpty() ? "Removed old data from " + wolfCount : count;
-
-                        sendSuccess(context, false, finalize);
                         return wolves.size();
                     }
                     )))));
@@ -310,6 +264,7 @@ public class VWCommands {
 
         if (!TOTVW.IN_DEVELOPMENT) return;
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+
             dispatcher.register(Commands.literal("totvw")
                     .then(Commands.literal("tame_nearby_wolves").executes(context -> {
                         ServerPlayer player = getPlayer(context);
@@ -319,9 +274,10 @@ public class VWCommands {
                         }
 
                         ServerLevel level = player.level();
+
                         List<Wolf> wolves = level.getEntities(EntityTypes.WOLF,
                                 player.getBoundingBox().inflate(32),
-                                wolf -> wolf.isTame() && wolf.getUUID() != player.getUUID());
+                                wolf -> wolf.isTame() && !wolf.getUUID().equals(player.getUUID()));
 
                         if (wolves.isEmpty()) {
                             context.getSource().sendFailure(Component.literal("No nearby wolves to tame!"));
@@ -347,7 +303,7 @@ public class VWCommands {
                                 ServerLevel level = player.level();
                                 List<Wolf> wolves = level.getEntities(EntityTypes.WOLF,
                                         player.getBoundingBox().inflate(32),
-                                        wolf -> wolf.isTame() && wolf.getOwner() == player);
+                                        wolf -> wolf.isTame() && !wolf.getUUID().equals(player.getUUID()));
 
                                 if (wolves.isEmpty()) {
                                     context.getSource().sendFailure(Component.literal("No nearby wolves to un-tame!"));
@@ -362,7 +318,74 @@ public class VWCommands {
                                 return wolves.size();
                             }
                     )));
+            dispatcher.register(Commands.literal("totvw-saveFile")
+                    .executes(context -> {
+                        ServerPlayer player = getPlayer(context);
+                        if (player == null) {
+                            failed(context);
+                            return 0;
+                        }
+
+                        ServerLevel level = player.level();
+                        List<Wolf> wolves = level.getEntities(EntityTypes.WOLF,
+                                player.getBoundingBox().inflate(32),
+                                wolf -> wolf.isTame() && !wolf.getUUID().equals(player.getUUID()));
+
+                        if (wolves.isEmpty()) {
+                            context.getSource().sendFailure(Component.literal("No nearby wolves to save!"));
+                            return 0;
+                        }
+
+                        for (Wolf wolf : wolves) {
+                            WolfBenedictionHelper.saveWolfFile(level.getServer(), wolf);
+                        }
+                        context.getSource().sendSuccess(() -> Component.literal("Tamed " + wolves.size() + " nearby wolves."), true);
+                        return wolves.size();
+                    }));
+            dispatcher.register(Commands.literal("totvw-loadFile")
+                    .executes(context -> {
+                        ServerPlayer player = getPlayer(context);
+                        if (player == null) {
+                            failed(context);
+                            return 0;
+                        }
+
+                        ServerLevel level = player.level();
+                        WolfBenedictionHelper.loadWolfFilesIfPresent(player, level);
+
+                        context.getSource().sendSuccess(() -> Component.literal("Tried loading saved wolves from file"), true);
+                        return 1;
+                    }));
+            /*
+            dispatcher.register(Commands.literal("totvw")
+                    .then(Commands.literal("place-village-pools")
+                    .then(Commands.argument("root", IntegerArgumentType.integer(0, 1))
+                    .then(Commands.argument("type", BoolArgumentType.bool())
+                    .then(Commands.argument("folder", StringArgumentType.string())
+                    .executes(context -> {
+                        boolean type = context.getArgument("type", Boolean.class);
+                        String folder;
+                        if (!type) {
+                            folder = StringArgumentType.getString(context, "folder");
+                        } else {
+                            folder = "zombie/" + StringArgumentType.getString(context, "folder");
+                        }
+                        int root = IntegerArgumentType.getInteger(context, "root");
+                        return placeTaigaVillagePools(context.getSource(), root, folder);
+                    })
+                    ))))
+            );
+
+             */
         });
+    }
+    private static void removeOwnerFromAggressorList(Player player, List<Wolf> wolves) {
+        for (Wolf wolf : wolves) {
+            List<NameHolder> aggressorList = new ArrayList<>(WolfAttachment.getAggressors(wolf));
+            if (aggressorList.isEmpty()) break;
+            aggressorList.removeIf(data -> data.uuid().equals(player.getUUID()));
+            wolf.setAttached(WolfAttachment.AGGRESSOR_LIST, List.copyOf(aggressorList));
+        }
     }
 
     private static void giveOrDropHandbook(ServerPlayer player, int toGive) {
@@ -410,6 +433,69 @@ public class VWCommands {
         }
 
         player.setAttached(handbookType, 1);
+    }
+
+    private static int placeTaigaVillagePools(CommandSourceStack source, int type, String folder) {
+        ServerPlayer player = getPlayer(source);
+        if (player == null) {
+            failed(source);
+            return 0;
+        }
+
+        ServerLevel level = player.level();
+        StructureTemplateManager templateManager = source.getServer().getStructureManager();
+        Registry<StructureTemplatePool> poolRegistry = level.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
+        BlockPos origin = player.blockPosition().above(1);
+
+        final int TEMPLATE_SPACING = 8;
+        final int POOL_SPACING = 8;
+        String root;
+        String rootFolder;
+        if (type == 0) {
+            root = "village/taiga/";
+            rootFolder = "minecraft";
+        } else {
+            root = "village/verdant/";
+            rootFolder = "tales-of-the-verdant-wind";
+        }
+
+        List<Map.Entry<ResourceKey<StructureTemplatePool>, StructureTemplatePool>> taigaPools = poolRegistry.entrySet()
+                .stream()
+                .filter(e -> e.getKey().identifier().getNamespace().equals(rootFolder)
+                        && e.getKey().identifier().getPath().startsWith(root + folder))
+                .sorted(Comparator.comparing(e -> e.getKey().identifier().getPath()))
+                .toList();
+
+        int finalPlaced = 0;
+        int zCursor = 0;
+
+        for (Map.Entry<ResourceKey<StructureTemplatePool>, StructureTemplatePool> entry : taigaPools) {
+            List<StructurePoolElement> poolTemplates = entry.getValue().templates;
+            int xCursor = 0;
+            boolean placedAny = false;
+
+            for (StructurePoolElement element : poolTemplates) {
+                if (!(element instanceof SinglePoolElement single)) continue;
+
+                StructureTemplate template = single.getTemplate(templateManager);
+                BlockPos pos = origin.offset(xCursor, -1, zCursor);
+                StructurePlaceSettings settings = new StructurePlaceSettings();
+                template.placeInWorld(level, pos, pos, settings, level.getRandom(), 2);
+
+                Vec3i size = template.getSize();
+                xCursor += Math.max(size.getX(), size.getZ()) + TEMPLATE_SPACING;
+                //totalPlaced++;
+                placedAny = true;
+            }
+
+            if (placedAny) {
+                sendSuccess(source, false, entry.getKey().identifier().getPath() + " — " + poolTemplates.size() + " piece(s)");
+                zCursor += POOL_SPACING;
+            }
+        }
+
+        sendSuccess(source, false, "Placed " + finalPlaced + " structure(s) from " + taigaPools.size() + " taiga village template pool(s).");
+        return finalPlaced;
     }
 
     private static ServerPlayer getPlayer(CommandContext<CommandSourceStack> context) {
