@@ -23,7 +23,7 @@ public record WolfEventsPayload(
                     WolfEventsPayload::new
             );
 
-    public static WolfEventsPayload EMPTY = new WolfEventsPayload(List.of());
+    private static WolfEventsPayload EMPTY = new WolfEventsPayload(List.of());
 
     public static WolfEventsPayload setOf(int amount) {
         if (amount == 0) return EMPTY;

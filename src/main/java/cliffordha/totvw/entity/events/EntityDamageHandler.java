@@ -142,7 +142,7 @@ public class EntityDamageHandler {
         }
     }
 
-    static boolean windVeilEffect(LivingEntity entity, DamageSource damageSource, float damage) {
+    private static boolean windVeilEffect(LivingEntity entity, DamageSource damageSource, float damage) {
         if (!(entity.level() instanceof ServerLevel level)) return true;
         if (entity instanceof Monster) return true;
 
@@ -171,7 +171,7 @@ public class EntityDamageHandler {
         }
         return false;
     }
-    static void retaliate(LivingEntity victim, DamageSource source) {
+    private static void retaliate(LivingEntity victim, DamageSource source) {
         if (!(victim.level() instanceof ServerLevel level)) return;
         if (!(source.getEntity() instanceof LivingEntity attacker) || attacker.is(EntityTypes.WOLF)) return;
 

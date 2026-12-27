@@ -15,10 +15,10 @@ public class RKTools {
         return ResourceKey.create(Registries.ITEM, getID(item));
     }
 
-    static Identifier getID(Item item) {
+    private static Identifier getID(Item item) {
         return BuiltInRegistries.ITEM.getKey(item);
     }
-    static Identifier getID(Block block) {
+    private static Identifier getID(Block block) {
         return BuiltInRegistries.BLOCK.getKey(block);
     }
 }

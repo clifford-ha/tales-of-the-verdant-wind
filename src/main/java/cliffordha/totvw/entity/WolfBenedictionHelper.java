@@ -184,7 +184,7 @@ public class WolfBenedictionHelper {
                 TeleportTransition.PLACE_PORTAL_TICKET
         );
     }
-    static boolean validLevel(LivingEntity entity) {
+    private static boolean validLevel(LivingEntity entity) {
         int y = entity.blockPosition().getY();
         return isDimension(entity, Level.END) ? y >= -32 : y >= -63;
     }
@@ -214,7 +214,7 @@ public class WolfBenedictionHelper {
             deleteLoadedWolfFiles(player, level);
         }
     }
-    public static boolean loadWolf(ServerLevel level, Player player, CompoundTag wolfTag, boolean fromRecords) {
+    private static boolean loadWolf(ServerLevel level, Player player, CompoundTag wolfTag, boolean fromRecords) {
         if (wolfTag.isEmpty()) return false;
         ListTag setPosition = SoulRunestonePlate.getPosition(player);
         wolfTag.put("Pos", setPosition);

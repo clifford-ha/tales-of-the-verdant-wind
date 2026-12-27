@@ -443,7 +443,7 @@ public class VWCommands {
         return finalPlaced;
     }
 
-    static ServerPlayer getPlayer(CommandContext<CommandSourceStack> context) {
+    private static ServerPlayer getPlayer(CommandContext<CommandSourceStack> context) {
         ServerPlayer player;
         try {
             player = context.getSource().getPlayerOrException();
@@ -453,7 +453,7 @@ public class VWCommands {
         }
         return player;
     }
-    static ServerPlayer getPlayer(CommandSourceStack source) {
+    private static ServerPlayer getPlayer(CommandSourceStack source) {
         ServerPlayer player;
         try {
             player = source.getPlayerOrException();
@@ -463,26 +463,26 @@ public class VWCommands {
         }
         return player;
     }
-    static void handbookCopy(CommandContext<CommandSourceStack> c) {
+    private static void handbookCopy(CommandContext<CommandSourceStack> c) {
         sendSuccess(c, false, "You can request another copy after your next respawn.");
     }
-    static void sendSuccess(CommandContext<CommandSourceStack> c, boolean broadcast, String msg) {
+    private static void sendSuccess(CommandContext<CommandSourceStack> c, boolean broadcast, String msg) {
         c.getSource().sendSuccess(() -> Component.literal(msg), broadcast);
     }
-    static void sendSuccess(CommandSourceStack s, boolean broadcast, String msg) {
+    private static void sendSuccess(CommandSourceStack s, boolean broadcast, String msg) {
         s.sendSuccess(() -> Component.literal(msg), broadcast);
     }
-    static void sendFail(CommandContext<CommandSourceStack> c, String msg) {
+    private static void sendFail(CommandContext<CommandSourceStack> c, String msg) {
         c.getSource().sendFailure(Component.literal(msg));
     }
-    static void sendFail(CommandContext<CommandSourceStack> c, int color, String msg) {
+    private static void sendFail(CommandContext<CommandSourceStack> c, int color, String msg) {
         c.getSource().sendFailure(Component.literal(msg).withColor(color));
     }
-    static int failed(CommandContext<CommandSourceStack> c) {
+    private static int failed(CommandContext<CommandSourceStack> c) {
         failed(c.getSource());
         return 0;
     }
-    static int failed(CommandSourceStack c) {
+    private static int failed(CommandSourceStack c) {
         c.sendFailure(Component.literal("Failed to execute command."));
         return 0;
     }

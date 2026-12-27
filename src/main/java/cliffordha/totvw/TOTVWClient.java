@@ -129,16 +129,16 @@ public class TOTVWClient implements ClientModInitializer {
         });
     }
 
-    static ParticleProviderRegistry particleRegistry = ParticleProviderRegistry.getInstance();
+    private static ParticleProviderRegistry particleRegistry = ParticleProviderRegistry.getInstance();
 
-    static int getRainbowColor() {
+    private static int getRainbowColor() {
         float hue = (System.currentTimeMillis() % 4000) / 1000.0f;
         return Color.HSBtoRGB(hue, 0.75f, 1.0f);
     }
-    static String enchantKey(String key) {
+    private static String enchantKey(String key) {
         return "enchantment." + TOTVW.MOD_ID + "." + key;
     }
-    static String effectKey(String key) {
+    private static String effectKey(String key) {
         return "effect." + TOTVW.MOD_ID + "." + key;
     }
 }

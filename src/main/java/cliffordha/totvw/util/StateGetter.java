@@ -74,38 +74,6 @@ public class StateGetter {
         return level.getDifficulty() == difficulty;
     }
 
-    public static void addToInventory(Player player, Item itemToAdd, LivingEntity dropFrom) {
-        ItemStack item = new ItemStack(itemToAdd);
-        Inventory inv = player.getInventory();
-        int slot = inv.getFreeSlot();
-
-        if (slot >= 0) {
-            inv.setItem(slot, item);
-        } else {
-            LivingEntity mob = dropFrom != null ? dropFrom : player;
-            mob.drop(item, false, Prediction.SERVER_ONLY);
-        }
-    }
-    public static void addToInventory(Player player, Item itemToAdd) {
-        ItemStack item = new ItemStack(itemToAdd);
-        Inventory inv = player.getInventory();
-        int slot = inv.getFreeSlot();
-
-        if (slot >= 0) {
-            inv.setItem(slot, item);
-        } else {
-            player.drop(item, false, Prediction.SERVER_ONLY);
-        }
-    }
-    public static void consumeItem(Player player, ItemStack itemStack) {
-        if (player.isCreative()) return;
-        itemStack.shrink(1);
-    }
-    public static void consumeItem(Player player, ItemStack itemStack, int amount) {
-        if (player.isCreative()) return;
-        itemStack.shrink(amount);
-    }
-
     public static int setDifficultyBasedValue(LevelAccessor level, int peacefulCD, int easyCD, int normalCD, int hardCD) {
         int finalCD;
         switch (level.getDifficulty()) {

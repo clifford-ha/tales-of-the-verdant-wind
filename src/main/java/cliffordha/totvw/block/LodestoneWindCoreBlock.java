@@ -48,6 +48,7 @@ import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
@@ -65,6 +66,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
@@ -122,12 +124,10 @@ public class LodestoneWindCoreBlock extends Block {
                 level.addParticle(VWParticles.VERIXIUM_POWDER_RAIN,
                         pos.getX() + randomPos, pos.getY() + 1, pos.getZ() + randomPos, 0.0D, 0.0D, 0.0D);
             } else {
-                List<BlockPos> surrounding = List.of(pos.north(), pos.north().east(), pos.east(), pos.east().south(), pos.south(), pos.south().west(), pos.west(), pos.west().north());
-                for (BlockPos blockPos : surrounding) {
-                    blockPos = blockPos.below();
-                    if (level.getBlockState(blockPos).isAir()) {
+                for (Direction direction : Direction.values()) {
+                    if (level.getBlockState(pos.relative(direction)).isAir()) {
                         level.addParticle(VWParticles.VERIXIUM_POWDER_RAIN,
-                                blockPos.getX() + randomPos, blockPos.getY() + 1, blockPos.getZ() + randomPos, 0.0D, 0.0D, 0.0D);
+                                pos.relative(direction).getX() + randomPos, pos.relative(direction).getY() + 1, pos.relative(direction).getZ() + randomPos, 0.0D, 0.0D, 0.0D);
                     }
                 }
             }
@@ -252,8 +252,24 @@ public class LodestoneWindCoreBlock extends Block {
                     }
                 }
 
+                boolean mobGrief = level.getServer().getGameRules().get(GameRules.MOB_GRIEFING);
+
                 if (tickInterval(level, 1)) {
                     showRemainingEnergy(level, pos);
+
+                    if (mobGrief) {
+                        List<Ravager> ravagers = level.getEntitiesOfClass(Ravager.class, scanner(pos, 24), e -> e.getTarget() == null);
+                        for (Ravager ravager : ravagers) {
+                            ravager.getNavigation().moveTo(pos.getX(), pos.getY() - 1, pos.getZ(), 2, 1.4);
+                            break;
+                        }
+                    }
+                }
+                if (mobGrief && level.getGameTime() % 10 == 0) {
+                    List<Ravager> ravagers = level.getEntitiesOfClass(Ravager.class, new AABB(pos).inflate(1), e -> e.getTarget() == null);
+                    if (!ravagers.isEmpty()) {
+                        level.destroyBlock(pos, true);
+                    }
                 }
             }
 

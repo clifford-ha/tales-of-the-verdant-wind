@@ -6,9 +6,9 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 import java.util.function.Supplier;
 
 public abstract class WolfTextScreen extends ScrollableTextScreen {
-    protected final Wolf wolf;
+    final Wolf wolf;
 
-    protected WolfTextScreen(Component title, Supplier<String> liveSupplier, Supplier<Wolf> wolfSupplier) {
+    WolfTextScreen(Component title, Supplier<String> liveSupplier, Supplier<Wolf> wolfSupplier) {
         super(title, liveSupplier.get(), liveSupplier);
         this.wolf = wolfSupplier.get();
     }

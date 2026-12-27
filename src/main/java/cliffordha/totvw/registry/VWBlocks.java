@@ -71,7 +71,8 @@ public class VWBlocks {
                     .noLootTable()
                     .liquid()
             ),
-            Blocks.WATER
+            Blocks.WATER,
+            false
     );
     public static final Block VERDANT_SPRUCE_LEAVES = registerBlockCopy("verdant_spruce_leaves",
             properties -> new VerdantSpruceLeavesBlock( 0.00f, ParticleTypes.ASH, properties.mapColor(MapColor.WARPED_WART_BLOCK)),
@@ -83,7 +84,8 @@ public class VWBlocks {
     );
     public static final Block POTTED_VERDANT_SPRUCE_SAPLING = registerBlockCopy( "potted_verdant_spruce_sapling",
             properties -> new FlowerPotBlock(VERDANT_SPRUCE_SAPLING, properties.mapColor(MapColor.WARPED_WART_BLOCK)),
-            Blocks.POTTED_SPRUCE_SAPLING
+            Blocks.POTTED_SPRUCE_SAPLING,
+            false
     );
     public final static Block VERDANT_MOSS_BLOCK = registerBlockCopy("verdant_moss_block",
             properties -> new GrassBlock(properties.mapColor(MapColor.WARPED_WART_BLOCK)),
@@ -184,7 +186,7 @@ public class VWBlocks {
     );
     public final static Block LODESTONE_WIND_CORE = registerBlock("lodestone_wind_core",
             properties -> new LodestoneWindCoreBlock(properties
-                    .strength(50.0f, 100.0f)
+                    .strength(50.0f, 50.0f)
                     .sound(BlockSoundSets.STONE)
                     .mapColor(MapColor.STONE)
                     .pushReaction(PushReaction.IMMOVEABLE)
@@ -261,29 +263,29 @@ public class VWBlocks {
         TOTVW.sendClassRegisterLog("Blocks");
     }
     
-    public static class Util {
-        public static BlockSetType registerBlockSetType(String name, BlockSetType blockSetType) {
+    static class Util {
+        static BlockSetType registerBlockSetType(String name, BlockSetType blockSetType) {
             return BlockSetTypeBuilder.copyOf(blockSetType).build();
         }
-        public static WoodType registerWoodType(String name, WoodType woodType, BlockSetType blockSetType) {
+        static WoodType registerWoodType(String name, WoodType woodType, BlockSetType blockSetType) {
             return WoodTypeBuilder.copyOf(woodType).build(TOTVW.registerID(name), blockSetType);
         }
 
-        public static Block registerBlockCopy(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Block block, boolean register, Component... tooltips) {
+        static Block registerBlockCopy(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Block block, boolean register, Component... tooltips) {
             return registerBlock(name, blockFactory, BlockBehaviour.Properties.ofFullCopy(block), register, tooltips);
         }
-        public static Block registerBlockCopy(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Block block, Component... tooltips) {
+        static Block registerBlockCopy(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Block block, Component... tooltips) {
             return registerBlock(name, blockFactory, BlockBehaviour.Properties.ofFullCopy(block), true, tooltips);
         }
 
-        public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Component... tooltips) {
+        static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, Component... tooltips) {
             return registerBlock(name, blockFactory, BlockBehaviour.Properties.of(), true, tooltips);
         }
         public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, boolean register, Component... tooltips) {
             return registerBlock(name, blockFactory, BlockBehaviour.Properties.of(), register, tooltips);
         }
 
-        public static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean register, Component... tooltips) {
+        static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings, boolean register, Component... tooltips) {
             ResourceKey<Block> blockKey = keyOfBlock(name);
             Block block = blockFactory.apply(settings.setId(blockKey));
             if (register) {

@@ -4,5 +4,7 @@
 /build/classes/java/client/
 /build/classes/java/main/
 /run/
+/out/
+/src/main/generated/.cache/
 gradlew.bat
 gradlew

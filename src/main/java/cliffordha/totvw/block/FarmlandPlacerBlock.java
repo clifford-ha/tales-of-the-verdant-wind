@@ -22,12 +22,12 @@ public class FarmlandPlacerBlock extends Block {
         super(properties);
     }
 
-    static boolean initCropList = false;
-    static List<CropBlock> cropList = new ArrayList<>();
-    static boolean initLanternList = false;
-    static List<LanternBlock> lanternList = new ArrayList<>();
-    static boolean initCopperChestList = false;
-    static List<CopperChestBlock> copperChestList = new ArrayList<>();
+    private static boolean initCropList = false;
+    private static List<CropBlock> cropList = new ArrayList<>();
+    private static boolean initLanternList = false;
+    private static List<LanternBlock> lanternList = new ArrayList<>();
+    private static boolean initCopperChestList = false;
+    private static List<CopperChestBlock> copperChestList = new ArrayList<>();
 
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
@@ -40,7 +40,7 @@ public class FarmlandPlacerBlock extends Block {
         tick(state, level, pos, random);
         initiateTickToSides(level, pos, false);
     }
-    void initiateBlockLists(ServerLevel level) {
+    private void initiateBlockLists(ServerLevel level) {
         if (!initCropList) {
             Registry<Block> blockHolder = level.registryAccess().lookupOrThrow(Registries.BLOCK);
             for (Holder<Block> block : blockHolder.getOrThrow(BlockTags.CROPS)) {
@@ -138,7 +138,7 @@ public class FarmlandPlacerBlock extends Block {
             }
         }
     }
-    static void placeCrops(ServerLevel level, BlockPos pos, RandomSource random) {
+    private static void placeCrops(ServerLevel level, BlockPos pos, RandomSource random) {
         boolean valid = false;
         for (BlockState block : level.getBlockStates(new AABB(pos).inflate(3)).toList()) {
             if (block.is(BlockTags.LANTERNS)) {
@@ -165,7 +165,7 @@ public class FarmlandPlacerBlock extends Block {
             }
         }
     }
-    static void convertToWaterSource(ServerLevel level, BlockPos pos) {
+    private static void convertToWaterSource(ServerLevel level, BlockPos pos) {
         boolean surroundedByBlock = !isAir(pos.north(), level) && !isAir(pos.south(), level) && !isAir(pos.east(), level) && !isAir(pos.west(), level);
         if (surroundedByBlock) {
             BlockState state = level.getRandom().nextFloat() < 0.95f ?
@@ -177,13 +177,13 @@ public class FarmlandPlacerBlock extends Block {
             level.setBlockAndUpdate(pos, state);
         }
     }
-    static FarmlandPlacerBlock getCropBlock(BlockPos pos, ServerLevel level) {
+    private static FarmlandPlacerBlock getCropBlock(BlockPos pos, ServerLevel level) {
         return level.getBlockState(pos).getBlock() instanceof FarmlandPlacerBlock ? (FarmlandPlacerBlock) level.getBlockState(pos).getBlock() : null;
     }
-    static boolean isAir(BlockPos pos, ServerLevel level) {
+    private static boolean isAir(BlockPos pos, ServerLevel level) {
         return level.getBlockState(pos).isAir();
     }
-    static void initiateTickToSides(ServerLevel level, BlockPos pos, boolean stop) {
+    private static void initiateTickToSides(ServerLevel level, BlockPos pos, boolean stop) {
         for (Direction direction : Direction.values()) {
             BlockPos relativePos = pos.relative(direction);
             FarmlandPlacerBlock crop = getCropBlock(relativePos, level);
@@ -192,7 +192,7 @@ public class FarmlandPlacerBlock extends Block {
             if (!stop) initiateTickToSides(level, relativePos, true);
         }
     }
-    static void forceTick(FarmlandPlacerBlock block, ServerLevel level, BlockPos pos) {
+    private static void forceTick(FarmlandPlacerBlock block, ServerLevel level, BlockPos pos) {
         if (block == null) return;
         level.scheduleTick(pos, block, 0);
     }

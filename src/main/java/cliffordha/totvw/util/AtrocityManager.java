@@ -27,19 +27,19 @@ public class AtrocityManager {
         ServerPlayer serverPlayer = (ServerPlayer) player;
 
         if (victim instanceof Wolf wolf) {
-            AttachmentType<Integer> WOLF_COUNTER = PlayerAttachment.WOLF_ATROCITY_COUNT;
+            AttachmentType<Integer> W_COUNTER = PlayerAttachment.WOLF_ATROCITY_COUNT;
 
-            int current = player.getAttachedOrElse(WOLF_COUNTER, 0);
-            player.setAttached(WOLF_COUNTER, current + finalDeduction);
+            int current = player.getAttachedOrElse(W_COUNTER, 0);
+            player.setAttached(W_COUNTER, current + finalDeduction);
 
-            showAtrocityCounter(serverPlayer, wolf, player.getAttachedOrElse(WOLF_COUNTER, 0));
+            showAtrocityCounter(serverPlayer, wolf, player.getAttachedOrElse(W_COUNTER, 0));
         } else if (victim instanceof Villager || victim instanceof WanderingTrader) {
-            AttachmentType<Integer> VILLAGER_COUNTER = PlayerAttachment.VILLAGER_ATROCITY_COUNT;
+            AttachmentType<Integer> V_COUNTER = PlayerAttachment.VILLAGER_ATROCITY_COUNT;
 
-            int current = player.getAttachedOrElse(VILLAGER_COUNTER, 0);
-            player.setAttached(VILLAGER_COUNTER, current + finalDeduction);
+            int current = player.getAttachedOrElse(V_COUNTER, 0);
+            player.setAttached(V_COUNTER, current + finalDeduction);
 
-            showAtrocityCounter(serverPlayer, victim, player.getAttachedOrElse(VILLAGER_COUNTER, 0));
+            showAtrocityCounter(serverPlayer, victim, player.getAttachedOrElse(V_COUNTER, 0));
         }
     }
     private static void showAtrocityCounter(Player player, LivingEntity victim, int count) {
@@ -49,5 +49,12 @@ public class AtrocityManager {
         } else if (victim instanceof Villager || victim instanceof WanderingTrader) {
             MessageSender.sendToChat(player, VWColors.BLOODLUST_MUTED, true, "Villager atrocity count: " + count);
         }
+    }
+
+    public static int getWolfAtrocityCount(Player player) {
+        return player.getAttachedOrElse(PlayerAttachment.WOLF_ATROCITY_COUNT, 0);
+    }
+    public static int getVillagerAtrocityCount(Player player) {
+        return player.getAttachedOrElse(PlayerAttachment.VILLAGER_ATROCITY_COUNT, 0);
     }
 }

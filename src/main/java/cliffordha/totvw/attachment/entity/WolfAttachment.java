@@ -13,59 +13,57 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import static cliffordha.totvw.attachment.AttachmentUtil.*;
+import static cliffordha.totvw.attachment.AttachmentUtil.EMPTY_UUID;
 
 public class WolfAttachment {
-    private static final String WOLF = "wolf_";
+    private static final AttachmentUtil registry = new AttachmentUtil("wolf_");
 
-    public static final AttachmentType<ArmorData> ARMOR_DATA = registerArmorData(WOLF + "armor_data");
+    public static final AttachmentType<ArmorData> ARMOR_DATA = registry.registerArmorData("armor_data");
     
-    public static final AttachmentType<Boolean> IS_VERDANT_TYPE = registerBool(WOLF + "is_verdant_type");
-    public static final AttachmentType<Boolean> IS_VILLAGE_GUARD = registerBool(WOLF + "is_village_guard");
+    public static final AttachmentType<Boolean> IS_VERDANT_TYPE = registry.registerBool("is_verdant_type");
+    public static final AttachmentType<Boolean> IS_VILLAGE_GUARD = registry.registerBool("is_village_guard");
 
-    public static final AttachmentType<Integer> TIMER_AIR_SUPPLY = registerInt(WOLF + "timer_air_supply");
-    public static final AttachmentType<Integer> NOTIFY_AIR_SUPPLY = registerInt(WOLF + "notify_air_supply");
+    public static final AttachmentType<Integer> TRY_SAVE_POINTS = registry.registerInt("try_save_points");
+    public static final AttachmentType<Integer> TRY_SAVE_STATUS = registry.registerInt("try_save_status");
 
-    public static final AttachmentType<Integer> TRY_SAVE_POINTS = registerInt(WOLF + "try_save_points");
-    public static final AttachmentType<Integer> TRY_SAVE_STATUS = registerInt(WOLF + "try_save_status");
+    public static final AttachmentType<Integer> CD_BLESSING_OF_THE_VERDANT_WIND = registry.registerInt("cd_blessing_of_the_verdant_wind");
+    public static final AttachmentType<Integer> CD_BLOODLUST_SKILL_PARALYZE = registry.registerInt("cd_bloodlust_skill_paralyze");
+    public static final AttachmentType<Integer> CD_MIGHT_SKILL_RUPTURE = registry.registerInt("cd_might_skill_rupture");
+    public static final AttachmentType<Integer> CD_IGNORE_HIGH_DAMAGE = registry.registerInt("cd_ignored_insurmountable_damage");
+    public static final AttachmentType<Integer> CD_WOLF_FRAGMENT_SUMMON = registry.registerInt("cd_wolf_fragment_summon");
 
-    public static final AttachmentType<Integer> CD_BLESSING_OF_THE_VERDANT_WIND = registerInt(WOLF + "cd_blessing_of_the_verdant_wind");
-    public static final AttachmentType<Integer> CD_BLOODLUST_SKILL_PARALYZE = registerInt(WOLF + "cd_bloodlust_skill_paralyze");
-    public static final AttachmentType<Integer> CD_MIGHT_SKILL_RUPTURE = registerInt(WOLF + "cd_might_skill_rupture");
-    public static final AttachmentType<Integer> CD_IGNORE_HIGH_DAMAGE = registerInt(WOLF + "cd_ignored_insurmountable_damage");
-    public static final AttachmentType<Integer> CD_WOLF_FRAGMENT_SUMMON = registerInt("cd_wolf_fragment_summon");
+    public static final AttachmentType<Integer> NOTIFY_MIGHT_SKILL_RUPTURE = registry.registerInt("notify_might_skill_rupture");
+    public static final AttachmentType<Integer> NOTIFY_BLOODLUST_SKILL_PARALYZE = registry.registerInt("notify_bloodlust_skill_paralyze");
+    public static final AttachmentType<Integer> NOTIFY_BLESSING_OF_THE_VERDANT_WIND = registry.registerInt("notify_blessing_of_the_verdant_wind");
+    public static final AttachmentType<Integer> NOTIFY_WOLF_FRAGMENT_SUMMON = registry.registerInt("notify_wolf_fragment_summon");
 
-    public static final AttachmentType<Integer> NOTIFY_MIGHT_SKILL_RUPTURE = registerInt(WOLF + "notify_might_skill_rupture");
-    public static final AttachmentType<Integer> NOTIFY_BLOODLUST_SKILL_PARALYZE = registerInt(WOLF + "notify_bloodlust_skill_paralyze");
-    public static final AttachmentType<Integer> NOTIFY_BLESSING_OF_THE_VERDANT_WIND = registerInt(WOLF + "notify_blessing_of_the_verdant_wind");
-    public static final AttachmentType<Integer> NOTIFY_WOLF_FRAGMENT_SUMMON = registerInt(WOLF + "notify_wolf_fragment_summon");
+    public static final AttachmentType<Integer> BENEDICTION = registry.registerInt("benediction");
 
-    public static final AttachmentType<Integer> BENEDICTION = registerInt(WOLF + "benediction");
+    public static final AttachmentType<UUID> SOUL_ID = registry.registerUUID("soul_id");
+    public static final AttachmentType<UUID> FAMILY_ID = registry.registerUUID("family_id");
 
-    public static final AttachmentType<UUID> SOUL_ID = registerUUID(WOLF + "soul_id");
-    public static final AttachmentType<UUID> FAMILY_ID = registerUUID(WOLF + "family_id");
+    public static final AttachmentType<ReturnPointData> RETURN_POINT = registry.registerReturnPointData("return_point");
+    public static final AttachmentType<List<NameHolder>> AGGRESSOR_LIST = registry.registerTrustData("aggressor_list");
+    public static final AttachmentType<List<NameHolder>> TRUSTED_PLAYERS = registry.registerTrustData("trusted_players");
+    public static final AttachmentType<List<String>> TETHERED_ENTITY_TYPES = registry.registerStringList("tethered_entity_types");
 
-    public static final AttachmentType<ReturnPointData> RETURN_POINT = registerReturnPointData(WOLF + "return_point");
-    public static final AttachmentType<List<NameHolder>> AGGRESSOR_LIST = registerTrustData(WOLF + "aggressor_list");
-    public static final AttachmentType<List<NameHolder>> TRUSTED_PLAYERS = registerTrustData(WOLF + "trusted_players");
-    public static final AttachmentType<List<String>> TETHERED_ENTITY_TYPES = registerStringList(WOLF + "tethered_entity_types");
+    public static final AttachmentType<Runestone> RUNESTONE_TYPE = registry.registerRunestone("runestone_type");
+    public static final AttachmentType<TetherData> TETHER_DATA = registry.registerTetherData("tether_data");
+    public static final AttachmentType<Integer> ATTACK_CYCLE = registry.registerInt("attack_cycle");
+    public static final AttachmentType<Integer> FLASH_FREEZE_STACK = registry.registerInt("flash_freeze_stack");
 
-    public static final AttachmentType<Runestone> RUNESTONE_TYPE = registerRunestone(WOLF + "runestone_type");
-    public static final AttachmentType<TetherData> TETHER_DATA = registerTetherData(WOLF + "tether_data");
-    public static final AttachmentType<Integer> ATTACK_CYCLE = registerInt(WOLF + "attack_cycle");
-    public static final AttachmentType<Integer> FLASH_FREEZE_STACK = registerInt(WOLF + "flash_freeze_stack");
-
-    public static final AttachmentType<WolfFragmentData> FRAGMENT_DATA = registerWitherwolf("fragment_data");
+    public static final AttachmentType<WolfFragmentData> FRAGMENT_DATA = registry.registerWitherwolf("fragment_data");
 
 
 
-    public static boolean tetherChunkTicks(Wolf wolf) {
+
+    public static boolean canLoadChunk(Wolf wolf) {
         if (!Runestone.hasTether(wolf)) return false;
         TetherData data = wolf.getAttachedOrElse(TETHER_DATA, TetherData.EMPTY);
         if (data.equals(TetherData.EMPTY)) return false;
         return data.tetherChunkTicks();
     }
-    public static List<String> getTetherBlacklist(Wolf wolf) {
+    private static List<String> getTetherBlacklist(Wolf wolf) {
         return wolf.getAttachedOrElse(TETHER_DATA, TetherData.EMPTY).blacklistedEntities();
     }
     public static boolean isTetherBlacklisted(Wolf wolf, Entity entity) {

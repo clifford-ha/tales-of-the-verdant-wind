@@ -258,7 +258,7 @@ public class VWTooltips {
             }
         }
     }
-    public static List<FormattedText> splitText(String key) {
+    private static List<FormattedText> splitText(String key) {
         return mc.font.getSplitter().splitLines(Component.translatable(key), 160, Style.EMPTY);
     }
     private static void addVWText(List<Component> out, String key) {

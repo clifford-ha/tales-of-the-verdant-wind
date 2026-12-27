@@ -58,7 +58,7 @@ public class EfflorescenceRunestonePlate extends Item {
         return super.use(level, player, hand);
     }
 
-    void grantVerdantBloom(Player player) {
+    private void grantVerdantBloom(Player player) {
         boolean pass = false;
         if (player instanceof ServerPlayer serverPlayer) {
             int currentStacks = serverPlayer.getAttachedOrElse(VWAttachment.VERDANT_BLOOM_STACK, 0);

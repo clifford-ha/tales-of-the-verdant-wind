@@ -31,7 +31,7 @@ public class TextFormat {
     public static String percentText(float value, float max, boolean invert) {
         return cText(determineColor(value, max, invert), Mth.floor(toPercent(value, max)) + "%");
     }
-    public static double toPercent(double value, double max) {
+    private static double toPercent(double value, double max) {
         return (value / max) * 100;
     }
 
@@ -68,7 +68,7 @@ public class TextFormat {
     public static String tText(boolean test, String isTrue, String isFalse) {
         return test ? isTrue : isFalse;
     }
-    public static String tText(boolean test, boolean test2, String isTrue, String isFalse) {
+    private static String tText(boolean test, boolean test2, String isTrue, String isFalse) {
         return tText(test, tText(test2, isTrue, isFalse));
     }
     public static String tText(boolean test, boolean test2, String isTrue, String isFalse, boolean nextLine) {
@@ -115,7 +115,7 @@ public class TextFormat {
     }
 
     /** a set of predefined text **/
-    public static String pText(int p, boolean nextParagraph) {
+    private static String pText(int p, boolean nextParagraph) {
         String predefinedText;
         switch (p) {
             case 1 -> predefinedText = "Some contents are intentionally omitted";
@@ -129,7 +129,7 @@ public class TextFormat {
     public static String pText(int p) {
         return pText(p, true);
     }
-    public static String pText(String text) {
+    private static String pText(String text) {
         return cText(GRAY, "[" + text + "]") + nextParagraph;
     }
     public static String pText(String text, boolean nextParagraph) {

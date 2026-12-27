@@ -31,17 +31,6 @@ import java.util.List;
 import java.util.Optional;
 
 public class TextPopup {
-    private static final AttachmentType<Integer> LIFETIME = AttachmentRegistry.create(TOTVW.registerID("text_display_lifetime"));
-    private static final AttachmentType<Integer> TEXT_DISPLAY = AttachmentRegistry.create(
-            TOTVW.registerID("text_display"),
-            builder -> builder.persistent(Codec.INT).initializer(() -> 0)
-    );
-
-    private static int lifetime() {
-        return StateGetter.random.nextIntBetweenInclusive(17, 33);
-    }
-    private static final double RISE_PER_TICK = 0.04;
-
     public static void register() {
         ServerLifecycleEvents.SERVER_STARTED.register(server -> unloadPrevious(server, null));
         ServerLevelEvents.UNLOAD.register((server, level) -> unloadPrevious(null, level));
@@ -61,6 +50,16 @@ public class TextPopup {
                 )
         ));
     }
+    private static final AttachmentType<Integer> LIFETIME = AttachmentRegistry.create(TOTVW.registerID("text_display_lifetime"));
+    private static final AttachmentType<Integer> TEXT_DISPLAY = AttachmentRegistry.create(
+            TOTVW.registerID("text_display"),
+            builder -> builder.persistent(Codec.INT).initializer(() -> 0)
+    );
+
+    private static int lifetime() {
+        return StateGetter.random.nextIntBetweenInclusive(17, 33);
+    }
+    private static final double RISE_PER_TICK = 0.04;
     private static void unloadPrevious(@Nullable MinecraftServer server, ServerLevel serverLevel) {
         if (serverLevel != null) {
             serverLevel.getEntities(EntityTypes.TEXT_DISPLAY, test -> test.hasAttached(TEXT_DISPLAY)).forEach(
@@ -74,32 +73,15 @@ public class TextPopup {
         }
     }
 
-    public static void showNum(Wolf caller, LivingEntity target, int value, int rgb, double size) {
-        showWolfMain(caller, target, value + "", rgb, size, true);
-    }
+ 
     public static void showBold(Wolf caller, LivingEntity target, String value, int rgb, double size) {
         showWolfMain(caller, target, value, rgb, size, true);
-    }
-    public static void showBold(Wolf caller, LivingEntity target, String value, int rgb) {
-        showWolfMain(caller, target, value, rgb, 1.0f, true);
     }
     public static void showBold(Wolf caller, LivingEntity target, String value, double size) {
         showWolfMain(caller, target, value, VWColors.DEFAULT, size, true);
     }
-    public static void showBold(Wolf caller, String value, double size) {
-        showWolfMain(caller, caller, value, VWColors.DEFAULT, size, true);
-    }
-    public static void showBold(Wolf caller, String value) {
-        showWolfMain(caller, caller, value, VWColors.DEFAULT, 1.0f, true);
-    }
-    public static void show(Wolf caller, LivingEntity target, String value, int rgb, double size) {
-        showWolfMain(caller, target, value, rgb, size, false);
-    }
     public static void show(Wolf caller, LivingEntity target, String value, double size) {
         showWolfMain(caller, target, value, VWColors.DEFAULT, size, false);
-    }
-    public static void show(Wolf caller, LivingEntity target, String value) {
-        showWolfMain(caller, target, value, VWColors.DEFAULT, 1.0f, false);
     }
     public static void show(Wolf caller, String value, double size) {
         showWolfMain(caller, caller, value, VWColors.DEFAULT, size, false);
@@ -107,16 +89,7 @@ public class TextPopup {
     public static void show(Wolf caller, LivingEntity target, String value, int rgb) {
         showWolfMain(caller, target, value, rgb, 1.0f, false);
     }
-    public static void show(Wolf caller, String value) {
-        showWolfMain(caller, caller, value, VWColors.DEFAULT, 1.0f, false);
-    }
-
-    public static void show(LivingEntity target, String value, int rgb, double size) {
-        showOtherMain(target, value, rgb, size, false);
-    }
-    public static void show(LivingEntity target, String value, int rgb) {
-        showOtherMain(target, value, rgb, 1.0f, false);
-    }
+    
     public static void showBold(LivingEntity target, String value, int rgb, double size) {
         showOtherMain(target, value, rgb, size, true);
     }

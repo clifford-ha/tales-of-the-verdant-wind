@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 import static cliffordha.totvw.util.TextFormat.fText;
 
 public class HandbookScreen extends VWScreen {
-    public record Entry(String label, Supplier<String> info) {}
+    record Entry(String label, Supplier<String> info) {}
 
     private static final int ROW_H = 20;
     private static final int COLOR_HOVER = 0x33FFFFFF;
@@ -100,7 +100,7 @@ public class HandbookScreen extends VWScreen {
         Minecraft.getInstance().setScreenAndShow(new HandbookScreen(getTitle(type), type));
     }
 
-    public HandbookScreen(String pageTitle, int type) {
+    private HandbookScreen(String pageTitle, int type) {
         super(Component.literal(TOTVW.MOD_NAME_LONG));
         this.title = pageTitle;
         entries = entries(type);

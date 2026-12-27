@@ -31,7 +31,7 @@ public record HavocData(
     public HavocData addUsageCount(int count) {
         return new HavocData(type(), usageCount() + (count));
     }
-    public HavocData decrementUsageCount() {
+    private HavocData decrementUsageCount() {
         return new HavocData(type(), usageCount() - 1);
     }
     public static HavocType getType(LivingEntity entity) {

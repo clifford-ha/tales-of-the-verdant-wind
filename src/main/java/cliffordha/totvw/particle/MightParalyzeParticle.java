@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 public class MightParalyzeParticle extends SingleQuadParticle {
     private static final float EXPAND_PROGRESS = 0.20F;
 
-    protected MightParalyzeParticle(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite) {
+    private MightParalyzeParticle(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite) {
         super(level, x, y, z, xa, ya, za, sprite);
         this.friction = 1.0F;
         this.quadSize *= 1.0F;
@@ -63,7 +63,7 @@ public class MightParalyzeParticle extends SingleQuadParticle {
     private final float baseQuadSize;
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {
-        protected SpriteSet sprite;
+        SpriteSet sprite;
 
         public Provider(SpriteSet sprite) {
             this.sprite = sprite;

@@ -241,7 +241,7 @@ public class TetherScreen extends Screen {
 
         super.extractRenderState(graphics);
     }
-    public void update() {
+    private void update() {
         ClientPlayNetworking.send(new TetherDataPayload(wolfId,
                 new TetherData(tetherData.tetheredEntities(), tetherData.blacklistedEntities(), autoAttack, loadChunks)
         ));

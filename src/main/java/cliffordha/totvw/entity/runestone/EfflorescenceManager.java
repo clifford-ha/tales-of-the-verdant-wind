@@ -18,7 +18,7 @@ public class EfflorescenceManager {
         if (level.getRandom().nextBoolean()) return;
         efflorescenceCropTick(level, wolf.blockPosition(), 0);
     }
-    static void efflorescenceCropTick(ServerLevel level, BlockPos pos, int step) {
+    private static void efflorescenceCropTick(ServerLevel level, BlockPos pos, int step) {
         for (Direction direction : Direction.values()) {
             if (level.getRandom().nextBoolean()) continue;
             pos = pos.relative(direction);

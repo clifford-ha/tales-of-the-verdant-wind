@@ -19,7 +19,7 @@ public abstract class ScrollableTextScreen extends VWScreen {
     private int lineHeight;
     private int refreshTimer = 0;
 
-    protected ScrollableTextScreen(Component title, String content, @Nullable Supplier<?> liveSupplier) {
+    ScrollableTextScreen(Component title, String content, @Nullable Supplier<?> liveSupplier) {
         super(title);
         this.content = content;
         this.liveSupplier = liveSupplier;
@@ -39,11 +39,11 @@ public abstract class ScrollableTextScreen extends VWScreen {
         this.scroll = 0;
     }
 
-    protected String titleText() {
+    String titleText() {
         return this.title.getString();
     }
 
-    protected boolean shouldStayOpen() {
+    boolean shouldStayOpen() {
         return true;
     }
 

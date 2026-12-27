@@ -22,7 +22,7 @@ public class WolfFileStorage {
         Files.createDirectories(dir);
         return dir;
     }
-    public static Path getFolderOf(MinecraftServer server, UUID ownID) throws IOException {
+    private static Path getFolderOf(MinecraftServer server, UUID ownID) throws IOException {
         Path dir = ModFileManager.rootFolder(server, "wolves").resolve("data").resolve(String.valueOf(ownID));
         Files.createDirectories(dir);
         return dir;

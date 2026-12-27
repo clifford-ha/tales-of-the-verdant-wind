@@ -30,7 +30,7 @@ public class WorldEvents {
         }
     }
 
-    static void levelTick(ServerLevel level) {
+    private static void levelTick(ServerLevel level) {
         if (level.getGameTime() % 20 == 0) {
             ResourceKey<Level> dimension = level.dimension();
             if (dimension.equals(Level.OVERWORLD) || dimension.equals(VWDimensions.NOLAYAN_LEVEL_KEY)) {
@@ -39,9 +39,9 @@ public class WorldEvents {
         }
     }
 
-    static RandomSource random = RandomSource.create();
+    private static RandomSource random = RandomSource.create();
 
-    static void fogTick(ServerLevel level) {
+    private static void fogTick(ServerLevel level) {
         WakingFog fog = level.getAttachedOrElse(VWAttachment.WAKING_FOG, WakingFog.DEFAULT);
         if (fog.level() <= 0 && fog.duration() <= 0 && fog.cooldown() <= 0) {
             if (random.nextFloat() < 0.9f) return;

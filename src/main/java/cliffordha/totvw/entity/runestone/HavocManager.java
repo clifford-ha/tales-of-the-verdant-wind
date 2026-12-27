@@ -102,6 +102,7 @@ public class HavocManager {
         sendParticles(HavocEffect.HAVOC_PARTICLE, attacker.level(), attacker.blockPosition(), 24, 0.5);
     }
     public static void havocPlayerOnAttack(ServerLevel level, Player player, LivingEntity victim) {
+        if (!(player.hasEffect(VWEffects.HAVOC) && !HavocType.isNone(player))) return;
         if (victim == null) return;
         if (victim instanceof Wolf) return;
 
@@ -156,13 +157,13 @@ public class HavocManager {
         }
     }
 
-    static void setPlayerHavocStat(Player player, HavocData data, int duration) {
+    private static void setPlayerHavocStat(Player player, HavocData data, int duration) {
         int extra = VWEnchantments.getBenediction(player) ? 1 : 0;
         int sec = extra > 0 ? 15 : 0;
         restartEffect(player, VWEffects.HAVOC, duration + sec, 0);
         player.setAttached(VWAttachment.HAVOC_DATA, data.addUsageCount(extra));
     }
-    static int getEntityArmors(LivingEntity victim) {
+    private static int getEntityArmors(LivingEntity victim) {
         int count = 0;
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             ItemStack stack = victim.getItemBySlot(slot);

@@ -9,7 +9,7 @@ public class TimeManager {
     public static int tickSeconds(int sec) {
         return sec * 20;
     }
-    public static int tickMinutes(int min) {
+    private static int tickMinutes(int min) {
         return min * tickSeconds(60);
     }
     public static int tickDuration(int min, int sec) {

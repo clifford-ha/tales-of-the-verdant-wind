@@ -56,7 +56,7 @@ public class AdvancementManager {
         return progress.isDone();
     }
 
-    static AdvancementHolder getAdvancement(ServerPlayer player, String advancementID) {
+    private static AdvancementHolder getAdvancement(ServerPlayer player, String advancementID) {
         ServerLevel level = player.level();
         return level.getServer()
                 .getAdvancements()

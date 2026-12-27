@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import java.util.List;
 
 public class VWNetworking {
-    public static void registerClientboundPackets(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
+    private static void registerClientboundPackets(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
         registry.register(OpenTetherManagerPayload.TYPE, OpenTetherManagerPayload.STREAM_CODEC);
         registry.register(MobEffectInstancePayload.TYPE, MobEffectInstancePayload.STREAM_CODEC);
         registry.register(WolfEquipmentPayload.TYPE, WolfEquipmentPayload.STREAM_CODEC);
@@ -30,7 +30,7 @@ public class VWNetworking {
         registry.register(PlayerEventsPayload.TYPE, PlayerEventsPayload.STREAM_CODEC);
 
     }
-    public static void registerServerboundPackets(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
+    private static void registerServerboundPackets(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
         registry.register(ClientPrefsPayload.TYPE, ClientPrefsPayload.STREAM_CODEC);
         registry.register(TetherDataPayload.TYPE, TetherDataPayload.STREAM_CODEC);
         registry.register(WolfEventsPayload.TYPE, WolfEventsPayload.STREAM_CODEC);
@@ -54,8 +54,8 @@ public class VWNetworking {
     }
     public static void syncPlayerArmor(Player player) {
         if (player instanceof ServerPlayer sp) {
-            sp.setAttached(PlayerAttachment.ARMOR_DATA, ArmorData.of(sp));
-            sendToPlayer(sp, new PlayerEquipmentPayload(ArmorData.of(sp), PlayerAttachment.getArmorList(player)));
+            sp.setAttached(PlayerAttachment.ARMOR_DATA, ArmorData.create(sp));
+            sendToPlayer(sp, new PlayerEquipmentPayload(ArmorData.create(sp), ArmorData.getArmorList(player)));
         }
     }
 

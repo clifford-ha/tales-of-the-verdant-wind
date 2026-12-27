@@ -25,26 +25,27 @@ public record WolfEnchantmentRecord(
         int getBlastProtection,
         int getMending
 ) {
+    private static VWEnchantments ENCH = new VWEnchantments();
     public static WolfEnchantmentRecord of(Wolf wolf) {
         return new WolfEnchantmentRecord(
-                VWEnchantments.getBenediction(wolf),
-                VWEnchantments.getEnhancementKit(wolf),
+                ENCH.getBenediction(wolf),
+                ENCH.getEnhancementKit(wolf),
 
-                VWEnchantments.getIgnition(wolf),
-                VWEnchantments.getPoisoning(wolf),
-                VWEnchantments.getWithering(wolf),
-                VWEnchantments.getLifting(wolf),
-                VWEnchantments.getBloodLust(wolf),
-                VWEnchantments.getMight(wolf),
-                VWEnchantments.getOozing(wolf),
-                VWEnchantments.getGnawing(wolf),
-                VWEnchantments.getArcticWinds(wolf),
+                ENCH.getIgnition(wolf),
+                ENCH.getPoisoning(wolf),
+                ENCH.getWithering(wolf),
+                ENCH.getLifting(wolf),
+                ENCH.getBloodLust(wolf),
+                ENCH.getMight(wolf),
+                ENCH.getOozing(wolf),
+                ENCH.getGnawing(wolf),
+                ENCH.getArcticWinds(wolf),
 
-                VWEnchantments.getProtection(wolf),
-                VWEnchantments.getFireProtection(wolf),
-                VWEnchantments.getProjectileProtection(wolf),
-                VWEnchantments.getBlastProtection(wolf),
-                VWEnchantments.getMending(wolf)
+                ENCH.getProtection(wolf),
+                ENCH.getFireProtection(wolf),
+                ENCH.getProjectileProtection(wolf),
+                ENCH.getBlastProtection(wolf),
+                ENCH.getMending(wolf)
         );
     }
 

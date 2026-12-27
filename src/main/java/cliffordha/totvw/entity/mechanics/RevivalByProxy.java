@@ -89,7 +89,7 @@ public class RevivalByProxy {
             return checkWolfSouls(player, level, damageSource);
         }
     }
-    static boolean checkWolfSouls(ServerPlayer player, ServerLevel level, DamageSource damageSource) {
+    private static boolean checkWolfSouls(ServerPlayer player, ServerLevel level, DamageSource damageSource) {
         if (!player.getInventory().contains(new ItemStack(VWItems.SOUL_RUNESTONE_PLATE))) return true;
 
         List<CompoundTag> souls = player.getAttachedOrElse(PlayerAttachment.WOLF_SOULS, List.of());
@@ -109,7 +109,7 @@ public class RevivalByProxy {
         return true;
     }
 
-    static void teleportToWolfOrReturnPoint(ServerLevel level, ServerPlayer player, @Nullable Wolf wolf) {
+    private static void teleportToWolfOrReturnPoint(ServerLevel level, ServerPlayer player, @Nullable Wolf wolf) {
         if (wolf != null) {
             int distance = (level.getServer().getPlayerList().getSimulationDistance() * 16) * 2;
             // collect first
@@ -142,7 +142,7 @@ public class RevivalByProxy {
         ));
         addEffect(player, VWEffects.WIND_VEIL, 3, 0);
     }
-    static void processTeleports(ServerLevel level, ServerPlayer player, Wolf wolf) {
+    private static void processTeleports(ServerLevel level, ServerPlayer player, Wolf wolf) {
         if (player.getAttachedOrElse(PlayerPrefs.BENEDICTION_PLAYER_TP_METHOD, VWConfig.get().SYNCED_PLAYER_TP_METHOD) < 1) {
             player.teleport(WolfBenedictionHelper.teleporter(level, wolf));
             addEffect(player, VWEffects.WIND_VEIL, 3, 0);
@@ -151,7 +151,7 @@ public class RevivalByProxy {
             if (moved instanceof Wolf w) addEffect(w, VWEffects.WIND_VEIL, 3, 0);
         }
     }
-    static void tryTeleport(Player player, Wolf wolf) {
+    private static void tryTeleport(Player player, Wolf wolf) {
         if (player.getAttachedOrElse(PlayerPrefs.BENEDICTION_PLAYER_TP_METHOD, VWConfig.get().SYNCED_PLAYER_TP_METHOD) < 1) {
             player.teleportTo(wolf.getX(), wolf.getY(), wolf.getZ());
             addEffect(player, VWEffects.WIND_VEIL, 3, 0);
@@ -161,7 +161,7 @@ public class RevivalByProxy {
         }
     }
 
-    static @Nullable Wolf findBenedictionWolf(ServerPlayer player, ServerLevel level) {
+    private static @Nullable Wolf findBenedictionWolf(ServerPlayer player, ServerLevel level) {
         Wolf best = null;
         double bestDist = Double.MAX_VALUE;
         for (ServerLevel l : level.getServer().getAllLevels()) {
@@ -180,7 +180,7 @@ public class RevivalByProxy {
         wolf.dropLeash();
         wolf.setOrderedToSit(false);
     }
-    static boolean wolfHasBenedictionEnchantment(CompoundTag stack) {
+    private static boolean wolfHasBenedictionEnchantment(CompoundTag stack) {
         int equipment = stack.getCompoundOrEmpty("equipment")
                 .getCompoundOrEmpty("body")
                 .getCompoundOrEmpty("components")
@@ -188,7 +188,7 @@ public class RevivalByProxy {
                 .getIntOr(TOTVW.MOD_ID + ":benediction_of_the_verdant_mountains", 0);
         return equipment > 0;
     }
-    static void processRevivalThroughRunestone(ServerLevel level, ServerPlayer player, List<CompoundTag> souls, CompoundTag stack, DamageSource source) {
+    private static void processRevivalThroughRunestone(ServerLevel level, ServerPlayer player, List<CompoundTag> souls, CompoundTag stack, DamageSource source) {
         CompoundTag attachments = stack.getCompoundOrEmpty("fabric:attachments").copy();
         int count = attachments.getIntOr(TOTVW.MOD_ID + ":wolf_benediction", 0);
         RandomSource random = level.getRandom();
@@ -233,7 +233,7 @@ public class RevivalByProxy {
         VerdantWindBlessing.applyBenedictionEffects(player, true);
         level.broadcastEntityEvent(player, (byte) 35);
     }
-    static void validateLocationBeforeRevival(ServerLevel level, ServerPlayer player) {
+    private static void validateLocationBeforeRevival(ServerLevel level, ServerPlayer player) {
         if (player.blockPosition().getY() > -64) return;
 
         ServerLevel serverLevel;

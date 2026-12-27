@@ -29,7 +29,7 @@ import static cliffordha.totvw.registry.VWItems.Util.*;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.*;
 
 public class VWItems {
-    static final Identifier VERIXIUM_ID = VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED;
+    private static final Identifier VERIXIUM_ID = VWIdentifiers.VERIXIUM_ARMOR_EQUIPPED;
 
     public static final Item VERIXIUM_HELMET = registerItem("verixium_helmet",
             properties -> new Item(properties
@@ -87,8 +87,12 @@ public class VWItems {
                     .enchantable(15)
                     .attributes(
                             createAttributeModifiers(
-                                    VerixiumMaterials.ENTITY_ARMOR, EquipmentSlot.FEET,
-                                    new ArmorModifier(Attributes.MOVEMENT_SPEED, new AttributeModifier(VERIXIUM_ID, 0.05, ADD_VALUE))
+                                    VerixiumMaterials.ENTITY_ARMOR,
+                                    EquipmentSlot.FEET,
+                                    new ArmorModifier(
+                                            Attributes.MOVEMENT_SPEED,
+                                            new AttributeModifier(VWIdentifiers.VERIXIUM_WOLF_ARMOR_EQUIPPED, 0.05, ADD_VALUE)
+                                    )
                             )
                     )
             ));
@@ -235,7 +239,7 @@ public class VWItems {
                     .stacksTo(1)
             ));
 
-    static ArmorType getArmorType(EquipmentSlot slot) {
+    private static ArmorType getArmorType(EquipmentSlot slot) {
         return switch (slot) {
             case HEAD -> ArmorType.HELMET;
             case CHEST -> ArmorType.CHESTPLATE;
@@ -245,7 +249,7 @@ public class VWItems {
         };
     }
     record ArmorModifier(Holder<Attribute> attribute, AttributeModifier modifier) {}
-    static ItemAttributeModifiers createAttributeModifiers(ArmorMaterial material, EquipmentSlot slot, ArmorModifier... modifiers) {
+    private static ItemAttributeModifiers createAttributeModifiers(ArmorMaterial material, EquipmentSlot slot, ArmorModifier... modifiers) {
         ItemAttributeModifiers created = material.createAttributes(getArmorType(slot));
         for (ArmorModifier modifier : modifiers) {
             created.withModifierAdded(modifier.attribute(), modifier.modifier(), EquipmentSlotGroup.bySlot(slot));
@@ -293,7 +297,7 @@ public class VWItems {
         public static final Item PLAYER_STATS = createPage("player_stats", -2);
         public static final Item SP_ID_TEST = createPage("scattered_page_test", 0);
 
-        public static void register() {}
+        static void register() {}
     }
 
     public static class DevItems {
@@ -304,7 +308,7 @@ public class VWItems {
                         .fireResistant()
                 ));
 
-        public static void register() {}
+        static void register() {}
     }
 
 
@@ -318,8 +322,8 @@ public class VWItems {
         sendClassRegisterLog("Items");
     }
     
-    public static class Util {
-        public static Item registerItem(String name, Function<Item.Properties, Item> function) {
+    static class Util {
+        static Item registerItem(String name, Function<Item.Properties, Item> function) {
             return Registry.register(
                     BuiltInRegistries.ITEM,
                     TOTVW.registerID(name),
@@ -327,17 +331,17 @@ public class VWItems {
             );
         }
 
-        public static Item createPage1000(int id) {
+        static Item createPage1000(int id) {
             return VWItems.Util.registerItem("scattered_page_" + id, properties -> new ScatteredPageItem(properties.stacksTo(1), id));
         }
-        public static Item createPage(String name, int id) {
+        static Item createPage(String name, int id) {
             return VWItems.Util.registerItem(name, properties -> new ScatteredPageItem(properties.stacksTo(1), id));
         }
 
-        public static Item createHandbook(String name, int id) {
+        static Item createHandbook(String name, int id) {
             return VWItems.Util.registerItem(name, properties -> new ScatteredPageItem(properties.stacksTo(1).rarity(Rarity.RARE), id));
         }
-        public static Item createPlaceholder(String name) {
+        static Item createPlaceholder(String name) {
             return VWItems.Util.registerItem(name, properties -> new Item(properties.stacksTo(1)));
         }
     }

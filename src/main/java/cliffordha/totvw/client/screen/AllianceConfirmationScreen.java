@@ -20,15 +20,18 @@ public class AllianceConfirmationScreen extends Screen {
     private final UUID playerUUID;
     private final boolean remove;
     private final Screen parent;
-    protected int leftPos, topPos, panelWidth, panelHeight;
+    private int leftPos;
+    private int topPos;
+    private int panelWidth;
+    private int panelHeight;
     public AllianceConfirmationScreen(Screen caller, Component title, UUID id, boolean remove) {
         super(title);
         this.parent = caller;
         this.playerUUID = id;
         this.remove = remove;
     }
-    public static Component YES = Component.literal("Confirm");
-    public static Component NO = Component.literal("Cancel");
+    private static Component YES = Component.literal("Confirm");
+    private static Component NO = Component.literal("Cancel");
 
     @Override
     protected void init() {

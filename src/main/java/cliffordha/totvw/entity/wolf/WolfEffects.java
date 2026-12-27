@@ -1,7 +1,6 @@
 package cliffordha.totvw.entity.wolf;
 
 import cliffordha.totvw.datagen.VWDamageTypes;
-import cliffordha.totvw.effect.HavocEffect;
 import cliffordha.totvw.enchantment.WitheringEffect;
 import cliffordha.totvw.entity.MobEnchantmentRecord;
 import cliffordha.totvw.entity.skill.*;
@@ -20,7 +19,6 @@ import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TextPopup;
 
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -224,27 +222,8 @@ public class WolfEffects {
             armorTick(wolf, level);
         }
         Runestone type = Runestone.getType(wolf);
-        RunestoneEffects.INSTANCE.onTickRunestoneEffect(wolf, level, type);
-        if (type != Runestone.EMPTY) {
-            ParticleOptions t;
-            int n;
-            if (type == Runestone.TETHER) {
-                t = ParticleTypes.ENCHANT;
-                n = 4;
-            } else if (type == Runestone.HAVOC) {
-                t = HavocEffect.HAVOC_PARTICLE;
-                n = 6;
-            } else if (type == Runestone.EFFLORESCENCE) {
-                t = ParticleTypes.GLOW;
-                n = 2;
-            } else {
-                t = null;
-                n = 0;
-            }
-            if (t != null) {
-                sendParticles(t, level, wolf.blockPosition(), n, 0.5);
-            }
-        }
+        RunestoneEffects.onTick(wolf, level, type);
+
         LivingEntity owner = wolf.getOwner();
         if (wolf.hasAttached(WolfAttachment.FRAGMENT_DATA)) {
             if (owner == null || !wolf.isTame()) WitheringEffect.unloadFragmentedWolf(level, wolf);
@@ -269,7 +248,7 @@ public class WolfEffects {
             }
         }
     }
-    static void armorTick(Wolf wolf, ServerLevel level) {
+    private static void armorTick(Wolf wolf, ServerLevel level) {
         LivingEntity player = wolf.getOwner();
 
         var enchantment = WolfEnchantmentRecord.of(wolf);
@@ -314,7 +293,7 @@ public class WolfEffects {
         }
     }
 
-    public static void applyFinalDamage(ServerLevel level, Wolf wolf, LivingEntity target, DamageSource source, float damage, boolean isFromEnchantment) {
+    private static void applyFinalDamage(ServerLevel level, Wolf wolf, LivingEntity target, DamageSource source, float damage, boolean isFromEnchantment) {
         if (damage <= 0) return;
         if (target == null) return;
         boolean hasRunestone = Runestone.hasTether(wolf);

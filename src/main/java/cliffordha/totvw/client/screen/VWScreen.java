@@ -16,7 +16,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 public abstract class VWScreen extends Screen {
-    public record Entry(String label, Supplier<UUID> info) {}
+    private record Entry(String label, Supplier<UUID> info) {}
 
     public static final int COLOR_LINE = 0x66FFFFFF;
     public static final int COLOR_TEXT = 0xFFFFFFFF;
@@ -32,19 +32,27 @@ public abstract class VWScreen extends Screen {
     public static final int HEADER_H = 32;
 
     // panel
-    protected int leftPos, topPos, panelWidth, panelHeight;
+    int leftPos;
+    int topPos;
+    int panelWidth;
+    int panelHeight;
 
     // scrolls
-    protected int scroll, maxScroll, visibleItems, totalItems;
-    protected int trackTop, trackHeight, scrollbarX;
-    protected boolean draggingScrollbar = false;
+    int scroll;
+    int maxScroll;
+    int visibleItems;
+    private int totalItems;
+    private int trackTop;
+    private int trackHeight;
+    private int scrollbarX;
+    private boolean draggingScrollbar = false;
 
-    protected VWScreen(Component title) {
+    VWScreen(Component title) {
         super(title);
     }
 
     // panel and add close button
-    protected void initPanel() {
+    void initPanel() {
         this.panelWidth = Mth.floor(this.width * (1.0F - PADDING_RATIO * 2));
         this.panelHeight = Mth.floor(this.height * (1.0F - PADDING_RATIO * 2));
         this.leftPos = Mth.floor(this.width * PADDING_RATIO);
@@ -61,15 +69,15 @@ public abstract class VWScreen extends Screen {
         return List.of();
     }
 
-    protected int closeButtonX() {
+    int closeButtonX() {
         return this.leftPos + this.panelWidth - XY_SIZE - 3;
     }
 
-    protected void onCloseButton() {
+    private void onCloseButton() {
         this.onClose();
     }
 
-    protected void setupTrack(int top, int bottom, int visible, int total) {
+    void setupTrack(int top, int bottom, int visible, int total) {
         this.trackTop = top;
         this.trackHeight = bottom - top;
         this.scrollbarX = this.leftPos + this.panelWidth - PADDING - SCROLLBAR_W;
@@ -77,28 +85,28 @@ public abstract class VWScreen extends Screen {
         updateTotal(total);
     }
 
-    protected void updateTotal(int total) {
+    void updateTotal(int total) {
         this.totalItems = total;
         this.maxScroll = Math.max(0, total - this.visibleItems);
         this.scroll = Math.clamp(this.scroll, 0, this.maxScroll);
     }
 
-    protected int scrollStep() {
+    int scrollStep() {
         return 3;
     }
 
-    protected int backdropRgb() {
+    int backdropRgb() {
         return BACKDROP_RGB;
     }
 
-    protected void drawBackdrop(GuiGraphicsExtractor graphics) {
+    void drawBackdrop(GuiGraphicsExtractor graphics) {
         int shade = ARGB.color(0.4f, backdropRgb());
         int bg = ARGB.color(1.0f, backdropRgb());
         graphics.fill(0, 0, this.width, this.height, shade);
         graphics.fillGradient(0, 0, this.width, this.height, bg, shade);
     }
 
-    protected void drawScrollbar(GuiGraphicsExtractor graphics) {
+    void drawScrollbar(GuiGraphicsExtractor graphics) {
         if (this.maxScroll <= 0) return;
         graphics.fill(this.scrollbarX, this.trackTop, this.scrollbarX + SCROLLBAR_W, this.trackTop + this.trackHeight, COLOR_SCROLLBAR_TRACK);
         int ty = thumbY();

@@ -34,13 +34,13 @@ public class ConfigScreen extends Screen {
     List<Pair<String, String>> VERSION_NAMES = List.of(
             new Pair<>("1.2.2", "To Be Born Anew")
     );
-    final String OC_NOV = "—— Birth of the Verdant Wind ——";
+    private final String OC_NOV = "—— Birth of the Verdant Wind ——";
     
     private enum ListShown {
         CLIENT("Client"), SERVER("Server"), DEBUG("Debug"), INFO("Info");
         private final String label;
         ListShown(String label) { this.label = label; }
-        public String getLabel() {
+        String getLabel() {
             return label;
         }
     }
@@ -102,13 +102,13 @@ public class ConfigScreen extends Screen {
     public static Screen create(Screen parent) {
         return new ConfigScreen(parent);
     }
-    public ConfigScreen(Screen parent) {
+    private ConfigScreen(Screen parent) {
         super(Component.literal(TOTVW.MOD_NAME_LONG));
         buildEntries();
         this.parent = parent;
 
     }
-    public ConfigScreen() {
+    private ConfigScreen() {
         super(Component.literal(TOTVW.MOD_NAME_LONG));
         buildEntries();
         this.parent = null;
@@ -592,13 +592,13 @@ public class ConfigScreen extends Screen {
         return !Minecraft.getInstance().isMultiplayerServer() && Minecraft.getInstance().isLocalServer();
     }
 
-    protected static Component text(String s) {
+    private static Component text(String s) {
         return Component.literal(s);
     }
-    protected static int getCenter(int base, int src) {
+    static int getCenter(int base, int src) {
         return (base / 2) - src / 2;
     }
-    protected static int rescale(int value, double amount) {
+    static int rescale(int value, double amount) {
         return Mth.ceil(value * amount);
     }
 }

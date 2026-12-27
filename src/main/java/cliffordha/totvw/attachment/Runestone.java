@@ -2,8 +2,8 @@ package cliffordha.totvw.attachment;
 
 import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
+import cliffordha.totvw.util.ItemManager;
 import cliffordha.totvw.util.MessageSender;
-import cliffordha.totvw.util.StateGetter;
 import com.mojang.serialization.Codec;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
@@ -35,7 +35,7 @@ public enum Runestone {
     public String getName() {
         return name;
     }
-    public String getBuff() {
+    private String getBuff() {
         return buff;
     }
     public static String getNameByStack(ItemStack stack) {
@@ -56,10 +56,10 @@ public enum Runestone {
             return "Invalid Runestone";
         }
     }
-    public Item getRunestoneItem(Wolf wolf) {
-        return getStack(wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY)).getItem();
+    private Item getRunestoneItem(Wolf wolf) {
+        return getStack(wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY)).getItem();
     }
-    public static ItemStack getStack(Runestone type) {
+    private static ItemStack getStack(Runestone type) {
         ItemStack stack;
         final ItemStack DEFAULT = new ItemStack(VWItems.GENESIS_RUNESTONE_PLATE);
         final ItemStack GENESIS = new ItemStack(VWItems.GENESIS_RUNESTONE_PLATE);
@@ -79,58 +79,58 @@ public enum Runestone {
     }
 
     public static boolean hasGenesis(Wolf wolf) {
-        return hasRunestone(wolf, Runestone.GENESIS);
+        return hasRunestone(wolf, GENESIS);
     }
     public static boolean hasSoul(Wolf wolf) {
-        return hasRunestone(wolf, Runestone.SOUL);
+        return hasRunestone(wolf, SOUL);
     }
     public static boolean hasTether(Wolf wolf) {
-        return hasRunestone(wolf, Runestone.TETHER);
+        return hasRunestone(wolf, TETHER);
     }
     public static boolean hasHavoc(Wolf wolf) {
-        return hasRunestone(wolf, Runestone.HAVOC);
+        return hasRunestone(wolf, HAVOC);
     }
     public static boolean hasEfflorescence(Wolf wolf) {
-        return hasRunestone(wolf, Runestone.EFFLORESCENCE);
+        return hasRunestone(wolf, EFFLORESCENCE);
     }
 
     private static boolean hasRunestone(LivingEntity entity, Runestone type) {
-        return entity.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY) == type;
+        return entity.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY) == type;
     }
     public static Runestone getType(Wolf wolf) {
-        return wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY);
+        return wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
     }
     public static void dropRunestone(Wolf wolf) {
-        Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY);
-        if (type.equals(Runestone.EMPTY)) return;
-        wolf.drop(Runestone.getStack(type), false, Prediction.SERVER_ONLY);
+        Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
+        if (type.equals(EMPTY)) return;
+        wolf.drop(getStack(type), false, Prediction.SERVER_ONLY);
         wolf.removeAttached(WolfAttachment.RUNESTONE_TYPE);
     }
     public static void dropRunestone(Wolf wolf, Player receiver) {
-        Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY);
-        if (type.equals(Runestone.EMPTY)) return;
-        StateGetter.addToInventory(receiver, type.getRunestoneItem(wolf));
+        Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
+        if (type.equals(EMPTY)) return;
+        ItemManager.addToInventory(receiver, type.getRunestoneItem(wolf));
         wolf.removeAttached(WolfAttachment.RUNESTONE_TYPE);
     }
     public static boolean hasRunestone(LivingEntity entity) {
-        return !entity.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY).equals(Runestone.EMPTY);
+        return !entity.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY).equals(EMPTY);
     }
     public static InteractionResult updateRunestone(Wolf wolf, Player player, Runestone type, ItemStack stack) {
         String name = wolf.getPlainTextName();
-        Runestone current = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY);
+        Runestone current = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
 
-        if (current == Runestone.EMPTY) {
+        if (current == EMPTY) {
             wolf.setAttached(WolfAttachment.RUNESTONE_TYPE, type);
-            StateGetter.consumeItem(player, stack);
+            ItemManager.consumeItem(player, stack);
             MessageSender.sendToChat(player, true, type.getName() + ": " + type.getBuff() +" buff is now activated for " + name + ".");
             return InteractionResult.SUCCESS;
         } else if (current == type) {
             MessageSender.sendToChat(player, true, name + " already uses this runestone type.");
             return InteractionResult.FAIL;
         } else {
-            wolf.drop(Runestone.getStack(current), false, Prediction.SERVER_ONLY);
+            wolf.drop(getStack(current), false, Prediction.SERVER_ONLY);
             wolf.setAttached(WolfAttachment.RUNESTONE_TYPE, type);
-            StateGetter.consumeItem(player, stack);
+            ItemManager.consumeItem(player, stack);
             MessageSender.sendToChat(player, true, name + "'s Runestone buff has been changed to " + type.getBuff() + ".");
             return InteractionResult.SUCCESS;
         }

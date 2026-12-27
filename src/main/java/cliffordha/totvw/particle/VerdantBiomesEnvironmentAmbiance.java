@@ -8,7 +8,7 @@ import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
 public class VerdantBiomesEnvironmentAmbiance extends SingleQuadParticle {
-    protected VerdantBiomesEnvironmentAmbiance(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite) {
+    private VerdantBiomesEnvironmentAmbiance(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite) {
         super(level, x, y, z, xa, ya, za, sprite);
         this.friction = 0.96F;
         this.quadSize *= 0.75F;
@@ -46,7 +46,7 @@ public class VerdantBiomesEnvironmentAmbiance extends SingleQuadParticle {
     }
     
     public static class Provider implements ParticleProvider<SimpleParticleType> {
-        protected SpriteSet sprite;
+        SpriteSet sprite;
 
         public Provider(SpriteSet sprite) {
             this.sprite = sprite;

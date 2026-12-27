@@ -14,13 +14,9 @@ import static cliffordha.totvw.TOTVW.sendClassRegisterLog;
 
 public class VWParticles {
     public static final SimpleParticleType BENEDICTION_TRIGGER = registerParticle("benediction_trigger");
-
     public static final SimpleParticleType VERDANT_BIOMES_AMBIENCE = registerParticle("verdant_biomes_ambience");
-
     public static final SimpleParticleType VERIXIUM_POWDER_RAIN = registerParticle("verixium_powder_rain");
-
     public static final SimpleParticleType MIGHT_PARALYZE = registerParticle("might_paralyze");
-
     public static final SimpleParticleType EXT_SNOWFLAKE = registerParticle("ext_snowflake");
 
 

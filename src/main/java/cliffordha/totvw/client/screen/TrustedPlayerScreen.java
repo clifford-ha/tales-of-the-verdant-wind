@@ -28,7 +28,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 public class TrustedPlayerScreen extends Screen {
-    public record Entry(String name, UUID uuid) {}
+    record Entry(String name, UUID uuid) {}
 
     private static final int LIST_W = 450;
     private static final int ROW_H = 14;

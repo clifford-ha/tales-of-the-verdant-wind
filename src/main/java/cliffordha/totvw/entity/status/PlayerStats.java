@@ -3,6 +3,7 @@ package cliffordha.totvw.entity.status;
 import cliffordha.totvw.attachment.HavocData;
 import cliffordha.totvw.attachment.NameHolder;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.util.ItemManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -10,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-import static cliffordha.totvw.attachment.entity.PlayerAttachment.*;
+import static cliffordha.totvw.attachment.ArmorData.getEquipments;
 
 public record PlayerStats(
         String name,
@@ -74,19 +75,19 @@ public record PlayerStats(
         boolean hasItemInMainhand = mainhand != null;
         boolean hasOffhandItem = shield != null;
 
-        int helmetDurability = hasHelmet ? getDamageValue(helmet) : 0;
-        int chestplateDurability = hasChestplate ? getDamageValue(chestplate) : 0;
-        int leggingsDurability = hasLeggings ? getDamageValue(leggings) : 0;
-        int bootsDurability = hasBoots ? getDamageValue(boots) : 0;
-        int mainhandDurability = hasItemInMainhand ? getDamageValue(mainhand) : 0;
-        int offHandDurability = hasOffhandItem ? getDamageValue(shield) : 0;
+        int helmetDurability = hasHelmet ? ItemManager.getDamageValue(helmet) : 0;
+        int chestplateDurability = hasChestplate ? ItemManager.getDamageValue(chestplate) : 0;
+        int leggingsDurability = hasLeggings ? ItemManager.getDamageValue(leggings) : 0;
+        int bootsDurability = hasBoots ? ItemManager.getDamageValue(boots) : 0;
+        int mainhandDurability = hasItemInMainhand ? ItemManager.getDamageValue(mainhand) : 0;
+        int offHandDurability = hasOffhandItem ? ItemManager.getDamageValue(shield) : 0;
 
-        int maxHelmetDurability = hasHelmet ? getMaxDamageValue(helmet) : 0;
-        int maxChestplateDurability = hasChestplate ? getMaxDamageValue(chestplate) : 0;
-        int maxLeggingsDurability = hasLeggings ? getMaxDamageValue(leggings) : 0;
-        int maxBootsDurability = hasBoots ? getMaxDamageValue(boots) : 0;
-        int maxMainhandDurability = hasItemInMainhand ? getMaxDamageValue(mainhand) : 0;
-        int maxOffhandDurability = hasOffhandItem ? getMaxDamageValue(shield) : 0;
+        int maxHelmetDurability = hasHelmet ? ItemManager.getMaxDamageValue(helmet) : 0;
+        int maxChestplateDurability = hasChestplate ? ItemManager.getMaxDamageValue(chestplate) : 0;
+        int maxLeggingsDurability = hasLeggings ? ItemManager.getMaxDamageValue(leggings) : 0;
+        int maxBootsDurability = hasBoots ? ItemManager.getMaxDamageValue(boots) : 0;
+        int maxMainhandDurability = hasItemInMainhand ? ItemManager.getMaxDamageValue(mainhand) : 0;
+        int maxOffhandDurability = hasOffhandItem ? ItemManager.getMaxDamageValue(shield) : 0;
 
         return new PlayerStats(
                 player.getPlainTextName(),

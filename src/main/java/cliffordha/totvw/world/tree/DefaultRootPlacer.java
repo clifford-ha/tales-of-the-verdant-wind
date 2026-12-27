@@ -20,7 +20,7 @@ import java.util.Optional;
 import java.util.function.BiConsumer;
 
 public class DefaultRootPlacer extends RootPlacer {
-    public DefaultRootPlacer(IntProvider trunkOffsetY, Holder<BlockStateProvider> rootProvider, Optional<AboveRootPlacement> aboveRootPlacement) {
+    private DefaultRootPlacer(IntProvider trunkOffsetY, Holder<BlockStateProvider> rootProvider, Optional<AboveRootPlacement> aboveRootPlacement) {
         super(trunkOffsetY, rootProvider, aboveRootPlacement);
     }
     public static final MapCodec<RootPlacer> CODEC = RecordCodecBuilder.mapCodec( instance ->

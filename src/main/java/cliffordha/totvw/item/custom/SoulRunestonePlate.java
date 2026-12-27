@@ -132,7 +132,7 @@ public class SoulRunestonePlate extends Item {
             }
         }
     }
-    public static boolean loadWolf(ServerLevel level, Player player, CompoundTag wolfTag) {
+    private static boolean loadWolf(ServerLevel level, Player player, CompoundTag wolfTag) {
         if (wolfTag.isEmpty()) return false;
         ListTag setPosition = SoulRunestonePlate.getPosition(player);
         wolfTag.put("Pos", setPosition);

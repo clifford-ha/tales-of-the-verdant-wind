@@ -5,19 +5,13 @@
       "conditions": {
         "items": [
           {
-            "items": "tales-of-the-verdant-wind:verixium_chunk"
-          },
-          {
-            "items": "tales-of-the-verdant-wind:verixium_sediment"
-          },
-          {
-            "items": "tales-of-the-verdant-wind:condensed_verixium"
-          },
-          {
-            "items": "tales-of-the-verdant-wind:verixium_shard"
-          },
-          {
-            "items": "tales-of-the-verdant-wind:verixium_powder"
+            "items": [
+              "tales-of-the-verdant-wind:verixium_chunk",
+              "tales-of-the-verdant-wind:verixium_sediment",
+              "tales-of-the-verdant-wind:condensed_verixium",
+              "tales-of-the-verdant-wind:verixium_shard",
+              "tales-of-the-verdant-wind:verixium_powder"
+            ]
           }
         ]
       },

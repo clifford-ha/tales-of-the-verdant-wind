@@ -25,6 +25,7 @@ import net.minecraft.world.level.biome.Biome;
 import java.util.function.Predicate;
 
 import static cliffordha.totvw.util.EffectManager.addOrStackEffect;
+import static cliffordha.totvw.util.ItemManager.consumeItem;
 import static cliffordha.totvw.util.StateGetter.*;
 import static cliffordha.totvw.util.MessageSender.sendToChat;
 import static cliffordha.totvw.util.SoundPlayer.*;
@@ -34,7 +35,7 @@ public class VWItemBlessings {
     private static final int TICK_MINUTES = TICK_SECONDS * 60;
     private static int setDuration(int min, int sec) {return ((TICK_MINUTES * min) + (TICK_SECONDS * sec));}
 
-    static CooldownManager COOLDOWN = CooldownManager.INSTANCE;
+    private static CooldownManager COOLDOWN = CooldownManager.INSTANCE;
 
     private static boolean isItem(Player player, TagKey<Item> tag) {
         ItemStack mainHandItem = player.getItemBySlot(EquipmentSlot.MAINHAND);

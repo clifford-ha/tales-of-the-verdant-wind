@@ -232,7 +232,7 @@ public class ArcticWindsEffect {
     public static void setAffliction(LivingEntity entity, int amount) {
         setStack(entity, VWAttachment.ARCTIC_AFFLICTION, amount, 24);
     }
-    public static void setFlashFreeze(Wolf wolf, int amount) {
+    private static void setFlashFreeze(Wolf wolf, int amount) {
         setStack(wolf, WolfAttachment.FLASH_FREEZE_STACK, amount, 50);
     }
     private static void setStack(LivingEntity entity, AttachmentType<Integer> type, int amount, int limit) {
@@ -245,7 +245,7 @@ public class ArcticWindsEffect {
             entity.removeAttached(type);
         }
     }
-    public static int flashFreezeStack(Wolf wolf) {
+    private static int flashFreezeStack(Wolf wolf) {
         return wolf.getAttachedOrElse(WolfAttachment.FLASH_FREEZE_STACK, 0);
     }
     public static int afflictionStack(LivingEntity entity) {

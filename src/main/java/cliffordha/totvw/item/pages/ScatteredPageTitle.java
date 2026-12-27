@@ -50,7 +50,7 @@ public enum ScatteredPageTitle {
         this.title = title;
     }
 
-    public int getId() { return id; }
+    private int getId() { return id; }
     public String getTitle() { return title; }
 
     private static final Map<Integer, ScatteredPageTitle> BY_ID =

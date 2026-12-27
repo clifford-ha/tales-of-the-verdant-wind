@@ -108,7 +108,7 @@ public class VWOverworldBiomes {
     }
 
 
-    public static void addVerdantDefaults(BiomeGenerationSettings.Builder biome) {
+    private static void addVerdantDefaults(BiomeGenerationSettings.Builder biome) {
         biome.addCarver(Carvers.CAVE);
         biome.addCarver(Carvers.CAVE_EXTRA_UNDERGROUND);
         biome.addCarver(Carvers.CANYON);

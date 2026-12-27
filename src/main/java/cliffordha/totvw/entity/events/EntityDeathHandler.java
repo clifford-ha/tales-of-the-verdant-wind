@@ -14,6 +14,7 @@ import cliffordha.totvw.registry.VWEnchantments;
 import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.tag.VWBiomeTags;
 import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.ItemManager;
 import cliffordha.totvw.util.MessageSender;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +40,9 @@ public class EntityDeathHandler {
         if (attacker != null) {
             switch (attacker) {
                 case Wolf wolf -> {
-                    if (Runestone.hasTether(wolf)) TetherManager.reapplyLinkStatus(wolf, entity);
+                    if (Runestone.hasTether(wolf) && VWEnchantments.getBenediction(wolf)) {
+                        TetherManager.processLinkStatus(wolf, entity, level);
+                    }
                 }
                 case Player player -> {
                     if (entity instanceof Player victim) {
@@ -56,7 +59,7 @@ public class EntityDeathHandler {
 
                         }
                         if (level.getRandom().nextDouble() < chance) {
-                            addToInventory(player, VWItems.TETHER_RUNESTONE_PLATE);
+                            ItemManager.addToInventory(player, VWItems.TETHER_RUNESTONE_PLATE);
                         }
                     }
                     if (entity.is(EntityTypes.WOLF) || entity.is(EntityTypes.VILLAGER) || entity.is(EntityTypes.WANDERING_TRADER)) {
@@ -74,7 +77,7 @@ public class EntityDeathHandler {
             int acquisition = wardenSlayer.getAttachedOrElse(PlayerAttachment.GENESIS_RUNESTONE_ACQUISITION_COUNT, 0);
             boolean shouldGrant = VWEnchantments.getBenediction(wardenSlayer) && acquisition < 2;
             if (shouldGrant) {
-                addToInventory(wardenSlayer, VWItems.GENESIS_RUNESTONE_PLATE);
+                ItemManager.addToInventory(wardenSlayer, VWItems.GENESIS_RUNESTONE_PLATE);
                 wardenSlayer.setAttached(PlayerAttachment.GENESIS_RUNESTONE_ACQUISITION_COUNT, acquisition + 1);
 
                 EffectManager.sendParticles(ParticleTypes.EXPLOSION_EMITTER, level, wardenSlayer.blockPosition(), 12, 3);

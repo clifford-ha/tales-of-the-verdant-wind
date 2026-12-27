@@ -41,7 +41,7 @@ public class GlobalEntityEvents {
         TOTVW.sendClassRegisterLog("Entity Events & Behaviors");
     }
 
-    static void registerGlobalEvents() {
+    private static void registerGlobalEvents() {
         ServerLifecycleEvents.SERVER_STARTED.register(GlobalEntityEvents::onServerStarted);
         ServerLevelEvents.UNLOAD.register(GlobalEntityEvents::onLevelUnload);
 
@@ -60,15 +60,15 @@ public class GlobalEntityEvents {
         ServerPlayerEvents.AFTER_RESPAWN.register(GlobalEntityEvents::afterRespawnEvent);
     }
 
-    static void onLevelUnload(MinecraftServer server, ServerLevel level) {
+    private static void onLevelUnload(MinecraftServer server, ServerLevel level) {
         WitheringEffect.unloadPreviouslySummoned(level);
     }
-    static void onServerStarted(MinecraftServer server) {
+    private static void onServerStarted(MinecraftServer server) {
         for (ServerLevel level : server.getAllLevels()) {
             WitheringEffect.unloadPreviouslySummoned(level);
         }
     }
-    static void onEquipmentChanged(LivingEntity entity, EquipmentSlot equipmentSlot, ItemStack previous, ItemStack current) {
+    private static void onEquipmentChanged(LivingEntity entity, EquipmentSlot equipmentSlot, ItemStack previous, ItemStack current) {
         if (entity instanceof Wolf wolf) {
             VWNetworking.syncWolfArmor(wolf);
 
@@ -76,12 +76,12 @@ public class GlobalEntityEvents {
             VWNetworking.syncPlayerArmor(player);
         }
     }
-    static void afterRespawnEvent(ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive) {
+    private static void afterRespawnEvent(ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive) {
         if (alive) {
             WolfBenedictionHelper.loadWolfFilesIfPresent(newPlayer, newPlayer.level());
         }
     }
-    static void onMobEffectsRemoved(MobEffectInstance instance, LivingEntity entity, EffectEventContext ctx) {
+    private static void onMobEffectsRemoved(MobEffectInstance instance, LivingEntity entity, EffectEventContext ctx) {
         MobEffect value = instance.getEffect().value();
         switch (entity) {
             case Player player -> {

@@ -86,7 +86,7 @@ public class BloodlustEffect extends MobEffect {
         return true;
     }
 
-    static void getDamage(LivingEntity entity, ServerLevel serverLevel, int amplifier) {
+    private static void getDamage(LivingEntity entity, ServerLevel serverLevel, int amplifier) {
         if (entity.getHealth() > 4.0f) {
             boolean HAS_STRONG_ENCHANTMENT = entityEnchantmentLVL(entity, Enchantments.PROTECTION) > 3;
 
@@ -112,7 +112,7 @@ public class BloodlustEffect extends MobEffect {
             entity.removeEffect(VWEffects.BLOODLUST);
         }
     }
-    static void checkWolf(Wolf wolf, ServerLevel level, float damage) {
+    private static void checkWolf(Wolf wolf, ServerLevel level, float damage) {
         Runestone runestone = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY);
         boolean DMG_CHANCE = level.getRandom().nextFloat() < 0.60f;
         if (runestone == Runestone.HAVOC && wolf.getTarget() != null && wolf.getTarget() instanceof LivingEntity target) {
@@ -126,22 +126,22 @@ public class BloodlustEffect extends MobEffect {
             applyFinalDamage(wolf, level, damage);
         }
     }
-    static void checkPlayer(Player player, ServerLevel level, float damage) {
+    private static void checkPlayer(Player player, ServerLevel level, float damage) {
         boolean DMG_CHANCE = level.getRandom().nextFloat() < 0.60f;
         boolean ACTIVE_BENEDICTION = entityEnchantmentLVL(player, EquipmentSlot.CHEST, BENEDICTION_OF_THE_VERDANT_MOUNTAINS) > 0;
         if (ACTIVE_BENEDICTION && DMG_CHANCE) return;
         applyFinalDamage(player, level, damage);
     }
-    static void applyFinalDamage(LivingEntity entity, ServerLevel level, float damage) {
+    private static void applyFinalDamage(LivingEntity entity, ServerLevel level, float damage) {
         entity.hurtServer(level, VWDamageTypes.bloodlust(level), damage);
     }
-    static void convertEffect(LivingEntity entity, int amp) {
+    private static void convertEffect(LivingEntity entity, int amp) {
         if (!entity.hasEffect(MobEffects.WEAKNESS)) {
             entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 240 * (1 + amp), amp));
         }
         entity.removeEffect(VWEffects.BLOODLUST);
     }
-    static void removeModifiers(LivingEntity entity) {
+    private static void removeModifiers(LivingEntity entity) {
         removeAllModifiers(entity, ID,
                 List.of(
                         Attributes.ATTACK_DAMAGE,

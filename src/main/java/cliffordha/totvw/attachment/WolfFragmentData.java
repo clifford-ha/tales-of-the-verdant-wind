@@ -48,7 +48,7 @@ public record WolfFragmentData(int lifespan, int extension, int hits) {
         WolfFragmentData data = get(wolf);
         wolf.setAttached(WolfAttachment.FRAGMENT_DATA, new WolfFragmentData(data.lifespan(), data.extension(), data.hits() - 1));
     }
-    public static WolfFragmentData get(Wolf wolf) {
+    private static WolfFragmentData get(Wolf wolf) {
         return wolf.getAttachedOrElse(WolfAttachment.FRAGMENT_DATA, EMPTY);
     }
 }

@@ -8,9 +8,7 @@ import cliffordha.totvw.attachment.Runestone;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWItemTags;
-import cliffordha.totvw.util.AdvancementManager;
-import cliffordha.totvw.util.CooldownManager;
-import cliffordha.totvw.util.EffectManager;
+import cliffordha.totvw.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,20 +41,20 @@ public class WolfInteractions {
         }
     }
     
-    static InteractionResult wildInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
-        int atrocityCount = PlayerAttachment.getWolfAtrocityCount(player);
+    private static InteractionResult wildInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
+        int atrocityCount = AtrocityManager.getWolfAtrocityCount(player);
         if (stack.is(Items.BONE) && !wolf.isAngry() && atrocityCount > 20) {
             sendToChat(player, VWColors.DEFAULT_MUTED, false, "Something is preventing you from taming this wolf. Try again later.\nWolf atrocity count: " + atrocityCount);
             return InteractionResult.FAIL;
             
         } else if (stack.is(VWItemTags.WOLF_ARMOR_ENCHANTABLE) && !wolf.isWearingBodyArmor()) {
             wolf.equipItemIfPossible(level, stack);
-            consumeItem(player, stack);
+            ItemManager.consumeItem(player, stack);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
-    static InteractionResult tamedInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
+    private static InteractionResult tamedInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
         String name = wolf.getPlainTextName();
         
         if (stack.is(ItemTags.BEDS) && player instanceof ServerPlayer serverPlayer) {
@@ -149,7 +147,7 @@ public class WolfInteractions {
                 level.playSound(null, wolf.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.NEUTRAL);
                 EffectManager.sendParticles(VWParticles.BENEDICTION_TRIGGER, level, wolf.blockPosition(), 12, 0.5);
                 sendToChat(player, VWColors.VERDANT_WIND, true, wolf.getPlainTextName() + " Benediction stack " + wolf.getAttachedOrElse(WolfAttachment.BENEDICTION, 0));
-                consumeItem(player, stack);
+                ItemManager.consumeItem(player, stack);
                 return InteractionResult.SUCCESS;
             } else {
                 sendToChat(player, true, name + " already reached Benediction Stack limit!");

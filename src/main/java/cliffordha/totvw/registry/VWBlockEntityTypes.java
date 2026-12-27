@@ -33,7 +33,7 @@ public class VWBlockEntityTypes {
             new BlockEntityType<>(StorageBlockEntity::new,
                     Set.of(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX)));
 
-    public static <T extends BlockEntityType<?>> T create(String name, T blockEntityType) {
+    private static <T extends BlockEntityType<?>> T create(String name, T blockEntityType) {
         BLOCK_ENTITY_TYPES.add(new Pair<>(TOTVW.registerID(name), blockEntityType));
         return blockEntityType;
     }

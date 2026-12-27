@@ -12,7 +12,7 @@ import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
 public class VerixiumPowderRainParticle extends SingleQuadParticle {
-    protected VerixiumPowderRainParticle(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite) {
+    private VerixiumPowderRainParticle(ClientLevel level, double x, double y, double z, double xa, double ya, double za, TextureAtlasSprite sprite) {
         super(level, x, y, z, xa, ya, za, sprite);
         this.setLifetime(60);
         this.friction = 0.96F;
@@ -55,7 +55,7 @@ public class VerixiumPowderRainParticle extends SingleQuadParticle {
     }
     
     public static class Provider implements ParticleProvider<SimpleParticleType> {
-        protected SpriteSet sprite;
+        SpriteSet sprite;
 
         public Provider(SpriteSet sprite) {
             this.sprite = sprite;

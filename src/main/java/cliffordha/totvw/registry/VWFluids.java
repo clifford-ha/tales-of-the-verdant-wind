@@ -7,9 +7,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.material.FlowingFluid;
 
 public class VWFluids {
-    public static final FlowingFluid VERIXIUM_FLUID = initialize("verixium_fluid", new VerixiumFluid());
+    public static final FlowingFluid VERIXIUM_FLUID = create("verixium_fluid", new VerixiumFluid());
 
-    private static FlowingFluid initialize(String name, FlowingFluid fluid) {
+    private static FlowingFluid create(String name, FlowingFluid fluid) {
         return Registry.register(BuiltInRegistries.FLUID, TOTVW.registerID(name), fluid);
     }
 

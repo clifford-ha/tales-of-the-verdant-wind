@@ -65,8 +65,8 @@ public class VWAdvancements extends FabricAdvancementProvider {
         AdvancementHolder root = createAdvancementHolder(
                 new BaseInfo(TALES_OF_THE_VERDANT_WIND, "Explore the verdant place\nwith your companions"),
                 new DisplayInfo(null, VWItems.VERIXIUM_PICKAXE, TOTVW.registerID("block/verdant_moss_block"), VWColors.VERDANT_WIND),
-                new Info(AdvancementType.TASK, true, false, false),
-                () -> hasItems(itemPredicate(items, VWItemTags.VERDANT_ITEMS)),
+                new Info(AdvancementType.TASK, true, true, false),
+                null,
                 consumer
         );
 
@@ -74,7 +74,14 @@ public class VWAdvancements extends FabricAdvancementProvider {
                 new BaseInfo(WEIGHTLESS_MINERALS, "Obtain a Verixium Chunk"),
                 new DisplayInfo(root, VWItems.VERIXIUM_CHUNK, null, VWColors.VERDANT_WIND),
                 new Info(AdvancementType.TASK, true, false, false),
-                () -> hasItems(VWItems.VERIXIUM_CHUNK, VWItems.VERIXIUM_SEDIMENT, VWItems.CONDENSED_VERIXIUM, VWItems.VERIXIUM_SHARD, VWItems.VERIXIUM_POWDER),
+                () -> hasItems(itemPredicate(
+                        items,
+                        VWItems.VERIXIUM_CHUNK,
+                        VWItems.VERIXIUM_SEDIMENT,
+                        VWItems.CONDENSED_VERIXIUM,
+                        VWItems.VERIXIUM_SHARD,
+                        VWItems.VERIXIUM_POWDER)
+                ),
                 consumer
         );
 
@@ -185,7 +192,7 @@ public class VWAdvancements extends FabricAdvancementProvider {
     record DisplayInfo(AdvancementHolder parent, ItemLike icon, Identifier bg, int color) {}
     record Info(AdvancementType type, boolean showToast, boolean announceToChat, boolean hidden) {}
 
-    static AdvancementHolder createAdvancementHolder(BaseInfo detailForm, DisplayInfo displayForm, Info form, Supplier<Criterion<?>> criterion, Consumer<AdvancementHolder> consumer) {
+    private static AdvancementHolder createAdvancementHolder(BaseInfo detailForm, DisplayInfo displayForm, Info form, Supplier<Criterion<?>> criterion, Consumer<AdvancementHolder> consumer) {
         Component name = displayForm.color() == -1 ? title(detailForm.name()) : title(detailForm.name(), displayForm.color());
         Advancement.Builder builder = Advancement.Builder.advancement();
         if (displayForm.parent() != null) {
@@ -215,7 +222,7 @@ public class VWAdvancements extends FabricAdvancementProvider {
     public static Identifier getConstructedID(String value) {
         return getIdentifier(sanitizeID(value));
     }
-    static String sanitizeID(String value) {
+    private static String sanitizeID(String value) {
         String id = value.toLowerCase().replace(" ", "_");
         for (char c : id.toCharArray()) {
             if (!Character.isLetter(c) && c != '_') {
@@ -225,10 +232,10 @@ public class VWAdvancements extends FabricAdvancementProvider {
         return id.replace(" ", "");
     }
 
-    static Criterion<PlayerInteractTrigger.TriggerInstance> useItemOnWolf(HolderLookup.Provider registry, Item item) {
+    private static Criterion<PlayerInteractTrigger.TriggerInstance> useItemOnWolf(HolderLookup.Provider registry, Item item) {
         return useItemOn(registry, EntityTypes.WOLF, item);
     }
-    static Criterion<PlayerInteractTrigger.TriggerInstance> useItemOn(HolderLookup.Provider registry, EntityType<?> entityType, Item item) {
+    private static Criterion<PlayerInteractTrigger.TriggerInstance> useItemOn(HolderLookup.Provider registry, EntityType<?> entityType, Item item) {
         return PlayerInteractTrigger.TriggerInstance.itemUsedOnEntity(
                 itemPredicate(registry.lookupOrThrow(Registries.ITEM), item),
                 Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(registry.lookupOrThrow(Registries.ENTITY_TYPE), entityType)))
@@ -242,26 +249,29 @@ public class VWAdvancements extends FabricAdvancementProvider {
         return hasItems(items);
     }
     
-    static ItemPredicate.Builder itemPredicate(HolderLookup.RegistryLookup<Item> registry, Item item) {
+    private static ItemPredicate.Builder itemPredicate(HolderLookup.RegistryLookup<Item> registry, Item item) {
         return ItemPredicate.Builder.item().of(registry, item);
     }
-    static ItemPredicate.Builder itemPredicate(HolderLookup.RegistryLookup<Item> registry, Block block) {
+    private static ItemPredicate.Builder itemPredicate(HolderLookup.RegistryLookup<Item> registry, Block block) {
         return ItemPredicate.Builder.item().of(registry, block);
     }
-    static ItemPredicate.Builder itemPredicate(HolderLookup.RegistryLookup<Item> registry, TagKey<Item> tag) {
+    private static ItemPredicate.Builder itemPredicate(HolderLookup.RegistryLookup<Item> registry, TagKey<Item> tag) {
         return ItemPredicate.Builder.item().of(registry, tag);
     }
+    private static ItemPredicate.Builder itemPredicate(HolderLookup.RegistryLookup<Item> registry, ItemLike... items) {
+        return ItemPredicate.Builder.item().of(registry, items);
+    }
 
-    static Component title(String text) {
+    private static Component title(String text) {
         return Component.literal(text);
     }
-    static Component title(String text, int color) {
+    private static Component title(String text, int color) {
         return Component.literal(text).withColor(color);
     }
-    static Component description(String text) {
+    private static Component description(String text) {
         return Component.literal(text).withColor(VWColors.VERDANT_WIND_MUTED);
     }
-    static Identifier getIdentifier(String id) {
+    private static Identifier getIdentifier(String id) {
         return TOTVW.registerID("story/" + id);
     }
 }

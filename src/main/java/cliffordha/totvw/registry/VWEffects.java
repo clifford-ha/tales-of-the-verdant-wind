@@ -18,25 +18,14 @@ import java.util.List;
 import static cliffordha.totvw.TOTVW.sendClassRegisterLog;
 
 public class VWEffects {
-    public static final Holder<MobEffect> AMPLIFIED_MIGHT = registerMobEffect("amplified_might",
-            new AmplifiedMightEffect());
+    public static final Holder<MobEffect> AMPLIFIED_MIGHT = create("amplified_might", new AmplifiedMightEffect());
+    public static final Holder<MobEffect> BLESSING_OF_THE_VERDANT_WIND = create("blessing_of_the_verdant_wind", new BlessingOfTheVerdantWindEffect());
+    public static final Holder<MobEffect> BLOODLUST = create("bloodlust", new BloodlustEffect());
+    public static final Holder<MobEffect> PARALYZE = create("paralyze", new ParalyzeEffect());
+    public static final Holder<MobEffect> WIND_VEIL = create("wind_veil", new WindVeilEffect());
+    public static final Holder<MobEffect> HAVOC = create("havoc", new HavocEffect());
 
-    public static final Holder<MobEffect> BLESSING_OF_THE_VERDANT_WIND = registerMobEffect("blessing_of_the_verdant_wind",
-            new BlessingOfTheVerdantWindEffect());
-
-    public static final Holder<MobEffect> BLOODLUST = registerMobEffect("bloodlust",
-            new BloodlustEffect());
-
-    public static final Holder<MobEffect> PARALYZE = registerMobEffect("paralyze",
-            new ParalyzeEffect());
-
-    public static final Holder<MobEffect> WIND_VEIL = registerMobEffect("wind_veil",
-            new WindVeilEffect());
-
-    public static final Holder<MobEffect> HAVOC = registerMobEffect("havoc",
-            new HavocEffect());
-
-    private static Holder<MobEffect> registerMobEffect(String name, MobEffect effect) {
+    private static Holder<MobEffect> create(String name, MobEffect effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT,
                 TOTVW.registerID(name), effect);
     }

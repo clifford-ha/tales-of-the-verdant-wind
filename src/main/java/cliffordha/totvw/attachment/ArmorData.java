@@ -1,19 +1,27 @@
 package cliffordha.totvw.attachment;
 
 import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.registry.VWItems;
+import cliffordha.totvw.util.ItemManager;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public record ArmorData(
         Component component,
@@ -54,6 +62,9 @@ public record ArmorData(
         return this.totalATK - this.baseATK;
     }
     public static ArmorData of(Player player) {
+        return player.getAttachedOrElse(PlayerAttachment.ARMOR_DATA, NONE);
+    }
+    public static ArmorData create(Player player) {
         ItemStack stack = player.getMainHandItem();
         AttributeMap map = player.getAttributes();
         return new ArmorData(
@@ -64,7 +75,7 @@ public record ArmorData(
                 map.getBaseValue(Attributes.ATTACK_DAMAGE), map.getValue(Attributes.ATTACK_DAMAGE)
                 );
     }
-    public static ArmorData of(Wolf wolf) {
+    public static ArmorData create(Wolf wolf) {
         ItemStack armor = wolf.getBodyArmorItem();
         AttributeMap map = wolf.getAttributes();
         return new ArmorData(
@@ -73,6 +84,51 @@ public record ArmorData(
                 EquipmentSlot.BODY,
                 map.getBaseValue(Attributes.ATTACK_DAMAGE),
                 map.getValue(Attributes.ATTACK_DAMAGE));
+    }
+
+    public static @Nullable ItemStack getEquipments(Player player, EquipmentSlot slot) {
+        List<ArmorData> armors = player.getAttachedOrElse(PlayerAttachment.EQUIPMENTS, new ArrayList<>());
+        if (armors.isEmpty()) return null;
+        for (ArmorData data : armors) {
+            if (data.slot().equals(slot) && !data.getItemStack().is(VWItems.EMPTY)) {
+                return data.getItemStack();
+            }
+        }
+        return null;
+    }
+    public static void updateArmorList(Player player) {
+        List<ArmorData> armors = new ArrayList<>();
+        AttributeMap map = player.getAttributes();
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack stack = player.hasItemInSlot(slot) ? player.getItemBySlot(slot) : null;
+            if (stack != null) {
+                armors.add(new ArmorData(
+                        stack.getDisplayName(),
+                        BuiltInRegistries.ITEM.getKey(stack.getItem()),
+                        stack.getMaxDamage(), stack.getDamageValue(), slot,
+                        map.getBaseValue(Attributes.ATTACK_DAMAGE), map.getValue(Attributes.ATTACK_DAMAGE)
+                ));
+            }
+        }
+        player.setAttached(PlayerAttachment.EQUIPMENTS, armors);
+    }
+    public static List<ArmorData> getArmorList(Player player) {
+        List<ArmorData> armors = new ArrayList<>();
+        AttributeMap map = player.getAttributes();
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            ItemStack stack = player.getItemBySlot(slot);
+            if (ItemManager.getMaxDamageValue(stack) > 0) {
+                armors.add(new ArmorData(
+                        stack.getItemName(), ArmorData.getID(stack),
+                        stack.getMaxDamage(), stack.getDamageValue(), slot,
+                        map.getBaseValue(Attributes.ATTACK_DAMAGE), map.getValue(Attributes.ATTACK_DAMAGE)
+                ));
+            }
+        }
+        List<EquipmentSlot> slotOrder = List.of(EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND,
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
+        armors.sort(Comparator.comparing(ArmorData::slot, Comparator.comparing(slotOrder::indexOf)));
+        return armors;
     }
 
     public ItemStack getItemStack() {

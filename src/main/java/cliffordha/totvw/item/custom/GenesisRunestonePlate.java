@@ -67,7 +67,7 @@ public class GenesisRunestonePlate extends Item {
         return super.use(level, player, hand);
     }
 
-    public TeleportTransition getPortalDestination(Entity entity) {
+    private TeleportTransition getPortalDestination(Entity entity) {
         if (!(entity instanceof ServerPlayer player)) return null;
         ServerLevel currentLevel = player.level();
 

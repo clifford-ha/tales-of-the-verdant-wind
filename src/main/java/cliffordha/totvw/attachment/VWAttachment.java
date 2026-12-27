@@ -9,38 +9,35 @@ import net.minecraft.world.effect.MobEffectInstance;
 import java.util.Collection;
 import java.util.List;
 
-import static cliffordha.totvw.attachment.AttachmentUtil.*;
-
 public class VWAttachment {
-    public static final AttachmentType<Boolean> HAS_VERDANT_OMEN = registerBool("has_verdant_omen");
+    private static final AttachmentUtil registry = new AttachmentUtil();
+    public static final AttachmentType<Boolean> HAS_VERDANT_OMEN = registry.registerBool("has_verdant_omen");
 
-    public static final AttachmentType<Integer> PRESSURE_DIFFERENCE = registerInt("pressure_difference");
-    public static final AttachmentType<Boolean> HAS_IMPLODED = registerBool("has_imploded");
+    public static final AttachmentType<Integer> PRESSURE_DIFFERENCE = registry.registerInt("pressure_difference");
+    public static final AttachmentType<Boolean> HAS_IMPLODED = registry.registerBool("has_imploded");
 
-    public static final AttachmentType<Integer> VERDANT_BLOOM_STACK = registerInt("verdant_bloom_stack");
-    public static final AttachmentType<Integer> SCORCHING_HEAT = registerInt("scorching_heat");
+    public static final AttachmentType<Integer> VERDANT_BLOOM_STACK = registry.registerInt("verdant_bloom_stack");
+    public static final AttachmentType<Integer> SCORCHING_HEAT = registry.registerInt("scorching_heat");
 
-    public static final AttachmentType<BlockPos> LAST_OVERWORLD_POS = registerBlockPos("last_overworld_pos", true);
-    public static final AttachmentType<BlockPos> LAST_NOLAYAN_POS = registerBlockPos("last_nolayan_pos", true);
-    public static final AttachmentType<Boolean> HAS_ENTERED_NOLAYAN = registerBool("has_entered_nolayan", true);
+    public static final AttachmentType<BlockPos> LAST_OVERWORLD_POS = registry.registerBlockPos("last_overworld_pos", true);
+    public static final AttachmentType<BlockPos> LAST_NOLAYAN_POS = registry.registerBlockPos("last_nolayan_pos", true);
+    public static final AttachmentType<Boolean> HAS_ENTERED_NOLAYAN = registry.registerBool("has_entered_nolayan", true);
 
-    public static final AttachmentType<Integer> ARCTIC_AFFLICTION = registerInt("arctic_affliction");
-    public static final AttachmentType<Integer> FROST_BOUND_TIMER = registerInt("frost_bound_timer");
-    public static final AttachmentType<BlockPos> FROST_BOUND_POS = registerBlockPos("frost_bound_pos");
+    public static final AttachmentType<Integer> ARCTIC_AFFLICTION = registry.registerInt("arctic_affliction");
+    public static final AttachmentType<Integer> FROST_BOUND_TIMER = registry.registerInt("frost_bound_timer");
+    public static final AttachmentType<BlockPos> FROST_BOUND_POS = registry.registerBlockPos("frost_bound_pos");
 
-    public static final AttachmentType<Collection<MobEffectInstance>> MOB_EFFECTS = registerEffectsCollection("mob_effects");
-    public static final AttachmentType<HavocData> HAVOC_DATA = registerHavocData("havoc_data");
-    public static final AttachmentType<Integer> LIFT_DURATION = registerUnsyncedInt("list_duration");
+    public static final AttachmentType<Collection<MobEffectInstance>> MOB_EFFECTS = registry.registerEffectsCollection("mob_effects");
+    public static final AttachmentType<HavocData> HAVOC_DATA = registry.registerHavocData("havoc_data");
+    public static final AttachmentType<Integer> LIFT_DURATION = registry.registerUnsyncedInt("list_duration");
 
-    public static final AttachmentType<WakingFog> WAKING_FOG = registerWakingFog("waking_fog");
+    public static final AttachmentType<WakingFog> WAKING_FOG = registry.registerWakingFog("waking_fog");
 
 
 
     public static final List<AttachmentType<?>> WOLF_ATTACHMENTS = List.of(
             WolfAttachment.IS_VERDANT_TYPE,
             WolfAttachment.IS_VILLAGE_GUARD,
-            WolfAttachment.TIMER_AIR_SUPPLY,
-            WolfAttachment.NOTIFY_AIR_SUPPLY,
             WolfAttachment.CD_BLESSING_OF_THE_VERDANT_WIND,
             WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE,
             WolfAttachment.CD_MIGHT_SKILL_RUPTURE,

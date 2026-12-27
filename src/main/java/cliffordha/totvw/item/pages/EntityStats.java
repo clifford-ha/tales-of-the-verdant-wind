@@ -269,7 +269,7 @@ public class EntityStats {
         if (stat.receivedFeaturesHandbook()) receivedHandbooks.add("Features");
         if (stat.receivedEffectsHandbook()) receivedHandbooks.add("Effects");
 
-        ArmorData data = PlayerAttachment.getArmorData(player);
+        ArmorData data = ArmorData.of(player);
 
         return addPage(
                 fText(BOLD, "## MAIN STATS") + nextLine
@@ -335,7 +335,7 @@ public class EntityStats {
         return constructed;
     }
     private static List<String> showAllArmors(Player player) {
-        List<ArmorData> armors = PlayerAttachment.getArmorList(player);
+        List<ArmorData> armors = ArmorData.getArmorList(player);
         if (armors.isEmpty()) return List.of("N/A");
         List<String> constructed = new ArrayList<>();
 

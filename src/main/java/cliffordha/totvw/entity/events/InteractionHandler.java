@@ -76,7 +76,7 @@ public class InteractionHandler {
         }
     }
 
-    static InteractionResult processTrust(Player player, Player other, ItemStack stack, InteractionHand hand) {
+    private static InteractionResult processTrust(Player player, Player other, ItemStack stack, InteractionHand hand) {
         if (other.getAttachedOrElse(PlayerAttachment.BLOCK_ALLIANCE_REQUEST, false)) return InteractionResult.PASS;
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (player == other) return InteractionResult.PASS;

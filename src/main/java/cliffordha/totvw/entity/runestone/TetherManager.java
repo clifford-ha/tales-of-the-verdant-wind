@@ -1,6 +1,5 @@
 package cliffordha.totvw.entity.runestone;
 
-import cliffordha.totvw.attachment.Runestone;
 import cliffordha.totvw.attachment.TetherData;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.datagen.VWDamageTypes;
@@ -22,13 +21,6 @@ import static cliffordha.totvw.util.StateGetter.isEqualEntityID;
 import static cliffordha.totvw.util.StateGetter.scanArea;
 
 public class TetherManager {
-    public static void reapplyLinkStatus(Wolf wolf, LivingEntity victim) {
-        if (!Runestone.hasTether(wolf)) return;
-        if (!VWEnchantments.getBenediction(wolf)) return;
-
-        if (!(wolf.level() instanceof ServerLevel level)) return;
-        processLinkStatus(wolf, victim, level);
-    }
     public static void processLinkStatus(Wolf wolf, LivingEntity victim, ServerLevel level) {
         TetherData data = wolf.getAttachedOrElse(WolfAttachment.TETHER_DATA, TetherData.EMPTY);
         List<String> entities = new ArrayList<>(data.tetheredEntities());
@@ -65,7 +57,7 @@ public class TetherManager {
             }
         }
     }
-    static void applyLinkToPlayer(Wolf wolf, Player player, ServerLevel level) {
+    private static void applyLinkToPlayer(Wolf wolf, Player player, ServerLevel level) {
         if (WolfAttachment.isTetherBlacklisted(wolf, player)) return;
 
         if (wolf.getOwner() != null && wolf.getOwner() == player) {
@@ -79,14 +71,14 @@ public class TetherManager {
 
         applyLink(wolf, player, level);
     }
-    static void applyLink(Wolf wolf, LivingEntity target, ServerLevel level) {
+    private static void applyLink(Wolf wolf, LivingEntity target, ServerLevel level) {
         if (wolf.isWearingBodyArmor()) {
             WolfEffects.onPostAttack(wolf, level, target, false);
         } else {
             target.hurtServer(level, VWDamageTypes.tetherProxy(level), Mth.ceil(wolf.getAttributeBaseValue(Attributes.ATTACK_DAMAGE)));
         }
     }
-    static void updateLinkRecord(Wolf wolf, LivingEntity victim, List<String> entities, ServerLevel level) {
+    private static void updateLinkRecord(Wolf wolf, LivingEntity victim, List<String> entities, ServerLevel level) {
         if (victim instanceof Wolf) return;
         if (WolfAttachment.isTetherBlacklisted(wolf, victim)) return;
 
