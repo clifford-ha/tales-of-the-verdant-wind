@@ -17,6 +17,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.animal.Animal;
@@ -198,16 +199,6 @@ public abstract class WolfEntityMixin extends LivingEntity {
         }
     }
 
-    @Inject(method = "die", at = @At("HEAD"), cancellable = true)
-    private void reviveWolf(DamageSource source, CallbackInfo ci) {
-        Wolf wolf = (Wolf) (Object) this;
-        if (!(wolf.level() instanceof ServerLevel level)) return;
-        boolean shouldCancel = WolfBenedictionHelper.reviveWolf(wolf, level, source);
-        if (shouldCancel) {
-            ci.cancel();
-        }
-    }
-
     @Inject(method = "wantsToAttack", at = @At("RETURN"), cancellable = true)
     private void wantsToAttack(LivingEntity target, LivingEntity owner, CallbackInfoReturnable<Boolean> cir) {
         Wolf wolf = (Wolf) (Object) this;
@@ -252,6 +243,7 @@ public abstract class WolfEntityMixin extends LivingEntity {
     private void distributeHurt(ServerLevel level, DamageSource source, float damage, CallbackInfo ci) {
         Wolf wolf = (Wolf) (Object) this;
 
+        if (source.is(DamageTypes.GENERIC_KILL)) return;
         if (!wolf.isWearingBodyArmor()) return;
 
         ItemStack armor = wolf.getBodyArmorItem();
@@ -272,11 +264,8 @@ public abstract class WolfEntityMixin extends LivingEntity {
         armor.hurtAndBreak(finalArmorDMG, wolf, EquipmentSlot.BODY);
         if (Crackiness.WOLF_ARMOR.byDamage(damageBefore, maxDamage) != Crackiness.WOLF_ARMOR.byDamage(wolf.getBodyArmorItem())) {
             wolf.playSound(SoundEvents.WOLF_ARMOR_CRACK);
-            Item type = wolf.getBodyArmorItem().is(VWItems.VERIXIUM_WOLF_ARMOR) ? VWItems.VERIXIUM_WOLF_ARMOR : Items.WOLF_ARMOR;
-            level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, type), wolf.getX(), wolf.getY() + 1.0, wolf.getZ(), 20, 0.2, 0.1, 0.2, 0.1);
+            level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, armor.getItem()), wolf.getX(), wolf.getY() + 1.0, wolf.getZ(), 20, 0.2, 0.1, 0.2, 0.1);
         }
         super.actuallyHurt(level, source, (float) finalWolfDMG);
-
-        ci.cancel();
     }
 }

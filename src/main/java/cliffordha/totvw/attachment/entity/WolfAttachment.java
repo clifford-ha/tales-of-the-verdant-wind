@@ -1,9 +1,7 @@
 package cliffordha.totvw.attachment.entity;
 
 import cliffordha.totvw.attachment.*;
-import cliffordha.totvw.util.MessageSender;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -57,19 +55,22 @@ public class WolfAttachment {
 
 
 
-    public static boolean canLoadChunk(Wolf wolf) {
-        if (!Runestone.hasTether(wolf)) return false;
-        TetherData data = wolf.getAttachedOrElse(TETHER_DATA, TetherData.EMPTY);
-        if (data.equals(TetherData.EMPTY)) return false;
-        return data.tetherChunkTicks();
+
+
+    public static int getBlessingCD(Wolf wolf) {
+        return wolf.getAttachedOrElse(CD_BLESSING_OF_THE_VERDANT_WIND, 0);
     }
-    private static List<String> getTetherBlacklist(Wolf wolf) {
-        return wolf.getAttachedOrElse(TETHER_DATA, TetherData.EMPTY).blacklistedEntities();
+    public static int getBloodlustCD(Wolf wolf) {
+        return wolf.getAttachedOrElse(CD_BLOODLUST_SKILL_PARALYZE, 0);
     }
-    public static boolean isTetherBlacklisted(Wolf wolf, Entity entity) {
-        List<String> blacklist = getTetherBlacklist(wolf);
-        if (blacklist.isEmpty()) return false;
-        return blacklist.contains(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString());
+    public static int getRuptureCD(Wolf wolf) {
+        return wolf.getAttachedOrElse(CD_MIGHT_SKILL_RUPTURE, 0);
+    }
+    public static int getWolfFragmentCD(Wolf wolf) {
+        return wolf.getAttachedOrElse(CD_WOLF_FRAGMENT_SUMMON, 0);
+    }
+    public static int getIgnoreHighDamageCD(Wolf wolf) {
+        return wolf.getAttachedOrElse(CD_IGNORE_HIGH_DAMAGE, 0);
     }
 
     public static boolean isFamilyRelated(Wolf wolf, Wolf baby) {
@@ -83,34 +84,19 @@ public class WolfAttachment {
     public static boolean isVerdant(Wolf wolf) {
         return wolf.getAttachedOrElse(IS_VERDANT_TYPE, false);
     }
-    public static int benedictionStack(Wolf wolf) {
+    public static int getBenedictionStack(Wolf wolf) {
         return wolf.getAttachedOrElse(BENEDICTION, 0);
     }
-
-    /**
-     * Only call when a wolf should attack another wolf or player
-     */
-    public static boolean shouldAttackEntity(Wolf wolf, LivingEntity target) {
-        List<NameHolder> TRUSTED = getTrustedPlayers(wolf);
-        NameHolder mobData = NameHolder.of(target);
-        for (NameHolder data : TRUSTED) {
-            if (data.uuid().equals(mobData.uuid())) {
-                return false;
-            }
-        }
-        return true;
+    public static int getAttackCycle(Wolf wolf) {
+        return wolf.getAttachedOrElse(ATTACK_CYCLE, 0);
     }
+
+
     public static List<NameHolder> getTrustedPlayers(Wolf wolf) {
         return wolf.getAttachedOrElse(TRUSTED_PLAYERS, List.of());
     }
     public static boolean isTrusted(Wolf wolf, LivingEntity other) {
         return getTrustedPlayers(wolf).stream().anyMatch(data -> data.uuid().equals(other.getUUID()));
-    }
-    public static void removeTrustedPlayer(Wolf wolf, Entity entity, boolean notify) {
-        if (notify) {
-            MessageSender.sendToChat(wolf, false, wolf.getPlainTextName() + " removed " + entity.getPlainTextName() + " from trusted players");
-        }
-        removeTrustedPlayer(wolf, entity);
     }
     public static void removeTrustedPlayer(Wolf wolf, Entity entity) {
         if ((!(entity instanceof LivingEntity attacker))) return;
@@ -125,6 +111,8 @@ public class WolfAttachment {
         aggressors.removeIf(getTrustedPlayers(wolf)::contains);
         wolf.setAttached(AGGRESSOR_LIST, List.copyOf(aggressors));
     }
+
+
     public static List<NameHolder> getAggressors(Wolf wolf) {
         return wolf.getAttachedOrElse(AGGRESSOR_LIST, List.of());
     }
@@ -149,7 +137,9 @@ public class WolfAttachment {
             var index = oldPlayerData.stream().findFirst().filter(data -> data.uuid().equals(mobData.uuid())).map(oldPlayerData::indexOf).orElse(null);
             if (index == null) return;
 
-            getTrustedPlayers(wolf).removeIf(data -> data.uuid().equals(mobData.uuid()));
+            List<NameHolder> trustedList = new ArrayList<>(getTrustedPlayers(wolf));
+            trustedList.removeIf(data -> data.uuid().equals(mobData.uuid()));
+            player.setAttached(TRUSTED_PLAYERS, List.copyOf(trustedList));
 
             NameHolder data = oldPlayerData.get(index);
 

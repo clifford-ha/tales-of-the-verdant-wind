@@ -1,6 +1,6 @@
 package cliffordha.totvw.mixin.entity;
 
-import cliffordha.totvw.enchantment.ArcticWindsEffect;
+import cliffordha.totvw.enchantment.ArcticWindsEnchantment;
 import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.StateGetter;
@@ -27,7 +27,7 @@ public class WindChargeMixin {
     private void onHit(EntityHitResult hitResult, CallbackInfo ci) {
         if (hitResult.getEntity() instanceof LivingEntity entity && entity.level() instanceof ServerLevel level) {
             int pressureDiff = entity.getAttachedOrElse(VWAttachment.PRESSURE_DIFFERENCE, 0);
-            int arcticAffliction = ArcticWindsEffect.afflictionStack(entity);
+            int arcticAffliction = ArcticWindsEnchantment.afflictionStack(entity);
 
             RandomSource random = level.getRandom();
 
@@ -53,7 +53,7 @@ public class WindChargeMixin {
                 List<LivingEntity> entities = level.getEntitiesOfClass(
                         LivingEntity.class,
                         StateGetter.scanArea(entity, 3),
-                        test -> ArcticWindsEffect.afflictionStack(test) > 0 || ArcticWindsEffect.frostBoundStack(test) > 0
+                        test -> ArcticWindsEnchantment.afflictionStack(test) > 0 || ArcticWindsEnchantment.frostBoundStack(test) > 0
                 );
                 if (entities.isEmpty()) return;
 

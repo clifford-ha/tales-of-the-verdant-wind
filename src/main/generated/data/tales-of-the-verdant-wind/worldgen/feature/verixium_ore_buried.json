@@ -4,14 +4,14 @@
   "size": 12,
   "targets": [
     {
-      "state": "minecraft:diamond_ore",
+      "state": "tales-of-the-verdant-wind:verixium_stone_ore",
       "target": {
         "block": "minecraft:stone",
         "predicate_type": "minecraft:block_match"
       }
     },
     {
-      "state": "minecraft:deepslate_diamond_ore",
+      "state": "tales-of-the-verdant-wind:verixium_deepslate_ore",
       "target": {
         "block": "minecraft:deepslate",
         "predicate_type": "minecraft:block_match"

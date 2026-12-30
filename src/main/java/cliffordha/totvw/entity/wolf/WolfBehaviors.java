@@ -59,7 +59,7 @@ public class WolfBehaviors {
 
             if (owner != null) {
                 ChunkPos pos = wolf.chunkPosition();
-                boolean tethered = WolfAttachment.canLoadChunk(wolf);
+                boolean tethered = TetherData.canLoadChunk(wolf);
                 int radius = level.getServer().getPlayerList().getSimulationDistance() * 16;
                 boolean farFromOwner = wolf.distanceTo(owner) > Math.max(radius - 16, 16);
 
@@ -147,8 +147,7 @@ public class WolfBehaviors {
 
             WolfAttachment.syncTrustedPlayers(wolf);
 
-            float HEALTH_THRESHOLD = owner.getAttachedOrElse(PlayerPrefs.BENEDICTION_HEALTH_THRESHOLD,
-                    VWConfig.get().SYNCED_BENEDICTION_HEALTH_THRESHOLD) * 0.01f;
+            float HEALTH_THRESHOLD = PlayerPrefs.benedictionHealthThreshold(owner) * 0.01f;
 
             if (wolf.getHealth() <= wolf.getMaxHealth() * HEALTH_THRESHOLD) {
                 VerdantWindBlessing.triggerBenedictionFromTick(wolf);
@@ -275,7 +274,7 @@ public class WolfBehaviors {
         if (!(directEntity instanceof Wolf wolf)) return;
         if (!(wolf.level() instanceof ServerLevel serverLevel)) return;
 
-        int cycle = wolf.getAttachedOrElse(WolfAttachment.ATTACK_CYCLE, 0);
+        int cycle = WolfAttachment.getAttackCycle(wolf);
         if (cycle < 5) {
             wolf.setAttached(WolfAttachment.ATTACK_CYCLE, cycle + 1);
         } else {

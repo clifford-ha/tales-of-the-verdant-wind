@@ -3,8 +3,8 @@ package cliffordha.totvw.entity.events;
 import cliffordha.totvw.attachment.*;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
-import cliffordha.totvw.enchantment.ArcticWindsEffect;
-import cliffordha.totvw.enchantment.WitheringEffect;
+import cliffordha.totvw.enchantment.ArcticWindsEnchantment;
+import cliffordha.totvw.enchantment.WitheringEnchantment;
 import cliffordha.totvw.entity.runestone.HavocManager;
 import cliffordha.totvw.util.AtrocityManager;
 import cliffordha.totvw.entity.mechanics.VerdantWindBlessing;
@@ -42,7 +42,7 @@ public class EntityDamageHandler {
         boolean attackerIsLive = attacker instanceof LivingEntity;
 
         if (attackerIsLive) {
-            if (ArcticWindsEffect.frostBoundStack(attacker) > 0) return false;
+            if (ArcticWindsEnchantment.frostBoundStack(attacker) > 0) return false;
             if (attacker.getAttachedOrElse(VWAttachment.LIFT_DURATION, 0) > 0) return false;
         }
 
@@ -53,7 +53,7 @@ public class EntityDamageHandler {
             boolean isInsideBlock = source.is(DamageTypes.IN_WALL) && VWEnchantments.getArcticWinds(wolf) > 0;
 
             if (isInsideBlock && wolf.level().getBlockState(wolf.blockPosition()).is(BlockTags.ICE)) {
-                ArcticWindsEffect.breakIceBlocks(wolf, wolf.blockPosition(), 0);
+                ArcticWindsEnchantment.breakIceBlocks(wolf, wolf.blockPosition(), 0);
                 return false;
             }
 
@@ -64,7 +64,7 @@ public class EntityDamageHandler {
             if (wolf.hasAttached(WolfAttachment.FRAGMENT_DATA)) {
                 if (!(attacker instanceof LivingEntity)) return false;
                 if (WolfFragmentData.getHits(wolf) <= 0) {
-                    WitheringEffect.unloadFragmentedWolf((ServerLevel) wolf.level(), wolf);
+                    WitheringEnchantment.unloadFragmentedWolf((ServerLevel) wolf.level(), wolf);
                     return false;
                 }
                 WolfFragmentData.decrementHit(wolf);
@@ -80,7 +80,7 @@ public class EntityDamageHandler {
                 }
             }
 
-            if (fromFireOrIce && ArcticWindsEffect.negateFreezingOrFireDMG(wolf, source)) {
+            if (fromFireOrIce && ArcticWindsEnchantment.negateFreezingOrFireDMG(wolf, source)) {
                 return false;
             }
 
@@ -105,7 +105,7 @@ public class EntityDamageHandler {
             } else if (disableAccidentalDMG) {
                 return false;
 
-            } else if (source.is(DamageTypeTags.IS_FIRE) && ArcticWindsEffect.negateFireDamageForOwner(player, (ServerLevel) player.level(), source, damage)) {
+            } else if (source.is(DamageTypeTags.IS_FIRE) && ArcticWindsEnchantment.negateFireDamageForOwner(player, (ServerLevel) player.level(), source, damage)) {
                 return false;
 
             } else {

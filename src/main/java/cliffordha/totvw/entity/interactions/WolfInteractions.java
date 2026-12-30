@@ -1,5 +1,6 @@
 package cliffordha.totvw.entity.interactions;
 
+import cliffordha.totvw.attachment.TetherData;
 import cliffordha.totvw.datagen.VWAdvancements;
 import cliffordha.totvw.item.custom.SoulRunestonePlate;
 import cliffordha.totvw.registry.*;
@@ -28,7 +29,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static cliffordha.totvw.util.MessageSender.sendToChat;
-import static cliffordha.totvw.util.StateGetter.*;
 
 public class WolfInteractions {
     public static InteractionResult handleInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
@@ -42,7 +42,7 @@ public class WolfInteractions {
     }
     
     private static InteractionResult wildInteraction(ServerLevel level, Player player, Wolf wolf, ItemStack stack) {
-        int atrocityCount = AtrocityManager.getWolfAtrocityCount(player);
+        int atrocityCount = AtrocityManager.getWolfAC(player);
         if (stack.is(Items.BONE) && !wolf.isAngry() && atrocityCount > 20) {
             sendToChat(player, VWColors.DEFAULT_MUTED, false, "Something is preventing you from taming this wolf. Try again later.\nWolf atrocity count: " + atrocityCount);
             return InteractionResult.FAIL;
@@ -92,7 +92,10 @@ public class WolfInteractions {
                     wolf.extinguishFire();
                     wolf.stopRiding();
                     wolf.setOrderedToSit(false);
-                    wolf.removeAttached(WolfAttachment.TETHER_DATA);
+                    if (wolf.hasAttached(WolfAttachment.TETHER_DATA)) {
+                        TetherData data = TetherData.of(wolf);
+                        wolf.setAttached(WolfAttachment.TETHER_DATA, data.removeAllTethered());
+                    }
 
                     TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, wolf.registryAccess());
                     wolf.save(output);

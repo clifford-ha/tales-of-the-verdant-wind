@@ -2,6 +2,7 @@ package cliffordha.totvw.attachment;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.attachment.entity.*;
+import cliffordha.totvw.attachment.record.IntegerRecord;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,16 +33,19 @@ public class VWAttachment {
     public static final AttachmentType<Integer> LIFT_DURATION = registry.registerUnsyncedInt("list_duration");
 
     public static final AttachmentType<WakingFog> WAKING_FOG = registry.registerWakingFog("waking_fog");
+    public static final AttachmentType<List<IntegerRecord>> MOB_RECORD = registry.registerMobRecord("mob_record");
 
 
 
     public static final List<AttachmentType<?>> WOLF_ATTACHMENTS = List.of(
             WolfAttachment.IS_VERDANT_TYPE,
             WolfAttachment.IS_VILLAGE_GUARD,
+
             WolfAttachment.CD_BLESSING_OF_THE_VERDANT_WIND,
             WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE,
             WolfAttachment.CD_MIGHT_SKILL_RUPTURE,
             WolfAttachment.CD_IGNORE_HIGH_DAMAGE,
+
             WolfAttachment.NOTIFY_MIGHT_SKILL_RUPTURE,
             WolfAttachment.NOTIFY_BLOODLUST_SKILL_PARALYZE,
             WolfAttachment.NOTIFY_BLESSING_OF_THE_VERDANT_WIND,
@@ -72,6 +76,8 @@ public class VWAttachment {
             PlayerAttachment.RECEIVED_FEATURES_HANDBOOK,
 
             PlayerAttachment.GENESIS_RUNESTONE_ACQUISITION_COUNT,
+            PlayerAttachment.TETHER_RUNESTONE_ACQUISITION_COUNT,
+
             PlayerAttachment.WOLF_SOULS,
             PlayerAttachment.VILLAGER_ATROCITY_COUNT,
             PlayerAttachment.WOLF_ATROCITY_COUNT,
@@ -108,7 +114,9 @@ public class VWAttachment {
             FROST_BOUND_POS,
             MOB_EFFECTS,
             HAVOC_DATA,
-            LIFT_DURATION
+            LIFT_DURATION,
+            WAKING_FOG,
+            MOB_RECORD
     );
     public static final List<AttachmentType<?>> PLAYER_PREFS = List.of(
             PlayerPrefs.SHOW_ATROCITY_COUNTER,

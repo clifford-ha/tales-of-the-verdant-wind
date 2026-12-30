@@ -46,7 +46,7 @@ public class ServerboundPackets {
             ServerPlayer player = handler.getPlayer();
             ServerLevel level = player.level();
 
-            if (TOTVW.VERSION.contains("beta") || TOTVW.IN_DEVELOPMENT) {
+            if (TOTVW.isBeta() || TOTVW.IN_DEVELOPMENT) {
                 sendToChat(player, VWColors.DEFAULT, false, "TOTVW mod version is a development build.");
                 sendToChat(player, VWColors.DEFAULT, false, "Bugs and potential crashes are to be expected");
 
@@ -93,13 +93,16 @@ public class ServerboundPackets {
         ServerPlayNetworking.registerGlobalReceiver(WolfEventsPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             player.level().getServer().execute(() -> {
-                if (!(player.level().getEntity(payload.flags().getFirst()) instanceof Wolf wolf)) return;
+                if (!(player.level().getEntity(payload.wolfID()) instanceof Wolf wolf)) return;
                 if (wolf.getOwner() != player || player.distanceTo(wolf) > 12) return;
 
                 ReturnPointData data = wolf.getAttachedOrElse(WolfAttachment.RETURN_POINT, ReturnPointData.DEFAULT);
 
-                int type = payload.flags().get(1);
+                WolfFlags type = payload.flag();
                 switch (type) {
+                    case WolfFlags.DROP_RUNESTONE -> {
+                        Runestone.dropRunestone(wolf, player);
+                    }
                     case WolfFlags.CHANGE_BENEDICTION_RETURN_METHOD -> {
                         wolf.setAttached(WolfAttachment.RETURN_POINT, ReturnPointData.changeReturnMethod(data, !data.recordAfter()));
                     }

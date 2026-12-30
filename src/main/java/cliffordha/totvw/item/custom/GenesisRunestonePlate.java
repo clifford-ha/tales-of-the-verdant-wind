@@ -1,6 +1,6 @@
 package cliffordha.totvw.item.custom;
 
-import cliffordha.totvw.data.networking.PlayerFlags;
+import cliffordha.totvw.data.networking.ScreenFlags;
 import cliffordha.totvw.data.networking.VWNetworking;
 import cliffordha.totvw.data.networking.packets.PlayerEventsPayload;
 import cliffordha.totvw.registry.VWColors;
@@ -50,7 +50,7 @@ public class GenesisRunestonePlate extends Item {
 
     @Override
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
-        ACTIVE = owner instanceof Player player && (isInBiome(player, VWBiomeTags.IS_VERDANT_BIOMES) || isDimension(player, VWDimensions.NOLAYAN_LEVEL_KEY));
+        ACTIVE = owner instanceof Player player && (isInBiome(player, VWBiomeTags.IS_VERDANT_BIOMES) || isDimension(player, VWDimensions.NOLAYAN));
         super.inventoryTick(itemStack, level, owner, slot);
     }
 
@@ -58,7 +58,7 @@ public class GenesisRunestonePlate extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide() && !CooldownManager.INSTANCE.hasCooldown(player, this)) {
             player.getCooldowns().addCooldown(new ItemStack(this), 100);
-            if (!isDimension(player, VWDimensions.NOLAYAN_LEVEL_KEY) && !isDimension(player, VWDimensions.OVERWORLD)) {
+            if (!isDimension(player, VWDimensions.NOLAYAN) && !isDimension(player, Level.OVERWORLD)) {
                 MessageSender.sendToChat(player, false, "You must be in the Overworld to establish connection");
                 return InteractionResult.FAIL;
             }
@@ -73,10 +73,10 @@ public class GenesisRunestonePlate extends Item {
 
         EffectManager.sendParticles(VWParticles.BENEDICTION_TRIGGER, currentLevel, player.blockPosition(), 32, 1.5);
         ResourceKey<Level> currentDimension = currentLevel.dimension();
-        boolean isLeavingCustomDim = currentDimension == VWDimensions.NOLAYAN_LEVEL_KEY;
+        boolean isLeavingCustomDim = currentDimension == VWDimensions.NOLAYAN;
 
         LevelData.RespawnData respawnData = currentLevel.getRespawnData();
-        ResourceKey<Level> targetDimensionKey = isLeavingCustomDim ? respawnData.dimension() : VWDimensions.NOLAYAN_LEVEL_KEY;
+        ResourceKey<Level> targetDimensionKey = isLeavingCustomDim ? respawnData.dimension() : VWDimensions.NOLAYAN;
 
         ServerLevel targetLevel = currentLevel.getServer().getLevel(targetDimensionKey);
         if (targetLevel == null) {
@@ -126,7 +126,7 @@ public class GenesisRunestonePlate extends Item {
             player.setAttached(VWAttachment.LAST_OVERWORLD_POS, player.blockPosition());
         }
 
-        VWNetworking.sendToPlayer(player, new PlayerEventsPayload(PlayerFlags.SCREEN_FADE_OUT));
+        VWNetworking.sendToPlayer(player, new PlayerEventsPayload(ScreenFlags.FADE_OUT));
 
         return new TeleportTransition(
                 targetLevel,

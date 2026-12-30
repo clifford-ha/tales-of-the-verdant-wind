@@ -69,37 +69,34 @@ public class TetherRunestonePlate extends Item {
                 sendToChat(player, true, "No tamed wolves to recall!");
                 return InteractionResult.FAIL;
             } else {
-                if (!multiLevelRecall.isEmpty()) {
-                    for (Wolf wolf : multiLevelRecall) {
-                        if (wolf.canTeleport(wolf.level(), player.level())) {
-                            wolf.unRide();
-                            wolf.setOrderedToSit(false);
-                            wolf.dropLeash();
-                            EffectManager.addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
-
-                            wolf.teleportToPortalDestination(serverLevel,
-                                    new TeleportTransition(
-                                            (ServerLevel) player.level(),
-                                            new Vec3(player.getX(), player.getY(), player.getZ()),
-                                            Vec3.ZERO,
-                                            player.level().getRespawnData().yaw(),
-                                            player.level().getRespawnData().pitch(),
-                                            TeleportTransition.PLACE_PORTAL_TICKET
-                                    )
-                            );
-                        }
-                    }
-                }
-                if (!recall.isEmpty()) {
-                    for (Wolf wolf : recall) {
+                for (Wolf wolf : multiLevelRecall) {
+                    if (wolf.canTeleport(wolf.level(), player.level())) {
                         wolf.unRide();
                         wolf.setOrderedToSit(false);
                         wolf.dropLeash();
-
-                        wolf.teleportTo(player.getX(), player.getY(), player.getZ());
                         EffectManager.addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
+
+                        wolf.teleportToPortalDestination(serverLevel,
+                                new TeleportTransition(
+                                        (ServerLevel) player.level(),
+                                        new Vec3(player.getX(), player.getY(), player.getZ()),
+                                        Vec3.ZERO,
+                                        player.level().getRespawnData().yaw(),
+                                        player.level().getRespawnData().pitch(),
+                                        TeleportTransition.PLACE_PORTAL_TICKET
+                                )
+                        );
                     }
                 }
+                for (Wolf wolf : recall) {
+                    wolf.unRide();
+                    wolf.setOrderedToSit(false);
+                    wolf.dropLeash();
+
+                    wolf.teleportTo(player.getX(), player.getY(), player.getZ());
+                    EffectManager.addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
+                }
+
                 int countA = recall.size();
                 int countB = multiLevelRecall.size();
 
@@ -114,7 +111,7 @@ public class TetherRunestonePlate extends Item {
                     sendToChat(player, false, "Recalled " + main + " and " + other + " from other dimensions");
                 }
                 manager.addCooldown(player, this, 10);
-                return InteractionResult.SUCCESS_SERVER;
+                return InteractionResult.SUCCESS;
             }
         }
         return super.use(level, player, hand);

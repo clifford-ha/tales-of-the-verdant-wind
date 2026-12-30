@@ -227,7 +227,7 @@ public class VWRecipeProvider extends FabricRecipeProvider {
                         .pattern("XDX")
                         .pattern("XXX")
                         .define('D', Items.DIAMOND)
-                        .define('X', VWItems.VERIXIUM_INGOT)
+                        .define('X', VWItems.VERIXIUM_POWDER)
                         .group("verixium_raw_materials")
                         .unlockedBy(getHasName(Items.DIAMOND), has(Items.DIAMOND))
                         .save(output);

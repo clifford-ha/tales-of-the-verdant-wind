@@ -57,7 +57,7 @@ public enum Runestone {
         }
     }
     private Item getRunestoneItem(Wolf wolf) {
-        return getStack(wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY)).getItem();
+        return getStack(getType(wolf)).getItem();
     }
     private static ItemStack getStack(Runestone type) {
         ItemStack stack;
@@ -94,30 +94,30 @@ public enum Runestone {
         return hasRunestone(wolf, EFFLORESCENCE);
     }
 
-    private static boolean hasRunestone(LivingEntity entity, Runestone type) {
-        return entity.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY) == type;
+    private static boolean hasRunestone(Wolf wolf, Runestone type) {
+        return getType(wolf) == type;
     }
     public static Runestone getType(Wolf wolf) {
         return wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
     }
     public static void dropRunestone(Wolf wolf) {
-        Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
+        Runestone type = getType(wolf);
         if (type.equals(EMPTY)) return;
         wolf.drop(getStack(type), false, Prediction.SERVER_ONLY);
         wolf.removeAttached(WolfAttachment.RUNESTONE_TYPE);
     }
     public static void dropRunestone(Wolf wolf, Player receiver) {
-        Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
+        Runestone type = getType(wolf);
         if (type.equals(EMPTY)) return;
         ItemManager.addToInventory(receiver, type.getRunestoneItem(wolf));
         wolf.removeAttached(WolfAttachment.RUNESTONE_TYPE);
     }
-    public static boolean hasRunestone(LivingEntity entity) {
-        return !entity.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY).equals(EMPTY);
+    public static boolean hasRunestone(Wolf wolf) {
+        return !getType(wolf).equals(EMPTY);
     }
     public static InteractionResult updateRunestone(Wolf wolf, Player player, Runestone type, ItemStack stack) {
         String name = wolf.getPlainTextName();
-        Runestone current = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, EMPTY);
+        Runestone current = getType(wolf);
 
         if (current == EMPTY) {
             wolf.setAttached(WolfAttachment.RUNESTONE_TYPE, type);

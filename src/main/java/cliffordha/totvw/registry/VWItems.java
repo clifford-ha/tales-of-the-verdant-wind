@@ -88,7 +88,7 @@ public class VWItems {
                     .attributes(
                             createAttributeModifiers(
                                     VerixiumMaterials.ENTITY_ARMOR,
-                                    EquipmentSlot.FEET,
+                                    EquipmentSlot.BODY,
                                     new ArmorModifier(
                                             Attributes.MOVEMENT_SPEED,
                                             new AttributeModifier(VWIdentifiers.VERIXIUM_WOLF_ARMOR_EQUIPPED, 0.05, ADD_VALUE)

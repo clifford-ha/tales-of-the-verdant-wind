@@ -43,19 +43,19 @@ public class MessageSender {
     public static void sendToChat(LivingEntity entity, boolean overlay, String... msg) {
         Player player = resolveRecipient(entity);
         if (player == null) return;
-        if (!player.getAttachedOrElse(PlayerPrefs.ENABLE_NOTIFIERS, VWConfig.get().SYNCED_ENABLE_NOTIFIERS)) return;
+        if (!PlayerPrefs.enableNotifiers(player)) return;
         sendToMain(player, overlay, String.join("\n", msg));
     }
     public static void sendToChat(LivingEntity entity, int color, String... msg) {
         Player player = resolveRecipient(entity);
         if (player == null) return;
-        if (!player.getAttachedOrElse(PlayerPrefs.ENABLE_NOTIFIERS, VWConfig.get().SYNCED_ENABLE_NOTIFIERS)) return;
+        if (!PlayerPrefs.enableNotifiers(player)) return;
         sendToMain(player, color, String.join("\n", msg));
     }
     public static void sendToChat(LivingEntity entity, int color, boolean overlay, String... msg) {
         Player player = resolveRecipient(entity);
         if (player == null) return;
-        if (!player.getAttachedOrElse(PlayerPrefs.ENABLE_NOTIFIERS, VWConfig.get().SYNCED_ENABLE_NOTIFIERS)) return;
+        if (!PlayerPrefs.enableNotifiers(player)) return;
         sendToMain(player, color, overlay, String.join("\n", msg));
     }
 }

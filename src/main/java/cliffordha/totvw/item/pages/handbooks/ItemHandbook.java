@@ -62,7 +62,7 @@ public class ItemHandbook {
     }
     public static String genesisRunestonePlateInfo() {
         return
-                "An item capable of transferring a soul to the fragmented world of " + bText("unknown") + ". Can be found in End City chests and can be acquired by defeating a Warden while having the player has the " + descBenediction + " enchantment (it will still amount if your wolf companion deals the last hit)";
+                "An item capable of transferring a soul to the fragmented world of " + bText("unknown") + ". Can be acquired by defeating a Warden while the player has the " + descBenediction + " enchantment (it will still count if your wolf companion deals the last hit)";
     }
     public static String efflorescenceRunestonePlateInfo() {
         return
@@ -93,17 +93,17 @@ public class ItemHandbook {
     }
     public static String tetherRunestonePlateInfo() {
         return
-                "An item that can be used to extend your wolf companion's attack capabilities. To use, simply hold this item and right click your companion. After that, wolf will unlock LINK status and will be able to record entity types."
+                "An item that can be used to extend your wolf companion's attack capabilities. To use, simply hold this item and right click your companion. After that, wolf will unlock LINK status and will be able to value entity types."
                 + nextParagraph
 
                 + fText(UNDERLINED, "Link Status") + nextLine
-                + "While active, when wolf successfully deals damage, the runestone will record that victim's entity type (Link Record). A max of 2 can be recorded at any given time. This record is updated every time wolf tries to amount Link, removing a recorded entity type that is not present in a 12 block radius every 3 attack cycle. Should wolf attack a new entity (that is not recorded) while Link Record already has 2, randomly replace either of the two with the new entity type. Additionally, if a player carries the wolf's soul using a Soul Runestone Plate, the Link Record is removed."
+                + "While active, when wolf successfully deals damage, the runestone will value that victim's entity type (Link Record). A max of 2 can be recorded at any given time. This value is updated every time wolf tries to amount Link, removing a recorded entity type that is not present in a 12 block radius every 3 attack cycle. Should wolf attack a new entity (that is not recorded) while Link Record already has 2, randomly replace either of the two with the new entity type. Additionally, if a player carries the wolf's soul using a Soul Runestone Plate, the Link Record is removed."
                 + nextParagraph
 
-                + "When the runestone contains an entity record and wolf successfully deals damage to any victim, the Link effect will be triggered and all nearby entities that match the recorded type will be damaged. The damage applied through Link will still apply the effects that comes from certain Wolf ATK Effect enchantments. Additionally, if wolf has no armor and Link effect is triggered, the damage applied will be based on its own attribute (total attack damage)."
+                + "When the runestone contains an entity value and wolf successfully deals damage to any victim, the Link effect will be triggered and all nearby entities that match the recorded type will be damaged. The damage applied through Link will still apply the effects that comes from certain Wolf ATK Effect enchantments. Additionally, if wolf has no armor and Link effect is triggered, the damage applied will be based on its own attribute (total attack damage)."
                 + nextParagraph
 
-                + "This item can be acquired after defeating an Elder Guardian. It will always successfully drop when player have a tamed wolf within the guardian's 16 block radius.";
+                + "This item can be acquired after defeating an Elder Guardian whilst having a tamed wolf nearby in the Nolayan dimension.";
     }
     public static String havocRunestonePlateInfo() {
         return

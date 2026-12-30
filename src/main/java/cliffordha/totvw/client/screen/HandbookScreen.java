@@ -66,7 +66,8 @@ public class HandbookScreen extends VWScreen {
             new Entry(FeatureHandbook.titleRevivalByProxy, FeatureHandbook::revivalByProxy),
             new Entry(FeatureHandbook.titleBenedictionReturnPosition, FeatureHandbook::benedictionSpawnpointInfo),
             new Entry(FeatureHandbook.titleTrustSystem, FeatureHandbook::trustSystemInfo),
-            new Entry(FeatureHandbook.titleTheWakingFog, FeatureHandbook::theWakingFog)
+            new Entry(FeatureHandbook.titleTheWakingFog, FeatureHandbook::theWakingFog),
+            new Entry(FeatureHandbook.titleNolayan, FeatureHandbook::nolayanDimension)
     );
 
     private static List<Entry> entries(int type) {
@@ -137,9 +138,7 @@ public class HandbookScreen extends VWScreen {
     }
 
     private int rowAt(double mx, double my) {
-        if (mx < listLeft || mx >= listRight || my < listTop || my >= listBottom) return -1;
-        int index = scroll + (int) ((my - listTop) / ROW_H);
-        return index >= 0 && index < entries.size() ? index : -1;
+        return ConfigScreen.getRowAt(mx, my, listLeft, listRight, listTop, listBottom, scroll, ROW_H, entries.size());
     }
 
     @Override

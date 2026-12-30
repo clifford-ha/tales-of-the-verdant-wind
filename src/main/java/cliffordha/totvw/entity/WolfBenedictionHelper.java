@@ -41,10 +41,10 @@ import static cliffordha.totvw.util.MessageSender.sendToChat;
 import static cliffordha.totvw.util.StateGetter.*;
 
 public class WolfBenedictionHelper {
-    public static boolean reviveWolf(Wolf wolf, ServerLevel level, DamageSource source) {
+    public static boolean allowWolfDeath(Wolf wolf, ServerLevel level, DamageSource source) {
         AttachmentType<Integer> BENEDICTION_STACK = WolfAttachment.BENEDICTION;
         int STACK = wolf.getAttachedOrElse(BENEDICTION_STACK, 0);
-        if (STACK < 1) return false;
+        if (STACK < 1) return true;
 
         VerdantWindBlessing.applyBenedictionEffects(wolf, true);
 
@@ -68,13 +68,13 @@ public class WolfBenedictionHelper {
         LivingEntity owner = wolf.getOwner();
 
         if (owner == null) {
-            ReturnPointData data = wolf.getAttachedOrElse(WolfAttachment.RETURN_POINT, ReturnPointData.DEFAULT);
+            ReturnPointData data = ReturnPointData.of(wolf);
             if (data.recordAfter()) {
                 saveWolfFiles(level.getServer(), List.of(wolf), null);
             } else {
                 teleportToReturnPointOrOwner(level, wolf, null);
             }
-            return true;
+            return false;
         }
 
         Entity attacker = source.getEntity();
@@ -87,27 +87,27 @@ public class WolfBenedictionHelper {
         }
 
         // owner is close so revive in place
-        if (isSameDimension(wolf, owner) && wolf.distanceTo(owner) <= 8) return true;
-        boolean canTP = owner.getAttachedOrElse(PlayerPrefs.BENEDICTION_TELEPORT_AFTER_SAVE, VWConfig.get().SYNCED_TELEPORT_AFTER_SAVE);
+        if (isSameDimension(wolf, owner) && wolf.distanceTo(owner) <= 8) return false;
+        boolean canTP = PlayerPrefs.teleportAfterSave(owner);
         if (canTP) {
             teleportToReturnPointOrOwner(level, wolf, owner);
-            return true;
+            return false;
         }
 
-        //record to file
+        //value to file
         List<Wolf> targets = new ArrayList<>();
         targets.add(wolf);
-        if (owner.getAttachedOrElse(PlayerPrefs.BENEDICTION_WOLF_TP_ALL, VWConfig.get().SYNCED_WOLF_TP_ALL)) {
+        if (PlayerPrefs.benedictionWolfTPAll(owner)) {
             targets.addAll(level.getEntitiesOfClass(Wolf.class, scanArea(wolf, 32),
                     other -> other != wolf && other.isTame() && other.getOwner() == owner));
         }
         saveWolfFiles(level.getServer(), targets, owner);
-        return true;
+        return false;
     }
 
     public static Set<Wolf> collectTpAllTargets(Wolf main, LivingEntity owner, int range, boolean allDimensions) {
         Set<Wolf> targets = new LinkedHashSet<>();
-        if (!owner.getAttachedOrElse(PlayerPrefs.BENEDICTION_WOLF_TP_ALL, VWConfig.get().SYNCED_WOLF_TP_ALL)) return targets;
+        if (!PlayerPrefs.benedictionWolfTPAll(owner)) return targets;
 
         Predicate<Wolf> valid = w -> w != main && w.isTame() && w.getOwner() == owner;
         Set<ServerLevel> scanned = new HashSet<>();
@@ -144,7 +144,7 @@ public class WolfBenedictionHelper {
 
             if (isSameDimension(wolf, owner) && wolf.canTeleport(wolf.level(), owner.level())) {
                 tryTeleport(wolf, owner);
-            } else if (owner.getAttachedOrElse(PlayerPrefs.BENEDICTION_WOLF_TP_METHOD, VWConfig.get().SYNCED_WOLF_TP_METHOD) < 1) {
+            } else if (PlayerPrefs.benedictionWolfTPMethod(owner) < 1) {
                 Entity moved = wolf.teleport(teleporter(level, owner));
                 if (moved instanceof Wolf w) addEffect(w, VWEffects.WIND_VEIL, 3, 0);
             } else {
@@ -157,7 +157,7 @@ public class WolfBenedictionHelper {
             return;
         }
 
-        ReturnPointData data = wolf.getAttachedOrElse(WolfAttachment.RETURN_POINT, ReturnPointData.DEFAULT);
+        ReturnPointData data = ReturnPointData.of(wolf);
         Entity moved = data.isValid() ? ReturnPointData.returnToTargetOrDefault(wolf, data, false) : null;
         if (moved instanceof Wolf w) {
             addEffect(w, VWEffects.WIND_VEIL, 3, 0);
@@ -189,7 +189,7 @@ public class WolfBenedictionHelper {
         return isDimension(entity, Level.END) ? y >= -32 : y >= -63;
     }
     private static void tryTeleport(Wolf wolf, LivingEntity owner) {
-        if (owner.getAttachedOrElse(PlayerPrefs.BENEDICTION_WOLF_TP_METHOD, VWConfig.get().SYNCED_WOLF_TP_METHOD) < 1) {
+        if (PlayerPrefs.benedictionWolfTPMethod(owner) < 1) {
             wolf.teleportToAroundBlockPos(owner.blockPosition());
             addEffect(wolf, VWEffects.WIND_VEIL, 3, 0);
         } else {

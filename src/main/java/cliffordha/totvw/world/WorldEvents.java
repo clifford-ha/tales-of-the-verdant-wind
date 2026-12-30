@@ -33,7 +33,7 @@ public class WorldEvents {
     private static void levelTick(ServerLevel level) {
         if (level.getGameTime() % 20 == 0) {
             ResourceKey<Level> dimension = level.dimension();
-            if (dimension.equals(Level.OVERWORLD) || dimension.equals(VWDimensions.NOLAYAN_LEVEL_KEY)) {
+            if (dimension.equals(Level.OVERWORLD) || dimension.equals(VWDimensions.NOLAYAN)) {
                 fogTick(level);
             }
         }

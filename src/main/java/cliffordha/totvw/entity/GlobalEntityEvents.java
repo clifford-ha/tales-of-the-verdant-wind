@@ -2,7 +2,7 @@ package cliffordha.totvw.entity;
 
 import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.effect.HavocEffect;
-import cliffordha.totvw.enchantment.WitheringEffect;
+import cliffordha.totvw.enchantment.WitheringEnchantment;
 import cliffordha.totvw.entity.events.InteractionHandler;
 import cliffordha.totvw.entity.player.PlayerBehaviors;
 import cliffordha.totvw.entity.wolf.WolfBehaviors;
@@ -61,11 +61,11 @@ public class GlobalEntityEvents {
     }
 
     private static void onLevelUnload(MinecraftServer server, ServerLevel level) {
-        WitheringEffect.unloadPreviouslySummoned(level);
+        WitheringEnchantment.unloadPreviouslySummoned(level);
     }
     private static void onServerStarted(MinecraftServer server) {
         for (ServerLevel level : server.getAllLevels()) {
-            WitheringEffect.unloadPreviouslySummoned(level);
+            WitheringEnchantment.unloadPreviouslySummoned(level);
         }
     }
     private static void onEquipmentChanged(LivingEntity entity, EquipmentSlot equipmentSlot, ItemStack previous, ItemStack current) {

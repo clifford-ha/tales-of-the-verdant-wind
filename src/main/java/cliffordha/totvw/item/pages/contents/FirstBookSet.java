@@ -164,7 +164,7 @@ public class FirstBookSet {
 
                 + "As established by the former late ▌▌▌▌▌▌, a memory is an unstable form of energy and extracting it is tantamount to directly holding a burning coal without gloves or any protection for that matter. The duration of extraction heavily depends on the environment and quality of equipment used. ▌▌▌▌▌▌ has greatly contributed on that part as he was able to document and list out the following criterion for such environment: " + pText(1)
 
-                + "An anonymous individual from ▌▌▌▌▌▌ helped and lead the chanting process, allowing us two extract the memories more efficiently. After such, we utilized the the Lodestone ▌▌▌▌ ▌▌▌▌ as it has an unintended effect of being able to also record the wolves that helped in eliminating the threat of the creatures from beyond. More importantly, the " + pText(1)
+                + "An anonymous individual from ▌▌▌▌▌▌ helped and lead the chanting process, allowing us two extract the memories more efficiently. After such, we utilized the the Lodestone ▌▌▌▌ ▌▌▌▌ as it has an unintended effect of being able to also value the wolves that helped in eliminating the threat of the creatures from beyond. More importantly, the " + pText(1)
 
                 + "The last and crucial step is to anchor the memories onto the projected soul before it naturally fades away. To do so, a volunteer must be close to the core to constantly stabilize it while the extracted memories are being written into the soul. We have also found out that ▌▌▌▌▌▌ roses are efficient at nullifying the " + pText(1)
         );

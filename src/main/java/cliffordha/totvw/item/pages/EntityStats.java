@@ -1,5 +1,6 @@
 package cliffordha.totvw.item.pages;
 
+import cliffordha.totvw.attachment.record.IntegerRecord;
 import cliffordha.totvw.entity.status.PlayerStats;
 import cliffordha.totvw.entity.skill.SkillCD;
 import cliffordha.totvw.entity.wolf.WolfEnchantmentRecord;
@@ -28,8 +29,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import static cliffordha.totvw.attachment.entity.WolfAttachment.*;
+import static cliffordha.totvw.enchantment.ArcticWindsEnchantment.*;
 import static cliffordha.totvw.item.pages.FTextColor.*;
 import static cliffordha.totvw.item.pages.FTextStyle.*;
+import static cliffordha.totvw.util.StateGetter.cooldownFromBase;
 import static cliffordha.totvw.util.TextFormat.*;
 
 public class EntityStats {
@@ -43,13 +47,11 @@ public class EntityStats {
         if (wolf == null || s == null) return ScatteredPageItem.invalidEntity;
         var e = WolfEnchantmentRecord.of(wolf);
 
-        int paralyzeCD = wolf.getAttachedOrElse(WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE, 0);
-        int paralyzeCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
+        int paralyzeCD = getBloodlustCD(wolf);
+        int paralyzeCDLimit = cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
 
-        int ignoreHighDamageCD = wolf.getAttachedOrElse(WolfAttachment.CD_IGNORE_HIGH_DAMAGE, 0);
-
-        int flashFreezeStack = wolf.getAttachedOrElse(WolfAttachment.FLASH_FREEZE_STACK, 0);
-        List<String> tetheredEntities = wolf.getAttachedOrElse(WolfAttachment.TETHER_DATA, TetherData.EMPTY).tetheredEntities();
+        int flashFreezeStack = flashFreezeStack(wolf);
+        List<String> tetheredEntities = TetherData.of(wolf).tetheredEntities();
 
         boolean hasRunestone = Runestone.hasRunestone(wolf);
 
@@ -83,10 +85,6 @@ public class EntityStats {
                         + tText(e.hasBenediction() || e.hasMight() || e.hasBloodLust(), nextParagraph
                         + fText(BOLD, "## SKILLS & EFFECTS"), true)
 
-                        + tText(e.hasBenediction(), ignoreHighDamageCD > 0,
-                        "Ignore High Damage CD: " + cooldownText(ignoreHighDamageCD, 15),
-                        "Ignore High Damage: " + SKILL_READY_WITHERED,
-                        true)
                         + tText(e.hasMight(), "Rupture: " + req("Might Level 3+"), true)
                         + tText(e.hasBloodLust(), paralyzeCD > 0,
                         "Paralyze CD: " + cooldownText(paralyzeCD, paralyzeCDLimit),
@@ -107,34 +105,31 @@ public class EntityStats {
 
         );
     }
-    public static String wolfStats(Wolf wolf, WolfStats s) {
-        if (wolf == null || s == null) return ScatteredPageItem.invalidEntity;
+    private static String stats(Wolf wolf, WolfStats stats) {
         var e = WolfEnchantmentRecord.of(wolf);
+        int blessingCD = getBlessingCD(wolf);
+        int blessingCDLimit = cooldownFromBase(wolf.level(), SkillCD.BASE_BLESSING);
 
-        int blessingCD = wolf.getAttachedOrElse(WolfAttachment.CD_BLESSING_OF_THE_VERDANT_WIND, 0);
-        int blessingCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_BLESSING);
+        int paralyzeCD = getBloodlustCD(wolf);
+        int paralyzeCDLimit = cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
 
-        int paralyzeCD = wolf.getAttachedOrElse(WolfAttachment.CD_BLOODLUST_SKILL_PARALYZE, 0);
-        int paralyzeCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_PARALYZE);
+        int ruptureCD = getRuptureCD(wolf);
+        int ruptureCDLimit = cooldownFromBase(wolf.level(), SkillCD.BASE_RUPTURE);
 
-        int ruptureCD = wolf.getAttachedOrElse(WolfAttachment.CD_MIGHT_SKILL_RUPTURE, 0);
-        int ruptureCDLimit = StateGetter.cooldownFromBase(wolf.level(), SkillCD.BASE_RUPTURE);
-
-        int witherwolfSummonCD = wolf.getAttachedOrElse(WolfAttachment.CD_WOLF_FRAGMENT_SUMMON, 0);
+        int witherwolfSummonCD = getWolfFragmentCD(wolf);
         int witherwolfCDLimit = SkillCD.BASE_FRAGMENTED_WOLF_SUMMON;
 
-        int ignoreHighDamageCD = wolf.getAttachedOrElse(WolfAttachment.CD_IGNORE_HIGH_DAMAGE, 0);
+        int ignoreHighDamageCD = getIgnoreHighDamageCD(wolf);
 
-        int flashFreezeStack = wolf.getAttachedOrElse(WolfAttachment.FLASH_FREEZE_STACK, 0);
-        int arcticAffliction = wolf.getAttachedOrElse(VWAttachment.ARCTIC_AFFLICTION, 0);
-        int frostBound = wolf.getAttachedOrElse(VWAttachment.FROST_BOUND_TIMER, 0);
+        int flashFreezeStack = flashFreezeStack(wolf);
+        int arcticAffliction = afflictionStack(wolf);
 
-        List<String> tetheredEntities = wolf.getAttachedOrElse(WolfAttachment.TETHER_DATA, TetherData.EMPTY).tetheredEntities();
-        int trustedPlayers = s.trustedPlayers().size();
-        int aggressors = s.aggressors().size();
+        List<String> tetheredEntities = TetherData.of(wolf).tetheredEntities();
+        int trustedPlayers = stats.trustedPlayers().size();
+        int aggressors = stats.aggressors().size();
 
-        boolean respawnDimensionValid = !s.respawnDimension().equals(String.valueOf(VWDimensions.NONE.identifier()));
-        boolean hasReturnPoint = !s.returnPoint().equals("None");
+        boolean respawnDimensionValid = !stats.respawnDimension().equals(VWDimensions.NONE.identifier().toString());
+        boolean hasReturnPoint = !stats.returnPoint().equals("None");
 
         boolean hasRunestone = Runestone.hasRunestone(wolf);
 
@@ -143,7 +138,6 @@ public class EntityStats {
         ItemStack armor = wolf.isWearingBodyArmor() ? wolf.getBodyArmorItem() : null;
         double addedATK = armorS2C.getAddedATK();
 
-        String durability;
         if (armor != null) {
             for (Object2IntMap.Entry<Holder<Enchantment>> entry : wolf.getBodyArmorItem().getEnchantments().entrySet()) {
                 enchants.add(
@@ -151,34 +145,27 @@ public class EntityStats {
                 );
             }
         }
-        if (!armorS2C.isNull()) {
-            durability = armorS2C.getName() + ": " + percentText(armorS2C.maxDurability() - armorS2C.durability(), armorS2C.maxDurability(), true);
-        } else {
-            durability = "Armor: N/A";
-        }
-
 
         return addPage(
                 fText(BOLD, "## MAIN STATS") + nextLine
                         + "Health: " + percentText(wolf.getHealth(), wolf.getMaxHealth(), true) + nextLine
                         + "Attack Damage: " + armorS2C.baseATK() + (addedATK > 0 ? " + " + cText(AQUA, "" + addedATK) : "") + nextLine
-                        + durability + nextLine
                         + tText(shiftKeyDown(),
-                        "UUID: " + s.UUID() + nextLine
-                                + "Soul ID: " + s.soulID() + nextLine
-                                + "Family ID: " + s.familyID() + nextLine
-                                + "Owner: " + s.owner() + nextLine
-                                + "Owner UUID: " + s.ownerUUID(),
+                        "UUID: " + stats.UUID() + nextLine
+                                + "Soul ID: " + stats.soulID() + nextLine
+                                + "Family ID: " + stats.familyID() + nextLine
+                                + "Owner: " + stats.owner() + nextLine
+                                + "Owner UUID: " + stats.ownerUUID(),
                         true)
 
                         + nextParagraph
 
                         + fText(BOLD, "## ADDITIONAL STATS") + nextLine
-                        + "Is Verdant: " + s.isVerdant() + nextLine
-                        + "Benediction Stack: " + s.benedictionStack() + nextLine
-                        + "Attack Cycle: " + s.attackCycle() + nextLine
-                        + tText(hasReturnPoint, "Return Point: " + s.returnPoint(), true)
-                        + tText(hasReturnPoint, "Respawn Dimension: " + tText(respawnDimensionValid, s.respawnDimension(), cText(RED, "Not set!")), true)
+                        + "Is Verdant: " + stats.isVerdant() + nextLine
+                        + "Benediction Stack: " + stats.benedictionStack() + nextLine
+                        + "Attack Cycle: " + stats.attackCycle() + nextLine
+                        + tText(hasReturnPoint, "Return Point: " + stats.returnPoint(), true)
+                        + tText(hasReturnPoint, "Respawn Dimension: " + tText(respawnDimensionValid, stats.respawnDimension(), cText(RED, "Not set!")), true)
 
                         + tText(e.hasBenediction() || e.hasMight() || e.hasBloodLust(), nextParagraph
                         + fText(BOLD, "## SKILLS & EFFECTS"), true)
@@ -204,28 +191,41 @@ public class EntityStats {
                         "Witherwolf [Summon]: " + SKILL_READY,
                         true)
 
-                        + tText(e.hasArcticWinds() || s.trySavePoints() > 0 || hasRunestone, nextParagraph
+                        + tText(e.hasArcticWinds() || stats.trySavePoints() > 0 || hasRunestone, nextParagraph
                         + fText(BOLD, "## OTHER STATS"), true)
 
                         + tText(e.hasArcticWinds(), "Flash Freeze Stacks: " + flashFreezeStack, true)
-                        + tText(s.hasArcticAffliction(), "Arctic Affliction Stacks: " + cText(RED, "" + arcticAffliction), true)
-                        + tText(s.hasArcticAffliction(), "Frost Bound: " + cText(RED, "" + frostBound), true)
+                        + tText(stats.hasArcticAffliction(), "Arctic Affliction Stacks: " + cText(RED, "" + arcticAffliction), true)
 
-                        + tText(s.trySavePoints() > 0, "Try-Save Points: " + s.trySavePoints(), true)
-                        + tText(hasRunestone, "Runestone Type: " + s.runestoneType().getName().replace(" Runestone", ""), true)
+                        + tText(stats.trySavePoints() > 0, "Try-Save Points: " + stats.trySavePoints(), true)
+                        + tText(hasRunestone, "Runestone Type: " + stats.runestoneType().getName().replace(" Runestone", ""), true)
                         + tText(Runestone.hasTether(wolf), "Tethered Entities: " + (!tetheredEntities.isEmpty() ? getTetherEntities(tetheredEntities) : "None"), true)
                         + nextParagraph
 
                         + tText(!getActiveEffects(wolf).isEmpty(), "Active Effects: " + nextLine + iterateDecoratedList(getActiveEffects(wolf)) + nextParagraph, true)
-                        + tText(trustedPlayers > 0, "Trusted Players: " + nextLine + iterateDecoratedList(getPairs(s.trustedPlayers())) + nextParagraph, true)
-                        + tText(aggressors > 0, "Aggressors: " + nextLine + iterateDecoratedList(getPairs(s.aggressors())) + nextParagraph, true)
+                        + tText(trustedPlayers > 0, "Trusted Players: " + nextLine + iterateDecoratedList(getPairs(stats.trustedPlayers())) + nextParagraph, true)
+                        + tText(aggressors > 0, "Aggressors: " + nextLine + iterateDecoratedList(getPairs(stats.aggressors())) + nextParagraph, true)
                         + tText(!enchants.isEmpty(), "Active Enchantments: " + nextLine + iterateDecoratedList(enchants))
 
         );
     }
-    private static String req(int value) {
-        return cText(GRAY, "Required Level: " + value + "+");
+    private static String records(Wolf wolf, WolfStats stats) {
+        IntegerRecord tetherKill = IntegerRecord.get(wolf, IntegerRecord.TETHER_KILL_COUNT, 0);
+        return addPage(
+                fText(BOLD, "## VERDANT RECORDS") + nextLine
+                + tetherKill.getFullValue()
+        );
     }
+
+    public static String wolfStats(Wolf wolf, WolfStats stats) {
+        if (wolf == null || stats == null) return ScatteredPageItem.invalidEntity;
+        if (shiftKeyDown()) {
+            return records(wolf, stats);
+        }
+        return stats(wolf, stats);
+    }
+
+
     private static String req(String value) {
         return cText(GRAY, "Requires " + value);
     }
@@ -251,7 +251,7 @@ public class EntityStats {
         int acquiredGenesis = stat.genesisRunestoneAcquisitionCount();
 
         int blessingCD = player.getAttachedOrElse(PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND, 0);
-        int blessingCDLimit = StateGetter.cooldownFromBase(player.level(), SkillCD.BASE_BLESSING);
+        int blessingCDLimit = cooldownFromBase(player.level(), SkillCD.BASE_BLESSING);
         int havocCD = player.getAttachedOrElse(PlayerAttachment.CD_HAVOC, 0);
         List<Wolf> wolves = player.level().getEntitiesOfClass(
                 Wolf.class,

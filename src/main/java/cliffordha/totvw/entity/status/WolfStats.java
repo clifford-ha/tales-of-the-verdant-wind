@@ -2,8 +2,8 @@ package cliffordha.totvw.entity.status;
 
 import cliffordha.totvw.attachment.*;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
-import cliffordha.totvw.worldgen.dimension.VWDimensions;
-import net.minecraft.core.BlockPos;
+import cliffordha.totvw.attachment.record.IntegerRecord;
+import cliffordha.totvw.enchantment.ArcticWindsEnchantment;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 
 import java.util.List;
@@ -27,7 +27,9 @@ public record WolfStats(
         boolean hasArcticAffliction,
 
         List<NameHolder> trustedPlayers,
-        List<NameHolder> aggressors
+        List<NameHolder> aggressors,
+
+        List<IntegerRecord> integerRecords
 ) {
     public static WolfStats valueOf(Wolf wolf) {
         var hasSoulID = wolf.getAttachedOrElse(WolfAttachment.SOUL_ID, AttachmentUtil.EMPTY_UUID);
@@ -37,12 +39,8 @@ public record WolfStats(
         String OWNER = wolf.getOwner() != null ? wolf.getOwner().getPlainTextName() : "None";
         String OWNER_UUID = wolf.getOwner() != null ? wolf.getOwner().getStringUUID() : "None";
 
-        String IS_VERDANT = wolf.getAttachedOrElse(WolfAttachment.IS_VERDANT_TYPE, false) + "";
-        String BENEDICTION_STACK = wolf.getAttachedOrElse(WolfAttachment.BENEDICTION, 0) + "";
-        String ATTACK_CYCLE = wolf.getAttachedOrElse(WolfAttachment.ATTACK_CYCLE, 0) + "";
-        ReturnPointData returnPoint = wolf.getAttachedOrElse(WolfAttachment.RETURN_POINT, ReturnPointData.DEFAULT);
-        boolean hasReturnPoint = returnPoint.levelKey() != VWDimensions.NONE && !returnPoint.pos().equals(BlockPos.ZERO);
-        String RETURN_POINT = hasReturnPoint ? returnPoint.pos().getX() + ", " + returnPoint.pos().getY() + ", " + returnPoint.pos().getZ() : "None";
+        ReturnPointData returnPoint = ReturnPointData.of(wolf);
+
         return new WolfStats(
                 wolf.getPlainTextName(),
                 wolf.getStringUUID(),
@@ -52,17 +50,19 @@ public record WolfStats(
                 OWNER,
                 OWNER_UUID,
 
-                IS_VERDANT,
-                BENEDICTION_STACK,
-                ATTACK_CYCLE,
+                WolfAttachment.isVerdant(wolf) ? "True" : "False",
+                WolfAttachment.getBenedictionStack(wolf) + "",
+                WolfAttachment.getAttackCycle(wolf) + "",
                 wolf.getAttachedOrElse(WolfAttachment.TRY_SAVE_POINTS, 0),
-                returnPoint.levelKey().identifier().toString(),
-                RETURN_POINT,
-                wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY),
-                wolf.getAttachedOrElse(VWAttachment.ARCTIC_AFFLICTION, 0) > 0,
+                returnPoint.getString(),
+                returnPoint.getStringPos(),
+                Runestone.getType(wolf),
+                ArcticWindsEnchantment.afflictionStack(wolf) > 0,
 
                 WolfAttachment.getTrustedPlayers(wolf),
-                WolfAttachment.getAggressors(wolf)
+                WolfAttachment.getAggressors(wolf),
+
+                IntegerRecord.of(wolf)
         );
     }
 }

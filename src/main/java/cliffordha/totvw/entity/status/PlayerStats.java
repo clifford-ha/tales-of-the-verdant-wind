@@ -3,6 +3,7 @@ package cliffordha.totvw.entity.status;
 import cliffordha.totvw.attachment.HavocData;
 import cliffordha.totvw.attachment.NameHolder;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.util.AtrocityManager;
 import cliffordha.totvw.util.ItemManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -115,8 +116,8 @@ public record PlayerStats(
                 maxOffhandDurability,
 
                 souls.size(),
-                player.getAttachedOrElse(PlayerAttachment.WOLF_ATROCITY_COUNT, 0),
-                player.getAttachedOrElse(PlayerAttachment.VILLAGER_ATROCITY_COUNT, 0),
+                AtrocityManager.getWolfAC(player),
+                AtrocityManager.getVillagerAC(player),
 
                 player.getAttachedOrElse(PlayerAttachment.GENESIS_RUNESTONE_ACQUISITION_COUNT, 0),
 

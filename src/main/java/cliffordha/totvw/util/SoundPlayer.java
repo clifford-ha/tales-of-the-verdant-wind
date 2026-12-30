@@ -16,7 +16,7 @@ public class SoundPlayer {
         entity.level().playSound(entity, entity.blockPosition(), VWSounds.NOTIFY, SoundSource.PLAYERS);
         Player player = StateGetter.resolveRecipient(entity);
         if (player == null) return;
-        if (!player.getAttachedOrElse(PlayerPrefs.ENABLE_NOTIFIERS, VWConfig.get().SYNCED_ENABLE_NOTIFIERS)) return;
+        if (!PlayerPrefs.enableNotifiers(player)) return;
         player.level().playSound(player, player.blockPosition(), VWSounds.NOTIFY, SoundSource.PLAYERS);
     }
     public static void playSound(SoundEvent sound, Entity entity, SoundSource source) {

@@ -28,6 +28,7 @@ public class PlayerAttachment {
     public static final AttachmentType<List<CompoundTag>> WOLF_SOULS = registry.registerCompoundList("wolf_souls", true);
 
     public static final AttachmentType<Integer> GENESIS_RUNESTONE_ACQUISITION_COUNT = registry.registerInt("genesis_runestone_acquisition_count", true);
+    public static final AttachmentType<Integer> TETHER_RUNESTONE_ACQUISITION_COUNT = registry.registerInt("tether_runestone_acquisition_count", true);
 
     public static final AttachmentType<Integer> CD_BLESSING_OF_THE_VERDANT_WIND = registry.registerInt("cd_blessing_of_the_verdant_wind", true);
     public static final AttachmentType<Integer> CD_HAVOC = registry.registerInt("cd_havoc", true);

@@ -1,5 +1,6 @@
 package cliffordha.totvw.client.screen;
 
+import cliffordha.totvw.data.networking.WolfFlags;
 import cliffordha.totvw.item.pages.FTextColor;
 import cliffordha.totvw.data.networking.packets.WolfEventsPayload;
 import cliffordha.totvw.registry.VWColors;
@@ -14,7 +15,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 import static cliffordha.totvw.util.TextFormat.cText;
@@ -38,7 +38,7 @@ public class WolfPageScreen extends WolfTextScreen {
     protected void init() {
         super.init();
 
-        Runestone type = wolf.getAttachedOrElse(WolfAttachment.RUNESTONE_TYPE, Runestone.EMPTY);
+        Runestone type = Runestone.getType(wolf);
         boolean returnMethod = wolf.getAttachedOrElse(WolfAttachment.BENEDICTION, 0) > 0 && ReturnPointData.of(wolf).isValid();
         boolean runestone = !type.equals(Runestone.EMPTY);
 
@@ -49,10 +49,10 @@ public class WolfPageScreen extends WolfTextScreen {
             this.addRenderableWidget(
                     Button.builder(Component.literal("BRP: " + (record ? "Record" : "SavedPos")), b -> {
                                 if (Minecraft.getInstance().hasShiftDown()) {
-                                    ClientPlayNetworking.send(new WolfEventsPayload(List.of(wolf.getId(), 4)));
+                                    ClientPlayNetworking.send(new WolfEventsPayload(wolf.getId(), WolfFlags.REMOVE_RETURN_POINT));
                                     this.onClose();
                                 } else {
-                                    ClientPlayNetworking.send(new WolfEventsPayload(List.of(wolf.getId(), 3)));
+                                    ClientPlayNetworking.send(new WolfEventsPayload(wolf.getId(), WolfFlags.CHANGE_BENEDICTION_RETURN_METHOD));
                                     record = !record;
                                     b.setMessage(Component.literal("BRP: " + (record ? "Record" : "SavedPos")));
                                 }
@@ -72,7 +72,7 @@ public class WolfPageScreen extends WolfTextScreen {
             this.addRenderableWidget(
                     Button.builder(Component.literal("Runestone"), b -> {
                                 if (Minecraft.getInstance().hasShiftDown()) {
-                                    ClientPlayNetworking.send(new WolfEventsPayload(List.of(wolf.getId(), 2)));
+                                    ClientPlayNetworking.send(new WolfEventsPayload(wolf.getId(), WolfFlags.DROP_RUNESTONE));
                                     this.onClose();
                                 } else if (isTether) {
                                     Minecraft.getInstance().setScreenAndShow(new TetherScreen(wolf.getId(), TetherData.of(wolf), this));

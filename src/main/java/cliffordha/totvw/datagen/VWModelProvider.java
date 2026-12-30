@@ -29,11 +29,18 @@ public class VWModelProvider extends FabricModelProvider {
         super(output);
     }
 
-    private static TextureMapping storageBoxTextureMapping(Block block, String topSuffix) {
+    private static TextureMapping barrelTextureMapping(Block block, String topSuffix) {
         return new TextureMapping()
                 .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side"))
                 .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "_bottom"))
                 .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, topSuffix));
+    }
+    private static TextureMapping furnaceTextureMapping(Block block, String frontSuffix) {
+        return new TextureMapping()
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side"))
+                .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, frontSuffix))
+                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "_top"))
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top"));
     }
 
     @Override
@@ -62,11 +69,11 @@ public class VWModelProvider extends FabricModelProvider {
 
         MultiVariant OPEN = BlockModelGenerators.plainVariant(
                 ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX, "_open",
-                        storageBoxTextureMapping(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX, "_top_open"), block.modelOutput)
+                        barrelTextureMapping(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX, "_top_open"), block.modelOutput)
         );
         MultiVariant CLOSED = BlockModelGenerators.plainVariant(
                 ModelTemplates.CUBE_BOTTOM_TOP.create(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX,
-                        storageBoxTextureMapping(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX, "_top"), block.modelOutput)
+                        barrelTextureMapping(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX, "_top"), block.modelOutput)
         );
 
         MultiVariant LODESTONE_WIND_CORE_ACTIVE = BlockModelGenerators.plainVariant(

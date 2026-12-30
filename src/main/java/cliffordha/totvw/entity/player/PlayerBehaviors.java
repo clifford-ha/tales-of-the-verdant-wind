@@ -95,7 +95,7 @@ public class PlayerBehaviors {
                 }
             }
 
-            float HEALTH_THRESHOLD = player.getAttachedOrElse(PlayerPrefs.BENEDICTION_HEALTH_THRESHOLD, VWConfig.get().SYNCED_BENEDICTION_HEALTH_THRESHOLD) * 0.01f;
+            float HEALTH_THRESHOLD = PlayerPrefs.benedictionHealthThreshold(player) * 0.01f;
             if (player.getHealth() <= player.getMaxHealth() * HEALTH_THRESHOLD) {
                 VerdantWindBlessing.triggerBenedictionFromTick(player);
             }

@@ -155,17 +155,14 @@ public class VerdantWindBlessing {
         }
     }
     private static boolean wolfCanShareBenediction(Wolf wolf, Player player) {
-        return wolf.getAttachedOrElse(WolfAttachment.BENEDICTION, 0) > 1
-                && player.getAttachedOrElse(PlayerPrefs.BENEDICTION_SHARE_STACK, VWConfig.get().SYNCED_WOLF_SHARES_BENEDICTION_STACK)
-                && !player.getAttachedOrElse(PlayerPrefs.BENEDICTION_ALWAYS_TRIGGER_BLESSING, VWConfig.get().SYNCED_ALWAYS_TRIGGER_BLESSING);
+        return WolfAttachment.getBenedictionStack(wolf) > 1 && PlayerPrefs.benedictionShareStack(player) && !PlayerPrefs.alwaysTriggerBlessing(player);
     }
     private static boolean canSaveWolf(Player player) {
         return VWEnchantments.entityEnchantmentLVL(player, EquipmentSlot.CHEST, VWEnchantments.BENEDICTION_OF_THE_VERDANT_MOUNTAINS) > 0
                 && player.getAttachedOrElse(PlayerAttachment.CD_BLESSING_OF_THE_VERDANT_WIND, 0) < 1;
     }
     private static float getHealthThreshold(Player player) {
-        return player.getAttachedOrElse(PlayerPrefs.BENEDICTION_HEALTH_THRESHOLD,
-                VWConfig.get().SYNCED_BENEDICTION_HEALTH_THRESHOLD) * 0.01f;
+        return PlayerPrefs.benedictionHealthThreshold(player) * 0.01f;
     }
     private static List<Wolf> getWolvesInRange(ServerLevel level, Player player, double range) {
         List<Wolf> get = level.getEntities(
@@ -173,7 +170,7 @@ public class VerdantWindBlessing {
                 player.getBoundingBox().inflate(range),
                 wolf -> wolf.getOwner() == player
                         && VWEnchantments.getBenediction(wolf)
-                        && wolf.getAttachedOrElse(WolfAttachment.CD_BLESSING_OF_THE_VERDANT_WIND, 0) < 1
+                        && WolfAttachment.getBlessingCD(wolf) < 1
         );
         return get.isEmpty() ? new ArrayList<>() : get;
     }

@@ -25,7 +25,7 @@ loom {
 		}
 
 		client {
-			getProgramArguments().addAll("-Xmx6G", "--user", "CliffordHA", "--uuid", "bbc3dd88-dc6f-4476-9e17-2a1124508504")
+			getProgramArguments().addAll("-Xmx6G", "--user", "CliffordHA", "--uuid", "49c55e871bdd4fceb000af51e2f9a456")
 		}
 	}
 

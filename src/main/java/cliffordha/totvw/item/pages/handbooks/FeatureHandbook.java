@@ -11,6 +11,7 @@ public class FeatureHandbook {
     public static final String titleRevivalByProxy = cText(AQUA, "Revival by Proxy");
     public static final String titleTrustSystem = cText(GOLD, "Alliance [Trust System]");
     public static final String titleTheWakingFog = "The Waking Fog";
+    public static final String titleNolayan = "Nolayan Dimension";
 
     public static String revivalByProxy() {
         return
@@ -64,7 +65,7 @@ public class FeatureHandbook {
                 "Holding any bed then interacting it with your wolf companion will set a Benediction Return Point for them. When they get knocked down and said return point is present and valid, wolf will attempt to teleport to the return point. If said position is invalid, they will be recorded instead."
                 + nextParagraph
 
-                + "However, if you are not present when your wolf gets knocked down, override this and record them instead. The recorded wolves will respawn when you load back in."
+                + "However, if you are not present when your wolf gets knocked down, override this and value them instead. The recorded wolves will respawn when you load back in."
                 ;
     }
     public static String trustSystemInfo() {
@@ -88,6 +89,10 @@ public class FeatureHandbook {
                 + "• Have the Benediction of the Verdant Mountains enchantment" + nextLine
                 + "• Wind Veil or Blessing of the Verdant Wind effect is active" + nextLine
                 + "• Staying close to a Lodestone Wind Core";
+    }
+    public static String nolayanDimension() {
+        return
+                "A new dimension only accessible through other means... It is the result of a fracture that leaked from the Fragmented World, a foggy and sometimes dense forest where the wolves roam. Perhaps you can find other mobs that are affected here...";
     }
 
 

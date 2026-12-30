@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class VillagerInteractions {
     public static InteractionResult handleInteraction(ServerLevel level, Player player, LivingEntity entity, ItemStack stack) {
-        int atrocityCount = AtrocityManager.getVillagerAtrocityCount(player);
+        int atrocityCount = AtrocityManager.getVillagerAC(player);
         if (atrocityCount > 20) {
             return tryVillagerInteract(player, entity);
         }

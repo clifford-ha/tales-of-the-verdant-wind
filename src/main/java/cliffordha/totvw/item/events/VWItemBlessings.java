@@ -129,7 +129,7 @@ public class VWItemBlessings {
             sendToChat(player, VWColors.VERDANT_WIND, "Granted: §n" + effect.getRegisteredName().replaceAll("^[^:]*:", "").toUpperCase() + "§r (§eEnhanced§r) for §e" + targetDurationSec + "§r sec");
         } else {
             sendToChat(player, VWColors.VERDANT_WIND, "Granted: §n" + effect.getRegisteredName().replaceAll("^[^:]*:", "").toUpperCase() + "§r for §e" + targetDurationSec + "§r sec");}
-        VWParticles.showBlessingParticle(player, 2);
+        VWParticles.showBlessingParticle(player.level(), player, 2);
         playSound(SoundEvents.ENCHANTMENT_TABLE_USE, player, SoundSource.AMBIENT);
         playNotif(player);
 

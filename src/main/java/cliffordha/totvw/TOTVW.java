@@ -1,20 +1,32 @@
 package cliffordha.totvw;
 
 import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Optional;
 import java.util.UUID;
 
 public class TOTVW {
     public static final String MOD_ID = "tales-of-the-verdant-wind";
     public static final String MOD_NAME_LONG = "Tales of the Verdant Wind";
     public static final String MOD_NAME = "TOTVW";
-    static final String CLIENT_ARGS = "--user CliffordHA --uuid bbc3dd88-dc6f-4476-9e17-2a1124508504";
-    public static final UUID TEST_UUID = UUID.fromString("bbc3dd88-dc6f-4476-9e17-2a1124508504");
+    public static final String CLIENT_ARGS = "--user CliffordHA --uuid 49c55e87-1bdd-4fce-b000-af51e2f9a456";
+    public static final UUID TEST_UUID = UUID.fromString("49c55e87-1bdd-4fce-b000-af51e2f9a456");
 
-    public static final String VERSION = FabricLoader.getInstance().getModContainer(TOTVW.MOD_ID).get().getMetadata().getVersion().getFriendlyString();
+    public static String getVersion() {
+        Optional<ModContainer> container = FabricLoader.getInstance().getModContainer(MOD_ID);
+        if (container.isPresent()) {
+            return container.get().getMetadata().getVersion().getFriendlyString();
+        } else {
+            return "Unknown";
+        }
+    }
+    public static boolean isBeta() {
+        return getVersion().contains("beta");
+    }
 
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MOD_NAME);

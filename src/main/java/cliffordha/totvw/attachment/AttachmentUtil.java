@@ -1,6 +1,7 @@
 package cliffordha.totvw.attachment;
 
 import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.attachment.record.IntegerRecord;
 import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -159,6 +160,15 @@ public class AttachmentUtil {
                 builder -> builder.persistent(TetherData.CODEC)
                         .syncWith(ByteBufCodecs.fromCodecTrusted(TetherData.CODEC), AttachmentSyncPredicate.all())
                         .initializer(() -> TetherData.EMPTY)
+        );
+    }
+    public AttachmentType<List<IntegerRecord>> registerMobRecord(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(prefix + name),
+                builder -> builder.persistent(IntegerRecord.CODEC.listOf())
+                        .syncWith(ByteBufCodecs.fromCodecTrusted(IntegerRecord.CODEC.listOf()), AttachmentSyncPredicate.all())
+                        .copyOnDeath()
+                        .initializer(ArrayList::new)
         );
     }
     public AttachmentType<WakingFog> registerWakingFog(String name) {

@@ -41,7 +41,7 @@ public class VWBiomeTags extends FabricTagsProvider<Biome> {
                 .add(biome(VWBiomes.VERDANT_FOREST));
 
         getOrCreateRawBuilder(FOREST_WHERE_WOLVES_HOWL)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location())
+                .addTag(IS_VERDANT_BIOMES.location())
                 .add(biome(Biomes.FOREST))
                 .add(biome(Biomes.FLOWER_FOREST))
                 .add(biome(Biomes.DARK_FOREST));
@@ -65,16 +65,16 @@ public class VWBiomeTags extends FabricTagsProvider<Biome> {
                 .add(biome(VWBiomes.VERDANT_MOUNTAINS));
 
         getOrCreateRawBuilder(BiomeTags.HAS_BURIED_TREASURE)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
 
         getOrCreateRawBuilder(BiomeTags.HAS_JUNGLE_TEMPLE)
                 .add(biome(VWBiomes.VERDANT_FOREST));
 
         getOrCreateRawBuilder(BiomeTags.HAS_MINESHAFT)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
 
         getOrCreateRawBuilder(BiomeTags.HAS_PILLAGER_OUTPOST)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
 
         getOrCreateRawBuilder(BiomeTags.HAS_RUINED_PORTAL_MOUNTAIN)
                 .add(biome(VWBiomes.VERDANT_MOUNTAINS));
@@ -83,22 +83,28 @@ public class VWBiomeTags extends FabricTagsProvider<Biome> {
                 .add(biome(VWBiomes.VERDANT_FOREST));
 
         getOrCreateRawBuilder(BiomeTags.HAS_STRONGHOLD)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
+        
+        getOrCreateRawBuilder(BiomeTags.IS_DEEP_OCEAN)
+                .addTag(IS_VERDANT_BIOMES.location());
 
         getOrCreateRawBuilder(BiomeTags.HAS_SWAMP_HUT)
                 .add(biome(VWBiomes.VERDANT_FOREST));
 
         getOrCreateRawBuilder(BiomeTags.HAS_TRIAL_CHAMBERS)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
 
         getOrCreateRawBuilder(BiomeTags.PRODUCES_CORALS_FROM_BONEMEAL)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
 
         getOrCreateRawBuilder(BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
 
         getOrCreateRawBuilder(BiomeTags.SPAWNS_COLD_VARIANT_FROGS)
-                .addTag(VWBiomeTags.IS_VERDANT_BIOMES.location());
+                .addTag(IS_VERDANT_BIOMES.location());
+
+        getOrCreateRawBuilder(BiomeTags.HAS_ABANDONED_CAMP_SNOWY_TAIGA)
+                .addTag(IS_VERDANT_BIOMES.location());
 
     }
 

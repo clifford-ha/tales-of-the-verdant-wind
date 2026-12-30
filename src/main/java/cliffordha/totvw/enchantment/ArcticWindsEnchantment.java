@@ -1,6 +1,7 @@
 package cliffordha.totvw.enchantment;
 
 import cliffordha.totvw.datagen.VWDamageTypes;
+import cliffordha.totvw.entity.wolf.WolfEffects;
 import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.TextPopup;
@@ -22,20 +23,27 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
 import static cliffordha.totvw.util.SoundPlayer.playSound;
 import static cliffordha.totvw.util.StateGetter.*;
 
-public class ArcticWindsEffect {
-    public static void run(Wolf wolf, ServerLevel level, int enchantmentLevel) {
+public class ArcticWindsEnchantment  extends EnchantmentEffect implements EnchantmentManager {
+    public ArcticWindsEnchantment(ServerLevel level, Wolf wolf, LivingEntity target, boolean exclusive) {
+        super(level, wolf, target, exclusive);
+        record = WolfEnchantmentRecord.of(wolf);
+        enchantmentLevel = record.getArcticWinds();
+    }
+
+    @Override
+    public void tick() {
         applyEnvironmentEffects(wolf, level);
         if (flashFreezeStack(wolf) < 100) {
             int generate = isInBiome(wolf, BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS) ? 2 : 1;
@@ -57,84 +65,91 @@ public class ArcticWindsEffect {
             }
         }
     }
-    private static void getStacksFromAfflictedFriendlyWolves(Wolf wolf, Wolf afflicted) {
-        setFlashFreeze(wolf, afflictionStack(afflicted));
-        afflicted.removeAttached(VWAttachment.ARCTIC_AFFLICTION);
-    }
-    public static void applyEffectsOnHit(Wolf wolf, LivingEntity victim, ServerLevel level, int enchantmentLevel, boolean exclusive) {
-        RandomSource random = level.getRandom();
-        int flashFreeze = flashFreezeStack(wolf);
-        int trigger = inColdEnv(victim) ? 1 : 2;
-        int applyAffliction = inColdEnv(victim) ? 2 : 1;
 
-        if (flashFreeze > 0 && afflictionStack(victim) < 24) {
-            setAffliction(victim, applyAffliction + Math.min(enchantmentLevel, 3));
+    @Override
+    public void postAttack() {
+        int flashFreeze = flashFreezeStack(wolf);
+        int trigger = inColdEnv(target) ? 1 : 2;
+        int applyAffliction = inColdEnv(target) ? 2 : 1;
+
+        if (flashFreeze > 0 && afflictionStack(target) < 24) {
+            setAffliction(target, applyAffliction + Math.min(enchantmentLevel, 3));
             setFlashFreeze(wolf, -1);
         }
 
-        int scorching = victim.getAttachedOrElse(VWAttachment.SCORCHING_HEAT, 0);
+        int scorching = target.getAttachedOrElse(VWAttachment.SCORCHING_HEAT, 0);
         if (scorching >= 3) {
-            applyThermalBurn(level, wolf, victim, scorching * trigger);
+            applyThermalBurn(scorching * trigger);
 
         } else {
             boolean applyFrostBound = flashFreeze > 0 && random.nextFloat() < enchantmentLevel * 0.21f;
-            if (victim.isInWaterOrRain()) applyFrostBound = random.nextFloat() < 0.8f;
+            if (target.isInWaterOrRain()) applyFrostBound = random.nextFloat() < 0.8f;
 
             if (applyFrostBound) {
-                TextPopup.showBold(victim, "Frostbound!", VWColors.ARCTIC_WINDS);
-                setFrostBound(victim, 1);
+                TextPopup.showBold(target, "Frostbound!", VWColors.ARCTIC_WINDS);
+                setFrostBound(target, 1);
                 if (exclusive) setFlashFreeze(wolf, -trigger);
-                setAffliction(victim, -trigger);
-                playSound(SoundEvents.PLAYER_HURT_FREEZE, victim, SoundSource.HOSTILE);
+                setAffliction(target, -trigger);
+                playSound(SoundEvents.PLAYER_HURT_FREEZE, target, SoundSource.HOSTILE);
             }
         }
 
-        int affliction = afflictionStack(victim);
+        int affliction = afflictionStack(target);
         if (affliction > 0) {
-            if (isDimension(victim, VWDimensions.NETHER)) {
+            if (isDimension(target, Level.NETHER)) {
                 if (random.nextFloat() < affliction * 0.06 && affliction >= 9) {
                     float dmg = Math.max(affliction + trigger, affliction * 0.6f);
-                    applyThermalBurn(level, wolf, victim, getDMGValue(victim, dmg));
+                    applyThermalBurn(getDMGValue(target, dmg));
                 }
             } else {
                 if (random.nextFloat() < affliction * 0.025) {
-                    int afflictionReduction = inColdEnv(victim) ? -5 : -7;
+                    int afflictionReduction = inColdEnv(target) ? -5 : -7;
 
-                    if (victim.isOnFire() || victim.isInLava()) {
-                        applyThermalBurn(level, wolf, victim, Math.max(affliction + trigger, 4));
+                    if (target.isOnFire() || target.isInLava()) {
+                        applyThermalBurn(Math.max(affliction + trigger, 4));
 
                     } else {
-                        float damage = getDMGValue(victim, Math.clamp(random.nextInt(affliction), 2, 6) + trigger);
+                        float damage = getDMGValue(target, Math.clamp(random.nextInt(affliction), 2, 6) + trigger);
                         float size = 1.3f + random.nextFloat();
-                        victim.hurtServer(level, VWDamageTypes.winterShock(level), damage);
-                        TextPopup.showBold(wolf, victim, "Wintershock! " + Mth.floor(damage), VWColors.ARCTIC_WINDS, size);
-                        setAffliction(victim, afflictionReduction);
-                        EffectManager.sendParticles(VWParticles.EXT_SNOWFLAKE, level, victim.blockPosition(), 2, 1.5);
+                        WolfEffects.applyFinalDamage(wolf, target, VWDamageTypes.WINTERBREEZE_SHOCK, damage, true);
+                        TextPopup.showBold(wolf, target, "Wintershock! " + Mth.floor(damage), VWColors.ARCTIC_WINDS, size);
+                        setAffliction(target, afflictionReduction);
+                        EffectManager.sendParticles(VWParticles.EXT_SNOWFLAKE, level, target.blockPosition(), 2, 1.5);
                     }
                 }
             }
         }
         setFlashFreeze(wolf, -trigger);
     }
-    public static void applyThermalBurn(ServerLevel level, Wolf wolf, LivingEntity entity, float initial) {
-        float damage =  getDMGValue(entity, initial);
-        entity.hurtServer(level, VWDamageTypes.thermalBurn(level), damage);
-        if (afflictionStack(entity) > 5) {
-            setAffliction(entity, -5);
+
+    @Override
+    public String getRunner() {
+        return "Arctic Winds";
+    }
+
+    private static void getStacksFromAfflictedFriendlyWolves(Wolf wolf, Wolf afflicted) {
+        setFlashFreeze(wolf, afflictionStack(afflicted));
+        afflicted.removeAttached(VWAttachment.ARCTIC_AFFLICTION);
+    }
+    public void applyThermalBurn(float initial) {
+        float damage =  getDMGValue(target, initial);
+        WolfEffects.applyFinalDamage(wolf, target, VWDamageTypes.THERMAL_BURN, damage, true);
+        if (afflictionStack(target) > 5) {
+            setAffliction(target, -5);
         }
-        int scorched = entity.getAttachedOrElse(VWAttachment.SCORCHING_HEAT, 0);
+        int scorched = target.getAttachedOrElse(VWAttachment.SCORCHING_HEAT, 0);
         if (scorched >= 3) {
-            entity.setAttached(VWAttachment.SCORCHING_HEAT, scorched - 3);
+            target.setAttached(VWAttachment.SCORCHING_HEAT, scorched - 3);
         }
 
         if (damage < 10) {
-            TextPopup.show(wolf, entity, "Thermal Burn! " + Mth.floor(damage), VWColors.IGNITION);
+            TextPopup.show(wolf, target, "Thermal Burn! " + Mth.floor(damage), VWColors.IGNITION);
         } else {
-            TextPopup.showBold(wolf, entity, "Thermal Burn! " + Mth.floor(damage), VWColors.IGNITION, 1.3f + random.nextFloat());
+            TextPopup.showBold(wolf, target, "Thermal Burn! " + Mth.floor(damage), VWColors.IGNITION, 1.3f + random.nextFloat());
         }
 
-        EffectManager.sendParticles(ParticleTypes.LAVA, level, entity.blockPosition(), 9, 0.5);
-        playSound(SoundEvents.FIRE_EXTINGUISH, entity, SoundSource.NEUTRAL);
+        EffectManager.sendParticles(ParticleTypes.LAVA, level, target.blockPosition(), 9, 0.5);
+        if (exclusive) playSound(SoundEvents.FIRE_EXTINGUISH, target, SoundSource.NEUTRAL);
 
     }
     private static float getDMGValue(LivingEntity entity, float initial) {
@@ -165,7 +180,7 @@ public class ArcticWindsEffect {
         }
     }
     private static void applyEnvironmentEffects(Wolf wolf, ServerLevel level) {
-        if (isDimension(wolf, VWDimensions.NETHER)) return;
+        if (isDimension(wolf, Level.NETHER)) return;
         int enchantmentLVL = VWEnchantments.getArcticWinds(wolf);
         List<Wolf> wolves = level.getEntitiesOfClass(Wolf.class,
                 scanArea(wolf, 8),
@@ -223,7 +238,7 @@ public class ArcticWindsEffect {
 
 
     public static boolean inColdEnv(LivingEntity entity) {
-        return isInBiome(entity, BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS) || isDimension(entity, VWDimensions.END);
+        return isInBiome(entity, BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS) || isDimension(entity, Level.END);
     }
     public static void setFrostBound(LivingEntity entity, int amount) {
         setStack(entity, VWAttachment.FROST_BOUND_TIMER, amount, 3);
@@ -245,7 +260,7 @@ public class ArcticWindsEffect {
             entity.removeAttached(type);
         }
     }
-    private static int flashFreezeStack(Wolf wolf) {
+    public static int flashFreezeStack(Wolf wolf) {
         return wolf.getAttachedOrElse(WolfAttachment.FLASH_FREEZE_STACK, 0);
     }
     public static int afflictionStack(LivingEntity entity) {

@@ -27,7 +27,7 @@ public class EnchantmentHandbook {
     public static final String titleArcticWinds = "Wolf Effect: " + cText(AQUA, "Arctic Winds");
 
     public static String benedictionInfo(Player player) {
-        String HEALTH_THRESHOLD = (player.getAttachedOrElse(PlayerPrefs.BENEDICTION_HEALTH_THRESHOLD, VWConfig.get().SYNCED_BENEDICTION_HEALTH_THRESHOLD)) + "%";
+        String HEALTH_THRESHOLD = PlayerPrefs.benedictionHealthThreshold(player) + "%";
 
         return
                 "The core enchantment addition that will provide access to features that are related to the Verdant Mountains, as well as the key to unlocking the full potential of other enchantments. This enchantment also gives " + cText(DARK_AQUA, "+3 ") + descAttackDMG + "."

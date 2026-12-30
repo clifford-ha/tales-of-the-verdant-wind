@@ -58,7 +58,7 @@ public class SkillManager {
         }
     }
     private static boolean cannotPlaySound(Player player) {
-        return !player.getAttachedOrElse(PlayerPrefs.ENABLE_NOTIFIERS, VWConfig.get().SYNCED_ENABLE_NOTIFIERS);
+        return !PlayerPrefs.enableNotifiers(player);
     }
 
     public static void processCDNotify(LivingEntity entity, SkillDefinition... skill) {

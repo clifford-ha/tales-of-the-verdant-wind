@@ -9,6 +9,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 
 import static cliffordha.totvw.TOTVW.sendClassRegisterLog;
 
@@ -26,8 +27,10 @@ public class VWParticles {
     private static SimpleParticleType registerParticle(String name) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, TOTVW.registerID(name), FabricParticleTypes.simple());
     }
-    public static void showBlessingParticle(LivingEntity entity, int frequency) {
-        if (!(entity.level() instanceof ServerLevel level)) return;
+    public static void showBlessingParticle(Level level, LivingEntity entity, int frequency) {
+        if (level instanceof ServerLevel serverLevel) showBlessingParticle(serverLevel, entity, frequency);
+    }
+    public static void showBlessingParticle(ServerLevel level, LivingEntity entity, int frequency) {
         DustParticleOptions dust = new DustParticleOptions(VWColors.VERDANT_WIND, level.getRandom().nextFloat() + 0.5f);
         EffectManager.sendParticles(dust, level, entity.blockPosition(), 4 * (frequency + 1), 1);
     }

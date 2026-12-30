@@ -1,7 +1,7 @@
 package cliffordha.totvw.entity;
 
-import cliffordha.totvw.enchantment.ArcticWindsEffect;
-import cliffordha.totvw.enchantment.WitheringEffect;
+import cliffordha.totvw.enchantment.ArcticWindsEnchantment;
+import cliffordha.totvw.enchantment.WitheringEnchantment;
 import cliffordha.totvw.registry.VWParticles;
 import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
@@ -18,11 +18,11 @@ import static cliffordha.totvw.util.StateGetter.isDimension;
 public class LivingEntityTickMixin {
     public static void tick(ServerLevel level, LivingEntity entity) {
         if (entity instanceof Wolf wolf && wolf.hasAttached(WolfAttachment.FRAGMENT_DATA)) {
-            EffectManager.sendParticles(WitheringEffect.FRAGMENT_PARTICLE, level, wolf.blockPosition(), 1, 0.7);
+            EffectManager.sendParticles(WitheringEnchantment.FRAGMENT_PARTICLE, level, wolf.blockPosition(), 1, 0.7);
         }
 
-        int affliction = ArcticWindsEffect.afflictionStack(entity);
-        boolean frostBound = ArcticWindsEffect.frostBoundStack(entity) > 0;
+        int affliction = ArcticWindsEnchantment.afflictionStack(entity);
+        boolean frostBound = ArcticWindsEnchantment.frostBoundStack(entity) > 0;
         BlockPos frostBoundPos = entity.getAttachedOrElse(VWAttachment.FROST_BOUND_POS, entity.blockPosition());
         if (frostBound) {
             entity.snapTo(new Vec3(frostBoundPos));
@@ -38,7 +38,7 @@ public class LivingEntityTickMixin {
         if (level.getGameTime() % 20 == 0) {
             int frostboundTimer = entity.getAttachedOrElse(VWAttachment.FROST_BOUND_TIMER, 0);
             if (frostboundTimer > 0) {
-                ArcticWindsEffect.setFrostBound(entity, -1);
+                ArcticWindsEnchantment.setFrostBound(entity, -1);
 
             } else if (entity.hasAttached(VWAttachment.FROST_BOUND_POS)) {
                 entity.removeAttached(VWAttachment.FROST_BOUND_POS);
@@ -46,8 +46,8 @@ public class LivingEntityTickMixin {
         }
 
         if (level.getGameTime() % 100 == 0) {
-            if (affliction > 0 && !ArcticWindsEffect.inColdEnv(entity)) {
-                ArcticWindsEffect.setAffliction(entity, -1);
+            if (affliction > 0 && !ArcticWindsEnchantment.inColdEnv(entity)) {
+                ArcticWindsEnchantment.setAffliction(entity, -1);
             }
 
             boolean temperateEnv = level.getBiome(entity.blockPosition()).value().getBaseTemperature() > 1.8f;

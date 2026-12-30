@@ -108,7 +108,7 @@ public class TextPopup {
     private static void showWolfMain(Wolf caller, LivingEntity target, String name, int rgb, double size, boolean bold) {
         if (!(caller.getOwner() instanceof LivingEntity owner)) return;
         if (caller.distanceTo(owner) > 32) return;
-        if (!owner.getAttachedOrElse(PlayerPrefs.SHOW_WOLF_EFFECT_INDICATORS, VWConfig.get().SYNCED_SHOW_WOLF_EFFECT_INDICATORS)) return;
+        if (!PlayerPrefs.showWolfEffectIndicators(owner)) return;
         showMain(target, name, rgb, size, bold);
     }
     private static void showOtherMain(LivingEntity target, String name, int rgb, double size, boolean bold) {

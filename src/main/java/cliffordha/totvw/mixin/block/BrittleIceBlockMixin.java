@@ -1,6 +1,6 @@
 package cliffordha.totvw.mixin.block;
 
-import cliffordha.totvw.enchantment.ArcticWindsEffect;
+import cliffordha.totvw.enchantment.ArcticWindsEnchantment;
 import cliffordha.totvw.registry.VWEnchantments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -21,7 +21,7 @@ public class BrittleIceBlockMixin {
         boolean isWolfWithArcticWinds = entity instanceof Wolf wolf
                 && VWEnchantments.getArcticWinds(wolf) > 0;
         boolean entityHasArcticDebuff = entity instanceof LivingEntity livingEntity
-                && (ArcticWindsEffect.afflictionStack(livingEntity) > 0 || ArcticWindsEffect.frostBoundStack(livingEntity) > 0);
+                && (ArcticWindsEnchantment.afflictionStack(livingEntity) > 0 || ArcticWindsEnchantment.frostBoundStack(livingEntity) > 0);
         cir.setReturnValue(!(entityHasArcticDebuff || isWolfWithArcticWinds));
     }
 }

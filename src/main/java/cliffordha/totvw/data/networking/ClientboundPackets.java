@@ -30,14 +30,14 @@ public class ClientboundPackets {
             Player player = context.client().player;
             if (player == null) return;
 
-            int flag = payload.flag();
+            ScreenFlags flag = payload.screenFlags();
             switch (flag) {
-                case PlayerFlags.SCREEN_FADE_IN -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_IN);
-                case PlayerFlags.SCREEN_FADE_OUT ->  player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_OUT);
-                case PlayerFlags.SCREEN_FADE_IN_FAST -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_IN_FAST);
-                case PlayerFlags.SCREEN_FADE_OUT_FAST -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_OUT_FAST);
-                case PlayerFlags.SCREEN_FADE_IN_SLOW -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_IN_SLOW);
-                case PlayerFlags.SCREEN_FADE_OUT_SLOW -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_OUT_SLOW);
+                case FADE_IN -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_IN);
+                case FADE_OUT ->  player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_OUT);
+                case FADE_IN_FAST -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_IN_FAST);
+                case FADE_OUT_FAST -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_OUT_FAST);
+                case FADE_IN_SLOW -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_IN_SLOW);
+                case FADE_OUT_SLOW -> player.setAttached(PlayerAttachment.COLOR_FADE, ColorFade.FADE_OUT_SLOW);
             }
         });
         ClientPlayNetworking.registerGlobalReceiver(ConfirmAlliance.TYPE, (payload, context) -> {

@@ -8,10 +8,12 @@ import cliffordha.totvw.attachment.entity.VillagerAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
 
+import cliffordha.totvw.util.AtrocityManager;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.*;
@@ -52,7 +54,7 @@ public class VillagerEntityMixin {
 
         if (spawnReason == EntitySpawnReason.BREEDING) {
             villager.setVillagerData(villager.getVillagerData().withProfession(level.registryAccess(), VillagerProfession.NONE));
-            if (inVerdant || villager.getAttachedOrElse(VillagerAttachment.IS_VERDANT_TYPE, false)) {
+            if (inVerdant) {
                 villager.setAttached(VillagerAttachment.IS_VERDANT_TYPE, true);
             }
         }
@@ -66,12 +68,12 @@ public class VillagerEntityMixin {
     @Inject(method = "tick", at = @At("HEAD"))
     private void onTick(CallbackInfo ci) {
         Villager villager = (Villager) (Object) this;
-        Level level = villager.level();
-        boolean isVerdant = villager.getAttachedOrElse(VillagerAttachment.IS_VERDANT_TYPE, false);
+        if (!(villager.level() instanceof ServerLevel level)) return;
+        boolean isVerdant = VillagerAttachment.isVerdant(villager);
         boolean isVerdantCleric = isVerdant && hasProfession(villager, VillagerProfession.CLERIC);
         boolean hasProfession = !hasProfession(villager, VillagerProfession.NONE) || !hasProfession(villager, VillagerProfession.NITWIT);
 
-        int discountReroll = villager.getAttachedOrElse(VillagerAttachment.CD_DISCOUNT_REROLL, 0);
+        int discountReroll = VillagerAttachment.getDiscountRerollCD(villager);
 
         if (level.getGameTime() % 20 == 0) {
             if (hasProfession && isVerdant && discountReroll <= 0) {
@@ -79,7 +81,7 @@ public class VillagerEntityMixin {
                 float MAX_MODIFIER = 0.5f;
                 float BONUS = isInBiome(villager, VWBiomeTags.IS_VERDANT_BIOMES) ? 0.30f : 0.0f;
 
-                float modifier = MIN_MODIFIER + villager.level().getRandom().nextFloat() * (MAX_MODIFIER + BONUS) - MIN_MODIFIER;
+                float modifier = MIN_MODIFIER + level.getRandom().nextFloat() * (MAX_MODIFIER + BONUS) - MIN_MODIFIER;
                 villager.setAttached(VillagerAttachment.DISCOUNT_MODIFIER, modifier);
                 villager.setAttached(VillagerAttachment.CD_DISCOUNT_REROLL, 1440);
             }
@@ -87,18 +89,16 @@ public class VillagerEntityMixin {
         }
         if (isVerdantCleric) {
             if (level.getGameTime() % 20 == 0) {
-                depleteCD(villager, VillagerAttachment.CD_HEAL_OTHERS);
-                depleteCD(villager, VillagerAttachment.CD_HEAL_WOLF);
-                depleteCD(villager, VillagerAttachment.CD_HEAL_IRON_GOLEM);
+                depleteCD(villager, VillagerAttachment.CD_HEAL_OTHERS, VillagerAttachment.CD_HEAL_WOLF, VillagerAttachment.CD_HEAL_IRON_GOLEM);
             }
             if (level.getGameTime() % 60 == 0) {
-                int CD_HEAL_OTHERS = villager.getAttachedOrElse(VillagerAttachment.CD_HEAL_OTHERS, 0);
-                int CD_HEAL_WOLF = villager.getAttachedOrElse(VillagerAttachment.CD_HEAL_WOLF, 0);
-                int CD_HEAL_GOLEM = villager.getAttachedOrElse(VillagerAttachment.CD_HEAL_IRON_GOLEM, 0);
+                int CD_HEAL_OTHERS = VillagerAttachment.getOtherHealCD(villager);
+                int CD_HEAL_WOLF = VillagerAttachment.getWolfHealCD(villager);
+                int CD_HEAL_GOLEM = VillagerAttachment.getIronGolemHealCD(villager);
 
                 int villagerCount = getVillagerCount(villager);
                 float healStrength = villagerCount >= 3 ? villager.getHealth() * 0.3f + (0.1f * villagerCount) : villager.getHealth() * 0.3f;
-                double speed = 0.75;
+                double speed = 1.3;
 
                 if (CD_HEAL_OTHERS <= 0) {
                     List<Villager> villagerList = level.getEntities(EntityTypes.VILLAGER, scanner(villager, 24),
@@ -115,7 +115,7 @@ public class VillagerEntityMixin {
                 }
 
                 if (CD_HEAL_WOLF <= 0) {
-                    List<Wolf> wolves = villager.level().getEntities(EntityTypes.WOLF, scanner(villager, 16),
+                    List<Wolf> wolves = level.getEntities(EntityTypes.WOLF, scanner(villager, 16),
                             wolf -> wolf.isAlive()
                                     && !wolf.isTame()
                                     && wolf.getHealth() < wolf.getMaxHealth() * 0.9f
@@ -129,12 +129,13 @@ public class VillagerEntityMixin {
                         villager.lookAt(wolf, 10, 10);
                         wolf.heal(healStrength);
                         wolf.setAttached(WolfAttachment.TRY_SAVE_POINTS, currentPoints - 1);
+                        wolf.setAttached(WolfAttachment.IS_VILLAGE_GUARD, true);
                         villager.setAttached(VillagerAttachment.CD_HEAL_WOLF, 60);
                         healEffect(level, villager, wolf);
                     }
                 }
                 if (CD_HEAL_GOLEM <= 0) {
-                    List<IronGolem> golems = villager.level().getEntities(EntityTypes.IRON_GOLEM, scanner(villager, 16),
+                    List<IronGolem> golems = level.getEntities(EntityTypes.IRON_GOLEM, scanner(villager, 16),
                             golem -> golem.isAlive()
                                     && golem.getHealth() < golem.getMaxHealth() * 0.75f);
 
@@ -154,36 +155,39 @@ public class VillagerEntityMixin {
     @Inject(method = "updateSpecialPrices", at = @At("TAIL"))
     private void villagerVerdantTrades(Player player, CallbackInfo ci) {
         Villager villager = (Villager) (Object) this;
-        if (!villager.getAttachedOrElse(VillagerAttachment.IS_VERDANT_TYPE, false)) return;
-        if (player.getAttachedOrElse(PlayerAttachment.VILLAGER_ATROCITY_COUNT, 0) > 20) return;
+        if (VillagerAttachment.isVerdant(villager) && AtrocityManager.getVillagerAC(player) < 20) {
 
-        float modifier = villager.getAttachedOrElse(VillagerAttachment.DISCOUNT_MODIFIER, 0.0f);
+            float modifier = VillagerAttachment.getDiscountModifier(villager);
 
-        for (MerchantOffer offer : villager.getOffers()) {
-            int costReduction = (int) Math.floor(modifier * (double) offer.getBaseCostA().getCount());
-            offer.addToSpecialPriceDiff(-Math.max(costReduction, 1));
+            for (MerchantOffer offer : villager.getOffers()) {
+                int costReduction = (int) Math.floor(modifier * (double) offer.getBaseCostA().getCount());
+                offer.addToSpecialPriceDiff(-Math.max(costReduction, 1));
+            }
+        }
+    }
+
+    @SafeVarargs
+    @Unique
+    private static void depleteCD(Villager villager, AttachmentType<Integer>... cooldowns) {
+        for (AttachmentType<Integer> cd : cooldowns) {
+            if (VWConfig.get().SERVER_OTHER_COOLDOWNS) {
+                SkillManager.depleteCooldown(villager, cd);
+            } else {
+                villager.setAttached(cd, 0);
+            }
         }
     }
 
     @Unique
-    private static void depleteCD(Villager villager, AttachmentType<Integer> cooldown) {
-        if (VWConfig.get().SERVER_OTHER_COOLDOWNS) {
-            SkillManager.depleteCooldown(villager, cooldown);
-        } else {
-            villager.setAttached(cooldown, 0);
-        }
-    }
-
-    @Unique
-    private static void healEffect(Level level, Villager villager, LivingEntity entity) {
+    private static void healEffect(ServerLevel level, Villager villager, LivingEntity entity) {
         float random = 0.5f + level.getRandom().nextFloat();
         if (entity.is(EntityTypes.IRON_GOLEM)) {
             entity.playSound(SoundEvents.IRON_GOLEM_REPAIR, random, random);
-            VWParticles.showBlessingParticle(villager, 4);
+            VWParticles.showBlessingParticle(level, villager, 4);
         } else {
             villager.playSound(SoundEvents.ENCHANTMENT_TABLE_USE, random, random);
-            VWParticles.showBlessingParticle(villager, 1);
-            VWParticles.showBlessingParticle(entity, 4);
+            VWParticles.showBlessingParticle(level, villager, 1);
+            VWParticles.showBlessingParticle(level, entity, 4);
         }
     }
 

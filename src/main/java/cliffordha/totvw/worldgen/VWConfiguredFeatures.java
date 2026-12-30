@@ -75,7 +75,7 @@ public class VWConfiguredFeatures {
         RuleTest stoneReplaceableRule = new BlockMatchTest(Blocks.STONE);
         RuleTest deepslateReplaceableRule = new BlockMatchTest(Blocks.DEEPSLATE);
 
-        List<BlockReplacement> oreVerixiumTargetList = List.of(BlockReplacement.replace(stoneReplaceableRule, Blocks.DIAMOND_ORE.defaultBlockState()), BlockReplacement.replace(deepslateReplaceableRule, Blocks.DEEPSLATE_DIAMOND_ORE.defaultBlockState()));
+        List<BlockReplacement> oreVerixiumTargetList = List.of(BlockReplacement.replace(stoneReplaceableRule, VWBlocks.VERIXIUM_STONE_ORE.defaultBlockState()), BlockReplacement.replace(deepslateReplaceableRule, VWBlocks.VERIXIUM_DEEPSLATE_ORE.defaultBlockState()));
 
         register(context, VERIXIUM_ORE_LARGE_CONFIGURED_KEY, new OreFeature(oreVerixiumTargetList, 8, 0.4f));
         register(context, VERIXIUM_ORE_SMALL_CONFIGURED_KEY, new OreFeature(oreVerixiumTargetList, 4, 0.0f));

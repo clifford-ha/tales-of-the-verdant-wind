@@ -1,7 +1,6 @@
 package cliffordha.totvw.entity.mechanics;
 
 import cliffordha.totvw.TOTVW;
-import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.entity.WolfBenedictionHelper;
 import cliffordha.totvw.item.custom.SoulRunestonePlate;
 import cliffordha.totvw.registry.VWColors;
@@ -55,7 +54,7 @@ public class RevivalByProxy {
 
         if (!hasTotem || (damageSource.is(DamageTypes.FELL_OUT_OF_WORLD) && !PlayerAttachment.hasWolfSoul(player))) {
             if (damageSource.is(DamageTypes.GENERIC_KILL)) return true;
-            if (!player.getAttachedOrElse(PlayerPrefs.BENEDICTION_SHARE_STACK, VWConfig.get().SYNCED_WOLF_SHARES_BENEDICTION_STACK)) return true;
+            if (!PlayerPrefs.benedictionShareStack(player)) return true;
 
             Wolf wolf = findBenedictionWolf(player, level);
             if (wolf == null) {
@@ -69,11 +68,11 @@ public class RevivalByProxy {
 
                 VerdantWindBlessing.applyBenedictionEffects(player, true);
 
-                int benediction = WolfAttachment.benedictionStack(wolf);
+                int benediction = WolfAttachment.getBenedictionStack(wolf);
                 wolf.setAttached(WolfAttachment.BENEDICTION, benediction - 1);
 
                 String name = wolf.getPlainTextName();
-                benediction = WolfAttachment.benedictionStack(wolf);
+                benediction = WolfAttachment.getBenedictionStack(wolf);
                 if (benediction <= 0) {
                     sendToChat(wolf, VWColors.BLOODLUST_MUTED, name + " used up all Benediction stacks");
                 } else {
@@ -143,7 +142,7 @@ public class RevivalByProxy {
         addEffect(player, VWEffects.WIND_VEIL, 3, 0);
     }
     private static void processTeleports(ServerLevel level, ServerPlayer player, Wolf wolf) {
-        if (player.getAttachedOrElse(PlayerPrefs.BENEDICTION_PLAYER_TP_METHOD, VWConfig.get().SYNCED_PLAYER_TP_METHOD) < 1) {
+        if (PlayerPrefs.benedictionPlayerTPMethod(player) < 1) {
             player.teleport(WolfBenedictionHelper.teleporter(level, wolf));
             addEffect(player, VWEffects.WIND_VEIL, 3, 0);
         } else {
@@ -152,7 +151,7 @@ public class RevivalByProxy {
         }
     }
     private static void tryTeleport(Player player, Wolf wolf) {
-        if (player.getAttachedOrElse(PlayerPrefs.BENEDICTION_PLAYER_TP_METHOD, VWConfig.get().SYNCED_PLAYER_TP_METHOD) < 1) {
+        if (PlayerPrefs.benedictionPlayerTPMethod(player) < 1) {
             player.teleportTo(wolf.getX(), wolf.getY(), wolf.getZ());
             addEffect(player, VWEffects.WIND_VEIL, 3, 0);
         } else {
@@ -165,7 +164,7 @@ public class RevivalByProxy {
         Wolf best = null;
         double bestDist = Double.MAX_VALUE;
         for (ServerLevel l : level.getServer().getAllLevels()) {
-            for (Wolf w : l.getEntities(EntityTypes.WOLF, t -> WolfAttachment.benedictionStack(t) > 0 && t.getOwner() == player)) {
+            for (Wolf w : l.getEntities(EntityTypes.WOLF, t -> WolfAttachment.getBenedictionStack(t) > 0 && t.getOwner() == player)) {
                 double dist = l == level ? w.distanceToSqr(player) : Double.MAX_VALUE / 2; // same dimension first, then nearest
                 if (best == null || dist < bestDist) {
                     best = w;

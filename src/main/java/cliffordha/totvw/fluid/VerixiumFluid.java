@@ -124,7 +124,7 @@ public class VerixiumFluid extends WaterFluid {
                 break;
             }
         }
-        if (isDimension(level, VWDimensions.NETHER) && level.getFluidState(pos).isSource() && transform) {
+        if (isDimension(level, Level.NETHER) && level.getFluidState(pos).isSource() && transform) {
             level.setBlock(pos, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
             level.playSound(null, pos, SoundEvents.DEEPSLATE.breakSound().get(), SoundSource.AMBIENT, 0.2F + level.getRandom().nextFloat() * 0.2F, 0.9F + level.getRandom().nextFloat() * 0.15F);
         }

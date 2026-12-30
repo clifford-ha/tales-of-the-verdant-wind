@@ -43,6 +43,12 @@ public record ReturnPointData(ResourceKey<Level> levelKey, BlockPos pos, Boolean
         return this.levelKey() != null && this.levelKey() != VWDimensions.NONE
                 && this.pos() != null && !this.pos().equals(BlockPos.ZERO);
     }
+    public String getString() {
+        return levelKey.identifier().toString();
+    }
+    public String getStringPos() {
+        return levelKey != VWDimensions.NONE && !pos.equals(BlockPos.ZERO) ? pos.getX() + ", " + pos.getY() + ", " + pos.getZ() : "None";
+    }
 
     public static boolean isValid(ReturnPointData data) {
         return data.isValid();

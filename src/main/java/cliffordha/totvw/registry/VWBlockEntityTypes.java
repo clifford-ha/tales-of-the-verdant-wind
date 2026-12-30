@@ -1,6 +1,7 @@
 package cliffordha.totvw.registry;
 
 import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.block.entity.LodestoneWindCoreBlockEntity;
 import cliffordha.totvw.block.extension.entity.ModHangingSignBlockEntity;
 import cliffordha.totvw.block.extension.entity.ModShelfBlockEntity;
 import cliffordha.totvw.block.extension.entity.ModSignBlockEntity;
@@ -32,6 +33,10 @@ public class VWBlockEntityTypes {
     public static final BlockEntityType<StorageBlockEntity> STORAGE_BOX = create("storage_box",
             new BlockEntityType<>(StorageBlockEntity::new,
                     Set.of(VWBlocks.VERDANT_SPRUCE_STORAGE_BOX)));
+
+    public static final BlockEntityType<LodestoneWindCoreBlockEntity> LODESTONE_WIND_CORE = create("lodestone_wind_core",
+            new BlockEntityType<>(LodestoneWindCoreBlockEntity::new,
+                    Set.of(VWBlocks.LODESTONE_WIND_CORE)));
 
     private static <T extends BlockEntityType<?>> T create(String name, T blockEntityType) {
         BLOCK_ENTITY_TYPES.add(new Pair<>(TOTVW.registerID(name), blockEntityType));

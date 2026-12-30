@@ -29,13 +29,10 @@ import java.util.Optional;
 
 public class VWDimensions {
     public static final ResourceKey<Level> NONE = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("none"));
-    public static final ResourceKey<Level> OVERWORLD = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("overworld"));
-    public static final ResourceKey<Level> NETHER = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("the_nether"));
-    public static final ResourceKey<Level> END = ResourceKey.create(Registries.DIMENSION, Identifier.withDefaultNamespace("the_end"));
+    public static final ResourceKey<Level> NOLAYAN = ResourceKey.create(Registries.DIMENSION, TOTVW.registerID( "nolayan"));
 
-    public static final ResourceKey<LevelStem> NOLAYAN_KEY = ResourceKey.create(Registries.LEVEL_STEM, TOTVW.registerID( "nolayan"));
-    public static final ResourceKey<Level> NOLAYAN_LEVEL_KEY = ResourceKey.create(Registries.DIMENSION, TOTVW.registerID( "nolayan"));
-    public static final ResourceKey<DimensionType> NOLAYAN_DIMENSION_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, TOTVW.registerID("nolayan_dimension_type"));
+    private static final ResourceKey<LevelStem> NOLAYAN_KEY = ResourceKey.create(Registries.LEVEL_STEM, TOTVW.registerID( "nolayan"));
+    private static final ResourceKey<DimensionType> NOLAYAN_DIMENSION_TYPE = ResourceKey.create(Registries.DIMENSION_TYPE, TOTVW.registerID("nolayan_dimension_type"));
 
     public static void bootstrapType(BootstrapContext<DimensionType> context) {
         var timelines = context.lookup(Registries.TIMELINE);
@@ -56,7 +53,7 @@ public class VWDimensions {
                 blocks.getOrThrow(BlockTags.INFINIBURN_OVERWORLD), // infiniburn
                 1.0f, // ambientLight
                 new DimensionType.MonsterSettings(UniformInt.of(1, 9), 9),
-                DimensionType.Skybox.NONE,
+                DimensionType.Skybox.OVERWORLD,
                 CardinalLighting.Type.DEFAULT,
                 EnvironmentAttributeMap.builder()
                         .set(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0xBEFDFF))

@@ -129,7 +129,7 @@ public class VWAdvancements extends FabricAdvancementProvider {
                 new BaseInfo(A_WORLD_LOST_IN_TIME, "Discover the hidden Fragmented World"),
                 new DisplayInfo(root, VWBlocks.VERDANT_SPRUCE_SAPLING, null, VWColors.VERDANT_WIND),
                 new Info(AdvancementType.CHALLENGE, true, true, false),
-                () -> PlayerTrigger.TriggerInstance.located(new LocationPredicate.Builder().setDimension(VWDimensions.NOLAYAN_LEVEL_KEY)),
+                () -> PlayerTrigger.TriggerInstance.located(new LocationPredicate.Builder().setDimension(VWDimensions.NOLAYAN)),
                 consumer
         );
 

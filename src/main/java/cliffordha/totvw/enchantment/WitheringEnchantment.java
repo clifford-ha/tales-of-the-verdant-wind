@@ -4,6 +4,7 @@ import cliffordha.totvw.datagen.VWWolfVariants;
 import cliffordha.totvw.entity.skill.SkillCD;
 import cliffordha.totvw.entity.skill.SkillManager;
 import cliffordha.totvw.entity.skill.WolfSkills;
+import cliffordha.totvw.entity.wolf.WolfEnchantmentRecord;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEnchantments;
 import cliffordha.totvw.attachment.Runestone;
@@ -37,19 +38,35 @@ import java.util.Optional;
 
 import static cliffordha.totvw.util.StateGetter.*;
 
-public class WitheringEffect {
+public class WitheringEnchantment extends EnchantmentEffect implements EnchantmentManager {
     public static final ParticleOptions FRAGMENT_PARTICLE = new DustParticleOptions(VWColors.WITHERING, 1.0f);
 
-    public static void onAttack(ServerLevel level, Wolf wolf, LivingEntity player, LivingEntity victim, boolean exclusive) {
-        int ACTIVE_WITHERING = VWEnchantments.getWithering(wolf);
+    public WitheringEnchantment(ServerLevel level, Wolf wolf, LivingEntity target, boolean exclusive) {
+        super(level, wolf, target, exclusive);
+        record = WolfEnchantmentRecord.of(wolf);
+        enchantmentLevel = record.getWithering();
+    }
 
-        if (ACTIVE_WITHERING >= 3) {
+    @Override
+    public void tick() {
+
+    }
+
+    @Override
+    public String getRunner() {
+        return  "Withering";
+    }
+
+    @Override
+    public void postAttack() {
+        if (enchantmentLevel >= 3 && wolf.getOwner() instanceof LivingEntity owner) {
             int cooldown = wolf.getAttachedOrElse(WolfAttachment.CD_WOLF_FRAGMENT_SUMMON, 0);
-            if (cooldown <= 0 && exclusive) trySummon(level, wolf, player, victim);
+            if (cooldown <= 0 && exclusive) trySummon(level, wolf, owner, target);
         }
 
-        EffectManager.restartEffect(victim, MobEffects.WITHER, ACTIVE_WITHERING + 2, Math.min(ACTIVE_WITHERING - 1, 2));
+        EffectManager.restartEffect(target, MobEffects.WITHER, enchantmentLevel + 2, Math.min(enchantmentLevel - 1, 2));
     }
+
     private static void trySummon(ServerLevel level, Wolf wolf, LivingEntity player, LivingEntity victim) {
         if (!wolf.hasAttached(WolfAttachment.FRAGMENT_DATA) && player != null) {
             List<Wolf> wolves = level.getEntitiesOfClass(Wolf.class, scanArea(wolf, 32),

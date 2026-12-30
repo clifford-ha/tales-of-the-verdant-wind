@@ -22,7 +22,7 @@ import static cliffordha.totvw.util.StateGetter.scanArea;
 
 public class TetherManager {
     public static void processLinkStatus(Wolf wolf, LivingEntity victim, ServerLevel level) {
-        TetherData data = wolf.getAttachedOrElse(WolfAttachment.TETHER_DATA, TetherData.EMPTY);
+        TetherData data = TetherData.of(wolf);
         List<String> entities = new ArrayList<>(data.tetheredEntities());
 
         if (victim != null) {
@@ -30,18 +30,15 @@ public class TetherManager {
         }
 
         for (String entity : entities) {
-            int LINK_LIMIT = VWEnchantments.getBenediction(wolf) ? 16 : 9;
-            int SCAN_SIZE = VWEnchantments.getEnhancementKit(wolf) ? 16 : 12;
-
+            int LINK_LIMIT = VWEnchantments.getBenediction(wolf) ? 15 : 7;
+            int SCAN_SIZE = VWEnchantments.getEnhancementKit(wolf) ? 15 : 10;
             int MIGHT_ADDITIONAL = VWEnchantments.getMight(wolf);
-            if (MIGHT_ADDITIONAL > 0) SCAN_SIZE += MIGHT_ADDITIONAL * 2;
 
             List<Entity> scanned = level.getEntities(
                     wolf,
-                    scanArea(wolf, Math.min(SCAN_SIZE, 24)),
+                    scanArea(wolf, SCAN_SIZE + MIGHT_ADDITIONAL),
                     test -> isEqualEntityID(entity, test)
             ).stream().limit(LINK_LIMIT).toList();
-
 
             if (scanned.isEmpty()) return;
 
@@ -58,7 +55,7 @@ public class TetherManager {
         }
     }
     private static void applyLinkToPlayer(Wolf wolf, Player player, ServerLevel level) {
-        if (WolfAttachment.isTetherBlacklisted(wolf, player)) return;
+        if (TetherData.isTetherBlacklisted(wolf, player)) return;
 
         if (wolf.getOwner() != null && wolf.getOwner() == player) {
             return;
@@ -80,16 +77,16 @@ public class TetherManager {
     }
     private static void updateLinkRecord(Wolf wolf, LivingEntity victim, List<String> entities, ServerLevel level) {
         if (victim instanceof Wolf) return;
-        if (WolfAttachment.isTetherBlacklisted(wolf, victim)) return;
+        if (TetherData.isTetherBlacklisted(wolf, victim)) return;
 
         List<String> newEntities = new ArrayList<>(entities);
 
         for (String type : entities) {
-            if (WolfAttachment.isTetherBlacklisted(wolf, victim) && entities.contains(getEntityID(victim))) {
+            if (TetherData.isTetherBlacklisted(wolf, victim) && entities.contains(getEntityID(victim))) {
                 newEntities.remove(type);
             } else {
 
-                int cycle = wolf.getAttachedOrElse(WolfAttachment.ATTACK_CYCLE, 0) - 1;
+                int cycle = WolfAttachment.getAttackCycle(wolf) - 1;
                 List<Entity> scanner = level.getEntities(wolf,
                         scanArea(wolf, 12),
                         test -> isEqualEntityID(type, test)
@@ -100,8 +97,8 @@ public class TetherManager {
                 }
             }
         }
-        TetherData data = wolf.getAttachedOrElse(WolfAttachment.TETHER_DATA, TetherData.EMPTY);
-        wolf.setAttached(WolfAttachment.TETHER_DATA, data.updateEntities(data, List.copyOf(newEntities)));
+        TetherData data = TetherData.of(wolf);
+        wolf.setAttached(WolfAttachment.TETHER_DATA, data.updateEntities(List.copyOf(newEntities)));
 
         String targetType = getEntityID(victim);
         if (newEntities.contains(targetType)) return;
@@ -114,7 +111,7 @@ public class TetherManager {
             }
         }
         newEntities.add(targetType);
-        data = wolf.getAttachedOrElse(WolfAttachment.TETHER_DATA, TetherData.EMPTY);
-        wolf.setAttached(WolfAttachment.TETHER_DATA, data.updateEntities(data, List.copyOf(newEntities)));
+        data = TetherData.of(wolf);
+        wolf.setAttached(WolfAttachment.TETHER_DATA, data.updateEntities(List.copyOf(newEntities)));
     }
 }

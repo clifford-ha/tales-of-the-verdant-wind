@@ -129,7 +129,7 @@ public class TOTVWClient implements ClientModInitializer {
         });
     }
 
-    private static ParticleProviderRegistry particleRegistry = ParticleProviderRegistry.getInstance();
+    private static final ParticleProviderRegistry particleRegistry = ParticleProviderRegistry.getInstance();
 
     private static int getRainbowColor() {
         float hue = (System.currentTimeMillis() % 4000) / 1000.0f;

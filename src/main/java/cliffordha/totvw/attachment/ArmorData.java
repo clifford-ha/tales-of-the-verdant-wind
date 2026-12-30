@@ -69,7 +69,7 @@ public record ArmorData(
         AttributeMap map = player.getAttributes();
         return new ArmorData(
                 stack.getItemName(),
-                ArmorData.getID(stack),
+                getID(stack),
                 stack.getMaxDamage(), stack.getDamageValue(),
                 EquipmentSlot.MAINHAND,
                 map.getBaseValue(Attributes.ATTACK_DAMAGE), map.getValue(Attributes.ATTACK_DAMAGE)
@@ -79,7 +79,7 @@ public record ArmorData(
         ItemStack armor = wolf.getBodyArmorItem();
         AttributeMap map = wolf.getAttributes();
         return new ArmorData(
-                armor.getItemName(), ArmorData.getID(armor),
+                armor.getItemName(), getID(armor),
                 armor.getMaxDamage(), armor.getDamageValue(),
                 EquipmentSlot.BODY,
                 map.getBaseValue(Attributes.ATTACK_DAMAGE),

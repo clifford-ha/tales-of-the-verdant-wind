@@ -4,6 +4,7 @@ import cliffordha.totvw.TOTVW;
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.data.networking.packets.ClientPrefsPayload;
 import cliffordha.totvw.registry.VWColors;
+
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -15,11 +16,11 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
-import oshi.util.tuples.Pair;
 
 import java.time.LocalDate;
 import java.time.Month;
@@ -31,10 +32,17 @@ import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
 public class ConfigScreen extends Screen {
-    List<Pair<String, String>> VERSION_NAMES = List.of(
-            new Pair<>("1.2.2", "To Be Born Anew")
+    private record VersionName(String version, String name) {
+        public String getFull() {
+            return version + ": " + name;
+        }
+        public String getName() {
+            return "\"" + name + "\"";
+        }
+    }
+    private static final List<VersionName> VERSION_NAMES = List.of(
+            new VersionName("1.2.7", "To Be Born Anew")
     );
-    private final String OC_NOV = "—— Birth of the Verdant Wind ——";
     
     private enum ListShown {
         CLIENT("Client"), SERVER("Server"), DEBUG("Debug"), INFO("Info");
@@ -48,16 +56,34 @@ public class ConfigScreen extends Screen {
         String label();
         String description();
     }
-    private static final List<String> RANDOM_HELLO = List.of(
-            ""
-    );
 
-    private record Header(String label) implements ConfigScreen.Entry {
+    private record Header(String label) implements Entry {
         public String description() { return ""; }
     }
-    private record DescEntry(String label, String description) implements ConfigScreen.Entry {}
-    private record BoolEntry(String label, String description, BooleanSupplier get, Consumer<Boolean> set) implements ConfigScreen.Entry {}
-    private record IntEntry(String label, String description, IntSupplier get, IntConsumer set, int min, int max, int step) implements ConfigScreen.Entry {}
+    private record StylizedEntry(String label, boolean bold, int color) {
+        public static StylizedEntry EMPTY = new StylizedEntry("", false, 0);
+        public static StylizedEntry of(String label) {
+            return new StylizedEntry(label, false, ARGB.color(1.0f, VWColors.DEFAULT));
+        }
+        public static StylizedEntry of(String label, int color) {
+            return new StylizedEntry(label, false, color);
+        }
+
+        public StylizedEntry setBold() {
+            return new StylizedEntry(label, true, color);
+        }
+
+        public int getColor() {
+            return ARGB.color(1.0f, color);
+        }
+        public MutableComponent getLabel() {
+            MutableComponent text = Component.literal(label);
+            if (bold) text.withStyle(ChatFormatting.BOLD);
+            return text;
+        }
+    }
+    private record BoolOption(String label, String description, BooleanSupplier get, Consumer<Boolean> set) implements Entry {}
+    private record IntOption(String label, String description, IntSupplier get, IntConsumer set, int min, int max, int step) implements Entry {}
 
     // TEXTURE RELATED
     private static final int ROW_H = 20;
@@ -76,7 +102,8 @@ public class ConfigScreen extends Screen {
     private boolean draggingScrollbar = false;
 
     // OPTIONS
-    private final List<ConfigScreen.Entry> entries = new ArrayList<>();
+    private final List<Entry> entries = new ArrayList<>();
+    private final List<StylizedEntry> infoEntries = new ArrayList<>();
     private ListShown listShown = ListShown.CLIENT;
     private ListShown lastListShown = ListShown.CLIENT;
     private boolean isFromDebug = false;
@@ -87,7 +114,7 @@ public class ConfigScreen extends Screen {
     private static final int BTN_H = 20;
     private static final int GAP = 8;
 
-    private int contentLeft, contentRight, contentTop, contentBottom;
+    private int contentLeft;
     private int optionsLeft, optionsRight;
     private int scrollSlotLeft, scrollSlotRight, scrollbarX;
     private int descLeft, descRight;
@@ -119,7 +146,7 @@ public class ConfigScreen extends Screen {
         layout();
 
         this.addRenderableWidget(
-                Button.builder(text("Re-sync"), b -> this.onClose())
+                Button.builder(text("Re-sync"), _ -> this.onClose())
                         .bounds(optionsLeft, buttonY, 75, BTN_H)
                         .build()
         );
@@ -146,7 +173,7 @@ public class ConfigScreen extends Screen {
                         .build()
         );
         this.addRenderableWidget(
-                Button.builder(Component.literal("?").withStyle(ChatFormatting.BOLD), b -> {
+                Button.builder(Component.literal("?").withStyle(ChatFormatting.BOLD), _ -> {
                             listShown = ListShown.INFO;
                             buildEntries();
                             layout();
@@ -185,30 +212,36 @@ public class ConfigScreen extends Screen {
 
         int y = listTop;
         if (listShown == ListShown.INFO) {
-            int centerX = (contentLeft + contentRight) / 2;
+            y -= 10;
+            end = Math.min(infoEntries.size(), scroll + visibleRows());
+            int centerX = bannerX;
             for (int i = scroll; i < end; i++) {
-                ConfigScreen.Entry e = entries.get(i);
-                if (!(e instanceof ConfigScreen.Header)) {
-                    int color = ARGB.color(1.0f, VWColors.DEFAULT);
-                    if (e.label().startsWith("—— B")) {
-                        color = ARGB.color(1.0f, VWColors.VERDANT_WIND);
-                    } else if (e.label().startsWith("——")) {
-                        color = ARGB.color(1.0f, 0xFF975C);
-                    }
-                    graphics.text(this.font, e.label(), centerX - font.width(e.label()) / 2, y, color, false);
+                StylizedEntry e = infoEntries.get(i);
+                if (e instanceof StylizedEntry entry) {
+                    graphics.text(this.font, entry.getLabel(), centerX + ((int) Math.ceil(contentLeft * 0.6)), y, entry.getColor(), false);
                 }
                 y += 12;
             }
+            y = (int) Math.ceil(height * 0.7);
+            VersionName version = VERSION_NAMES.getLast();
+            graphics.text(this.font,
+                    Component.literal("Version " + version.version()),
+                    centerX + ((int) Math.ceil(contentLeft * 0.6)), y,
+                    ARGB.color(1.0f, VWColors.DEFAULT_MUTED), false);
+            graphics.text(this.font,
+                    Component.literal(version.getName()),
+                    centerX + ((int) Math.ceil(contentLeft * 0.6)), y + 12,
+                    ARGB.color(1.0f, VWColors.DEFAULT), false);
             super.extractRenderState(graphics);
             return;
         }
 
         int hovered = rowAt(graphics.mouseX(), graphics.mouseY());
         for (int i = scroll; i < end; i++) {
-            ConfigScreen.Entry e = entries.get(i);
+            Entry e = entries.get(i);
             int textY = y + (ROW_H - this.font.lineHeight) / 2;
 
-            if (e instanceof ConfigScreen.Header) {
+            if (e instanceof Header) {
                 graphics.text(this.font, e.label(), optionsLeft, textY, 0xFF000000 | VWColors.VERDANT_WIND, false);
             } else {
                 if (i == hovered) graphics.fill(optionsLeft, y, optionsRight, y + ROW_H, COLOR_HOVER);
@@ -216,12 +249,12 @@ public class ConfigScreen extends Screen {
 
                 String value;
                 int color;
-                if (e instanceof ConfigScreen.BoolEntry b) {
+                if (e instanceof BoolOption b) {
                     boolean on = b.get().getAsBoolean();
                     value = on ? "ON" : "OFF";
                     color = on ? 0xFF55FF55 : 0xFFFF5555;
                 } else {
-                    ConfigScreen.IntEntry n = (ConfigScreen.IntEntry) e;
+                    IntOption n = (IntOption) e;
                     value = "<  " + n.get().getAsInt() + "  >";
                     color = 0xFFFFFFFF;
                 }
@@ -271,158 +304,170 @@ public class ConfigScreen extends Screen {
 
     private void buildEntries() {
         entries.clear();
+        infoEntries.clear();
         VWConfig c = VWConfig.get();
 
         if (listShown == ListShown.CLIENT) {
-            entries.add(new ConfigScreen.Header("SYNCED CONFIG"));
+            entries.add(new Header("SYNCED CONFIG"));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Use Notifiers",
                     "Send notifications to chat or overlay",
                     () -> c.SYNCED_ENABLE_NOTIFIERS, v -> c.SYNCED_ENABLE_NOTIFIERS = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Show Wolf Effect Indicators",
                     "When an effect is triggered by a wolf's enchantment, show an indicator on the screen. 'Show Effect Indicators' must be enabled to work. Currently an experimental content!",
                     () -> c.SYNCED_SHOW_WOLF_EFFECT_INDICATORS, v -> c.SYNCED_SHOW_WOLF_EFFECT_INDICATORS = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Allow Effect Overlays",
                     "Certain mob effects will affect the screen",
                     () -> c.CLIENT_ALLOW_EFFECT_OVERLAYS, v -> c.CLIENT_ALLOW_EFFECT_OVERLAYS = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Bloodlust Overlay",
                     "Bloodlust Effect Overlay strength depends on health. Allow Effect Overlays must be enabled to work",
                     () -> c.CLIENT_BLOODLUST_EFFECT_OVERLAY, v -> c.CLIENT_BLOODLUST_EFFECT_OVERLAY = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Show Atrocity Counter",
                     "Display a counter when you hit a wolf or villager",
                     () -> c.SYNCED_SHOW_ATROCITY_COUNTER, v -> c.SYNCED_SHOW_ATROCITY_COUNTER = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Allow Lore Spoilers",
                     "When enabled, show texts on pages that contain lore regardless if the player is not in survival mode.",
                     () -> c.CLIENT_ALLOW_LORE_SPOILERS, v -> c.CLIENT_ALLOW_LORE_SPOILERS = v));
 
 
-            entries.add(new ConfigScreen.Header("Benediction of the Verdant Mountains"));
+            entries.add(new Header("Benediction of the Verdant Mountains"));
 
-            entries.add(new ConfigScreen.IntEntry(
+            entries.add(new IntOption(
                     "Low Health Threshold (%)",
                     "Grant Blessing when health percent is met",
                     () -> c.SYNCED_BENEDICTION_HEALTH_THRESHOLD, v -> c.SYNCED_BENEDICTION_HEALTH_THRESHOLD = v, 10, 50, 5));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Share Benediction Stack",
                     "Wolf will share their Benediction Stack with you when you are near them",
                     () -> c.SYNCED_WOLF_SHARES_BENEDICTION_STACK, v -> c.SYNCED_WOLF_SHARES_BENEDICTION_STACK = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Always Trigger Blessing",
                     "Grant Blessing even if the wolf could revive you",
                     () -> c.SYNCED_ALWAYS_TRIGGER_BLESSING, v -> c.SYNCED_ALWAYS_TRIGGER_BLESSING = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Teleport After Revival",
                     "Teleport to nearest wolf/owner after revival. If teleport location is out of bounds, teleport to last saved position or world respawn point; Affects both Wolf and Player TP Methods",
                     () -> c.SYNCED_TELEPORT_AFTER_SAVE, v -> c.SYNCED_TELEPORT_AFTER_SAVE = v));
 
-            entries.add(new ConfigScreen.IntEntry(
+            entries.add(new IntOption(
                     "Wolf TP Method",
                     "0: wolf goes to player, 1: reverse",
                     () -> c.SYNCED_WOLF_TP_METHOD, v -> c.SYNCED_WOLF_TP_METHOD = v, 0, 1, 1));
 
-            entries.add(new ConfigScreen.IntEntry(
+            entries.add(new IntOption(
                     "Player TP Method",
                     "0: player goes to wolf, 1: reverse",
                     () -> c.SYNCED_PLAYER_TP_METHOD, v -> c.SYNCED_PLAYER_TP_METHOD = v, 0, 1, 1));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "All Wolves Get TP",
                     "Teleport all tamed wolves to the player and vice versa. Affects both Wolf and Player TP Methods.",
                     () -> c.SYNCED_WOLF_TP_ALL, v -> c.SYNCED_WOLF_TP_ALL = v));
 
         } else if (listShown == ListShown.SERVER) {
-            entries.add(new ConfigScreen.Header("SERVER-SIDE CONFIG"));
+            entries.add(new Header("SERVER-SIDE CONFIG"));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Show Effect Indicators",
                     "An indicator will be displayed on the screen. Currently an experimental content!",
                     () -> c.SERVER_SHOW_EFFECT_INDICATORS, v -> c.SERVER_SHOW_EFFECT_INDICATORS = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Wolf Behaviour Extensions",
                     "Adds and modifies (some) of the wolf's behaviour to account for the different enchantment mechanics.",
                     () -> c.SERVER_WOLF_BEHAVIOUR_EXTENSIONS, v -> c.SERVER_WOLF_BEHAVIOUR_EXTENSIONS = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Wolf Damage Distribution",
                     "Use the new damage distribution where wolf with armors, applied damage is distributed: 25% to wolf, 75% to the armor",
                     () -> c.SERVER_WOLF_DMG_DISTRIBUTION, v -> c.SERVER_WOLF_DMG_DISTRIBUTION = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Skill Cooldowns",
                     "If disabled, active cooldowns for skills will reset",
                     () -> c.SERVER_SKILL_COOLDOWNS, v -> c.SERVER_SKILL_COOLDOWNS = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Item Cooldowns",
                     "If disabled, certain item usage won't trigger cooldowns",
                     () -> c.SERVER_ITEM_COOLDOWNS, v -> c.SERVER_ITEM_COOLDOWNS = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Other Cooldowns",
                     "",
                     () -> c.SERVER_OTHER_COOLDOWNS, v -> c.SERVER_OTHER_COOLDOWNS = v));
 
         } else if (listShown == ListShown.DEBUG) {
-            entries.add(new ConfigScreen.Header("DEBUG"));
+            entries.add(new Header("DEBUG"));
 
 
-            entries.add(new ConfigScreen.Header("Lodestone Windcore Logger"));
+            entries.add(new Header("Lodestone Windcore Logger"));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Energy Changes",
                     "On terminal log, display when the windcore has performed auto-recharge and when activated or deactivated",
                     () -> c.LOG_WINDCORE_ENERGY_CHANGES, v -> c.LOG_WINDCORE_ENERGY_CHANGES = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Record",
                     "On terminal log, display energy consumption and scanned entities' implosion chance",
                     () -> c.LOG_WINDCORE_RECORD, v -> c.LOG_WINDCORE_RECORD = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Conversion",
                     "On terminal log, show when the windcore converts a wolf or villager to a Verdant type",
                     () -> c.LOG_WINDCORE_ENTITY_CONVERSION, v -> c.LOG_WINDCORE_ENTITY_CONVERSION = v));
 
-            entries.add(new ConfigScreen.BoolEntry(
+            entries.add(new BoolOption(
                     "Entity Events",
                     "On terminal log, show entities that have imploded",
                     () -> c.LOG_WINDCORE_ENTITY_EVENT, v -> c.LOG_WINDCORE_ENTITY_EVENT = v));
 
         } else {
-            entries.add(new DescEntry("", ""));
-            entries.add(new DescEntry("All Rights Reserved", ""));
-            entries.add(new DescEntry("Copyright (C) 2026 Clifford HA", ""));
-
-            entries.add(new DescEntry("", ""));
+            infoEntries.addAll(List.of(
+                    StylizedEntry.EMPTY,
+                    StylizedEntry.of("All Rights Reserved"),
+                    StylizedEntry.of("Copyright (C) 2026 Clifford HA"),
+                    StylizedEntry.EMPTY
+            ));
 
             LocalDate date = LocalDate.now();
             Month month = date.getMonth();
+            int day = date.getDayOfMonth();
+            StylizedEntry special = null;
             switch (month) {
-                case JANUARY -> entries.add(new DescEntry("—— Happy New Year! ——", ""));
-                case FEBRUARY -> entries.add(new DescEntry("—— Happy Valentine's! ——", ""));
-                case MARCH -> entries.add(new DescEntry("—— Spookiest Month Ever! ——", ""));
-                case DECEMBER -> entries.add(new DescEntry("—— Happy Holidays! ——", ""));
-                case NOVEMBER -> entries.add(new DescEntry(OC_NOV, ""));
-                default -> {
-
+                case JANUARY -> {
+                    if (day <= 7) {
+                        special = StylizedEntry.of("∎ Happy New Year!", VWColors.ARCTIC_WINDS);
+                    }
                 }
+                case FEBRUARY -> {
+                    if (day == 14) {
+                        special = StylizedEntry.of("∎ A Heartfelt Greetings!", VWColors.shadeColor(VWColors.HAVOC_PARTICLE, 0.2f));
+                    }
+                }
+                case OCTOBER -> special = StylizedEntry.of("∎ Spookiest Month Ever!", 0xFF975C);
+                case NOVEMBER -> special = StylizedEntry.of("∎ Birth of the Verdant Wind", VWColors.VERDANT_WIND);
+                case DECEMBER -> special = StylizedEntry.of("∎ Happy Holidays!", 0x67FF70);
+                default -> {}
             }
-            entries.add(new DescEntry(TOTVW.VERSION, ""));
+            if (special != null) {
+                infoEntries.add(special.setBold());
+            }
         }
         scroll = Math.clamp(scroll, 0, maxScroll());
     }
@@ -431,9 +476,8 @@ public class ConfigScreen extends Screen {
         int marginY = Mth.floor(this.height * 0.07f);
 
         contentLeft = marginX;
-        contentRight = this.width - marginX;
-        contentTop = marginY;
-        contentBottom = this.height - marginY;
+        int contentRight = this.width - marginX;
+        int contentBottom = this.height - marginY;
         int contentW = contentRight - contentLeft;
 
         int optionsW = Mth.floor(contentW * 0.65f);
@@ -454,14 +498,14 @@ public class ConfigScreen extends Screen {
             float scale = Math.min(contentW * 0.8f / BANNER_TEX_W, this.height * 0.3f / BANNER_TEX_H);
             bannerW = Math.max(1, (int) (BANNER_TEX_W * scale));
             bannerH = Math.max(1, (int) (BANNER_TEX_H * scale));
-            bannerX = contentLeft + (contentW - bannerW) / 2;
+            bannerX = marginX;
         } else {
             float scale = Math.min((float) optionsW / BANNER_TEX_W, this.height * 0.2f / BANNER_TEX_H);
             bannerW = Math.max(1, (int) (BANNER_TEX_W * scale));
             bannerH = Math.max(1, (int) (BANNER_TEX_H * scale));
             bannerX = Mth.ceil(this.width * 0.05);
         }
-        bannerY = contentTop;
+        bannerY = marginY;
 
         buttonY = contentBottom - BTN_H;
         listTop = bannerY + Mth.ceil(bannerH * 0.75) + GAP;
@@ -492,12 +536,12 @@ public class ConfigScreen extends Screen {
         if (index < 0) return false;
 
         ConfigScreen.Entry e = entries.get(index);
-        if (e instanceof ConfigScreen.BoolEntry b) {
+        if (e instanceof BoolOption b) {
             b.set().accept(!b.get().getAsBoolean());
             buildEntries();
             return true;
         }
-        if (e instanceof ConfigScreen.IntEntry n) {
+        if (e instanceof IntOption n) {
             double localX = mx - (optionsRight - VALUE_W);
             if (localX < 0 || localX >= VALUE_W) return false;
             int delta = localX < VALUE_W / 2.0 ? -n.step() : n.step();
@@ -539,10 +583,15 @@ public class ConfigScreen extends Screen {
         return Math.max(0, entries.size() - visibleRows());
     }
     private int rowAt(double mx, double my) {
-        if (mx < optionsLeft || mx >= optionsRight || my < listTop || my >= listBottom) return -1;
-        int index = scroll + (int) ((my - listTop) / ROW_H);
-        return index >= 0 && index < entries.size() ? index : -1;
+        return getRowAt(mx, my, optionsLeft, optionsRight, listTop, listBottom, scroll, ROW_H, entries.size());
     }
+
+    static int getRowAt(double mx, double my, int optionsLeft, int optionsRight, int listTop, int listBottom, int scroll, int rowH, int size) {
+        if (mx < optionsLeft || mx >= optionsRight || my < listTop || my >= listBottom) return -1;
+        int index = scroll + (int) ((my - listTop) / rowH);
+        return index >= 0 && index < size ? index : -1;
+    }
+
     private int thumbHeight() {
         return Math.max(12, (int) ((float) visibleRows() / Math.max(1, entries.size()) * (listBottom - listTop)));
     }

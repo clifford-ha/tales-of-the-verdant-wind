@@ -260,7 +260,7 @@ public class TetherScreen extends Screen {
         Entry e = filtered.get(index);
         List<String> list = new ArrayList<>(tetherData.blacklistedEntities());
         if (!list.remove(e.id())) list.add(e.id());
-        tetherData = TetherData.updateBlacklisted(tetherData, List.copyOf(list));
+        tetherData = tetherData.updateBlacklisted(List.copyOf(list));
         update();
         return true;
     }
