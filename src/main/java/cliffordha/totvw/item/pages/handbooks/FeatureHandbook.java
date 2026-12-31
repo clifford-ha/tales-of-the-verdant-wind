@@ -5,8 +5,8 @@ import static cliffordha.totvw.item.pages.FTextStyle.*;
 import static cliffordha.totvw.util.TextFormat.*;
 
 public class FeatureHandbook {
-    public static final String titleVerdantTypeWolves = cText(AQUA, "Verdant-type Wolves");
-    public static final String titleVerdantTypeVillagers = cText(AQUA, "Verdant-type Villagers");
+    public static final String titleVerdantTypeWolves = cText(AQUA, "Verdant-damageType Wolves");
+    public static final String titleVerdantTypeVillagers = cText(AQUA, "Verdant-damageType Villagers");
     public static final String titleBenedictionReturnPosition = cText(AQUA, "Benediction Return Point");
     public static final String titleRevivalByProxy = cText(AQUA, "Revival by Proxy");
     public static final String titleTrustSystem = cText(GOLD, "Alliance [Trust System]");
@@ -25,10 +25,10 @@ public class FeatureHandbook {
     }
     public static String verdantTypeWolves() {
         return
-                "This type (and variant) of wolves are found in the new Verdant Biomes."
+                "This damageType (and variant) of wolves are found in the new Verdant Biomes."
                 + nextParagraph
 
-                + "• These wolves don't attack their own even when a player who tamed them attacks one of their kind, as well as the new Verdant-type Villagers."
+                + "• These wolves don't attack their own even when a player who tamed them attacks one of their kind, as well as the new Verdant-damageType Villagers."
                 + nextParagraph
 
                 + "• While an untamed verdant wolf is near a villager, if there is a monster that targets said villager, these verdant wolves will attack the assaulting monster after a 3 second deliberation which will amount the Try-Save-Status mechanic."
@@ -39,13 +39,13 @@ public class FeatureHandbook {
     }
     public static String verdantTypeVillagers() {
         return
-                "A new type of villager that are found in the new Verdant Biomes."
+                "A new damageType of villager that are found in the new Verdant Biomes."
                 + nextParagraph
 
                 + "• If a verdant villager has a profession, offer discount to player when they have no or have less than 20 points of Villager Atrocity (Counter). These discounts are randomized, ranged from 15% to 50%, every 24 minutes or a full minecraft day. The max range for discount will be set to 80% when the verdant villager is within its own biome."
                 + nextParagraph
 
-                + "• If this type of villager is a cleric (profession), otherwise known as verdant-cleric, they will gain the ability to cast healing to nearby villagers of any type or variant and iron golems. "
+                + "• If this damageType of villager is a cleric (profession), otherwise known as verdant-cleric, they will gain the ability to cast healing to nearby villagers of any damageType or variant and iron golems. "
 
                 + fText(BOLD, "For other villagers: ")
                 + "heal once every 30 seconds when others' health drops below 90%. "

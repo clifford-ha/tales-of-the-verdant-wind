@@ -477,7 +477,7 @@ public class LodestoneWindCoreBlockEntity extends BlockEntity {
                 player.giveExperienceLevels(amount);
                 sendToChat(player, true, wolf.getPlainTextName() + " has been transformed into a verdant wolf!");
             }
-            sendToLogger(LOG_ENTITY_CONVERSION, "A core at " + getStringPos(pos) + " converted a nearby wolf into a verdant type.");
+            sendToLogger(LOG_ENTITY_CONVERSION, "A core at " + getStringPos(pos) + " converted a nearby wolf into a verdant damageType.");
         }
 
         List<Villager> villagers = level.getEntitiesOfClass(Villager.class, test, villager -> !villager.getAttachedOrElse(VillagerAttachment.IS_VERDANT_TYPE, false));
@@ -487,7 +487,7 @@ public class LodestoneWindCoreBlockEntity extends BlockEntity {
 
             villager.setAttached(VillagerAttachment.IS_VERDANT_TYPE, true);
             sendParticles(VWParticles.BENEDICTION_TRIGGER, level, villager.blockPosition(), 12, 0.5);
-            sendToLogger(LOG_ENTITY_CONVERSION, "A core at " + getStringPos(pos) + " converted a nearby villager into a verdant type.");
+            sendToLogger(LOG_ENTITY_CONVERSION, "A core at " + getStringPos(pos) + " converted a nearby villager into a verdant damageType.");
         }
         depleteEnergy(windCore, 1000);
     }
@@ -509,7 +509,7 @@ public class LodestoneWindCoreBlockEntity extends BlockEntity {
                 case 2 -> addOrStackEffect(monster, MobEffects.WEAKNESS, 30, 1, !isStrong);
                 case 3 -> addOrStackEffect(monster, MobEffects.WITHER, 15, 1, !isStrong);
                 case 4 -> {
-                    if (ArcticWindsEnchantment.inColdEnv(monster)) {
+                    if (ArcticWindsEnchantment.inColdEnvironment(monster)) {
                         ArcticWindsEnchantment.setFrostBound(monster, 3);
                     } else {
                         addOrStackEffect(monster, VWEffects.PARALYZE, getRandom + 1, 0, true);

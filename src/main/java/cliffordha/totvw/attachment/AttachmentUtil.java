@@ -26,9 +26,9 @@ public class AttachmentUtil {
     }
     public static final UUID EMPTY_UUID = new UUID(0L, 0L);
 
-    public static void removeIf(Player player, AttachmentType<?> type) {
-        if (player.hasAttached(type)) {
-            player.removeAttached(type);
+    public static void removeIf(Entity entity, AttachmentType<?> type) {
+        if (entity.hasAttached(type)) {
+            entity.removeAttached(type);
         }
     }
     public static void removeAllIf(Entity entity, List<AttachmentType<?>> list) {
@@ -160,6 +160,14 @@ public class AttachmentUtil {
                 builder -> builder.persistent(TetherData.CODEC)
                         .syncWith(ByteBufCodecs.fromCodecTrusted(TetherData.CODEC), AttachmentSyncPredicate.all())
                         .initializer(() -> TetherData.EMPTY)
+        );
+    }
+    public AttachmentType<List<DamageApplier>> registerDamageApplier(String name) {
+        return AttachmentRegistry.create(
+                TOTVW.registerID(prefix + name),
+                builder -> builder.persistent(DamageApplier.CODEC.listOf())
+                        .copyOnDeath()
+                        .initializer(ArrayList::new)
         );
     }
     public AttachmentType<List<IntegerRecord>> registerMobRecord(String name) {

@@ -16,7 +16,7 @@ public class MiscBookSet {
         }
         switch (id) {
             case -2 -> {
-                return EntityStats.playerStats(player);
+                return EntityStats.initStatus(player);
             }
             case 1000 -> {
                 return multiTestPage(player);
@@ -74,7 +74,7 @@ public class MiscBookSet {
                 + "Project's deterring performance showed promising results as it deterred the qualified subjects across different environment, including different variables, with 97% success rate. This has surpassed its prototype's deterring performance by at least 40%. However, its energy efficiency has dropped down to 70% unlike its protype with a staggering 96% at normal conditions. Project has been marked for further testing."
                 + addSeparator
                 + fText(BOLD, "METHOD") + nextLine
-                + "To operate the Lodestone Wind Core (proposed name), an energy source is required before it can be activated by a special Verixium-based paper. Usable energy types are as follows: " + fText(STRIKETHROUGH, "Block of Redstone") + ", Verixium Powder Block, Verixium Powder, " + fText(STRIKETHROUGH, "Water Fluid") + ", Wind Charge. " + cText(GRAY, "Request for additional information for other energy sources is pending...")
+                + "To operate the Lodestone Wind Core (proposed name), an energy entityID is required before it can be activated by a special Verixium-based paper. Usable energy types are as follows: " + fText(STRIKETHROUGH, "Block of Redstone") + ", Verixium Powder Block, Verixium Powder, " + fText(STRIKETHROUGH, "Water Fluid") + ", Wind Charge. " + cText(GRAY, "Request for additional information for other energy sources is pending...")
                 + nextParagraph
                 + "Energy consumption may vary depending on the environment. That being said, the core will operate at stronger frequencies when enough energy is readily available for use."
                 + nextParagraph

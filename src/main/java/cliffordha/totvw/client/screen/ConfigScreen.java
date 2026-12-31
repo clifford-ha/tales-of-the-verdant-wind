@@ -1,6 +1,7 @@
 package cliffordha.totvw.client.screen;
 
 import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.client.Changelogs;
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.data.networking.packets.ClientPrefsPayload;
 import cliffordha.totvw.registry.VWColors;
@@ -45,7 +46,11 @@ public class ConfigScreen extends Screen {
     );
     
     private enum ListShown {
-        CLIENT("Client"), SERVER("Server"), DEBUG("Debug"), INFO("Info");
+        CLIENT("Client"),
+        SERVER("Server"),
+        DEBUG("Debug"),
+        INFO("Info");
+
         private final String label;
         ListShown(String label) { this.label = label; }
         String getLabel() {
@@ -80,6 +85,12 @@ public class ConfigScreen extends Screen {
             MutableComponent text = Component.literal(label);
             if (bold) text.withStyle(ChatFormatting.BOLD);
             return text;
+        }
+    }
+    private record NoneOption(String label) implements Entry {
+        @Override
+        public String description() {
+            return "";
         }
     }
     private record BoolOption(String label, String description, BooleanSupplier get, Consumer<Boolean> set) implements Entry {}
@@ -182,6 +193,14 @@ public class ConfigScreen extends Screen {
                         .bounds(optionsLeft + 160, buttonY, 20, BTN_H)
                         .build()
         );
+        this.addRenderableWidget(
+                Button.builder(Component.literal("L").withStyle(ChatFormatting.BOLD), b -> {
+                    Minecraft.getInstance().setScreenAndShow(new ChangelogScreen( "CHANGELOGS", this));
+                        })
+                        .tooltip(Tooltip.create(text("Changelog...")))
+                        .bounds(optionsLeft + 185, buttonY, 20, BTN_H)
+                        .build()
+        );
     }
 
     @Override
@@ -237,12 +256,14 @@ public class ConfigScreen extends Screen {
         }
 
         int hovered = rowAt(graphics.mouseX(), graphics.mouseY());
+        int log = 0;
         for (int i = scroll; i < end; i++) {
             Entry e = entries.get(i);
             int textY = y + (ROW_H - this.font.lineHeight) / 2;
 
             if (e instanceof Header) {
                 graphics.text(this.font, e.label(), optionsLeft, textY, 0xFF000000 | VWColors.VERDANT_WIND, false);
+
             } else {
                 if (i == hovered) graphics.fill(optionsLeft, y, optionsRight, y + ROW_H, COLOR_HOVER);
                 graphics.text(this.font, e.label(), optionsLeft + 8, textY, 0xFFFFFFFF, false);
@@ -260,6 +281,7 @@ public class ConfigScreen extends Screen {
                 }
                 int valueLeft = optionsRight - VALUE_W;
                 graphics.text(this.font, value, valueLeft + (VALUE_W - this.font.width(value)) / 2, textY, color, false);
+
             }
             y += ROW_H;
         }
@@ -429,7 +451,7 @@ public class ConfigScreen extends Screen {
 
             entries.add(new BoolOption(
                     "Conversion",
-                    "On terminal log, show when the windcore converts a wolf or villager to a Verdant type",
+                    "On terminal log, show when the windcore converts a wolf or villager to a Verdant damageType",
                     () -> c.LOG_WINDCORE_ENTITY_CONVERSION, v -> c.LOG_WINDCORE_ENTITY_CONVERSION = v));
 
             entries.add(new BoolOption(

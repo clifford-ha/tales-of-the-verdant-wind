@@ -11,6 +11,7 @@ import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TextPopup;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;

@@ -122,7 +122,7 @@ public class ScatteredPageItem extends Item {
     }
 
     public static void openStatScreen(Player player) {
-        setScreen(player, player.getPlainTextName(), () -> EntityStats.playerStats(player));
+        setScreen(player, player.getPlainTextName(), () -> EntityStats.initStatus(player));
     }
 
     @Environment(EnvType.CLIENT)
@@ -147,7 +147,7 @@ public class ScatteredPageItem extends Item {
                 () -> {
                     Minecraft mc = Minecraft.getInstance();
                     return mc.level != null && mc.level.getEntity(id) instanceof Wolf
-                            ? EntityStats.wolfStats(wolf, stats)
+                            ? EntityStats.initStatus(wolf, stats)
                             : invalidRef;
                 },
                 () -> wolf

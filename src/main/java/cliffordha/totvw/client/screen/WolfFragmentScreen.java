@@ -17,7 +17,7 @@ public class WolfFragmentScreen extends WolfTextScreen {
     }
 
     @Override
-    protected String titleText() {
+    public String titleText() {
         return cText(FTextColor.DARK_PURPLE, fText(FTextStyle.BOLD, this.title.getString()));
     }
 

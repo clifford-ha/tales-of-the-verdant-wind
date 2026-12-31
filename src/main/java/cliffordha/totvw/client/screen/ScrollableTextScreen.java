@@ -1,5 +1,7 @@
 package cliffordha.totvw.client.screen;
 
+import cliffordha.totvw.item.pages.FTextStyle;
+import cliffordha.totvw.util.TextFormat;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -39,7 +41,7 @@ public abstract class ScrollableTextScreen extends VWScreen {
         this.scroll = 0;
     }
 
-    String titleText() {
+    public String titleText() {
         return this.title.getString();
     }
 
@@ -81,7 +83,7 @@ public abstract class ScrollableTextScreen extends VWScreen {
         int y = this.topPos;
 
         graphics.fill(x + PADDING, y + 26, x + this.panelWidth - PADDING, y + 27, COLOR_LINE);
-        graphics.text(this.font, titleText(), x + PADDING, y + 11, COLOR_TEXT, false);
+        graphics.text(this.font, TextFormat.fText(FTextStyle.BOLD, titleText()), x + PADDING, y + 11, COLOR_TEXT, false);
 
         int lineY = this.textStartY;
         int end = Math.min(this.allLines.size(), this.scroll + this.visibleItems);

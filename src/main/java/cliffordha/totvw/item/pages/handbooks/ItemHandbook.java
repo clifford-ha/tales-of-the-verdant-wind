@@ -32,7 +32,7 @@ public class ItemHandbook {
     }
     public static String verixiumChunkSynthesisInfo() {
         return
-                "Another source of Verixium Chunks are from its impure and de-charged sediment form, otherwise known as Verixium Sediment. These sediments can be acquired by letting a Bucked of Verixium Fluid sit in a Blast Furnace for a fairly long amount of time (grants substantial amount of xp). After this process, the sediment can then be recharged using Wind Charges to synthesize the product.";
+                "Another entityID of Verixium Chunks are from its impure and de-charged sediment form, otherwise known as Verixium Sediment. These sediments can be acquired by letting a Bucked of Verixium Fluid sit in a Blast Furnace for a fairly long amount of time (grants substantial amount of xp). After this process, the sediment can then be recharged using Wind Charges to synthesize the product.";
     }
     public static String lodestoneWindCoreInfo() {
         return
@@ -58,7 +58,7 @@ public class ItemHandbook {
     }
     public static String verixiumArmorUpgradeTemplateInfo() {
         return
-                "A template that can be used to transform Diamond Armors into Verixium-type. It can be obtained through the following: as reward in the Trial Chambers, in Ancient City chests, or when trading with a villager with armorer profession.";
+                "A template that can be used to transform Diamond Armors into Verixium-damageType. It can be obtained through the following: as reward in the Trial Chambers, in Ancient City chests, or when trading with a villager with armorer profession.";
     }
     public static String genesisRunestonePlateInfo() {
         return
@@ -97,10 +97,10 @@ public class ItemHandbook {
                 + nextParagraph
 
                 + fText(UNDERLINED, "Link Status") + nextLine
-                + "While active, when wolf successfully deals damage, the runestone will value that victim's entity type (Link Record). A max of 2 can be recorded at any given time. This value is updated every time wolf tries to amount Link, removing a recorded entity type that is not present in a 12 block radius every 3 attack cycle. Should wolf attack a new entity (that is not recorded) while Link Record already has 2, randomly replace either of the two with the new entity type. Additionally, if a player carries the wolf's soul using a Soul Runestone Plate, the Link Record is removed."
+                + "While active, when wolf successfully deals damage, the runestone will value that victim's entity damageType (Link Record). A max of 2 can be recorded at any given time. This value is updated every time wolf tries to amount Link, removing a recorded entity damageType that is not present in a 12 block radius every 3 attack cycle. Should wolf attack a new entity (that is not recorded) while Link Record already has 2, randomly replace either of the two with the new entity damageType. Additionally, if a player carries the wolf's soul using a Soul Runestone Plate, the Link Record is removed."
                 + nextParagraph
 
-                + "When the runestone contains an entity value and wolf successfully deals damage to any victim, the Link effect will be triggered and all nearby entities that match the recorded type will be damaged. The damage applied through Link will still apply the effects that comes from certain Wolf ATK Effect enchantments. Additionally, if wolf has no armor and Link effect is triggered, the damage applied will be based on its own attribute (total attack damage)."
+                + "When the runestone contains an entity value and wolf successfully deals damage to any victim, the Link effect will be triggered and all nearby entities that match the recorded damageType will be damaged. The damage applied through Link will still apply the effects that comes from certain Wolf ATK Effect enchantments. Additionally, if wolf has no armor and Link effect is triggered, the damage applied will be based on its own attribute (total attack damage)."
                 + nextParagraph
 
                 + "This item can be acquired after defeating an Elder Guardian whilst having a tamed wolf nearby in the Nolayan dimension.";
@@ -116,17 +116,17 @@ public class ItemHandbook {
 
                 + "• Void: Player gets damaged and the damage exceeds 60% of their current health, and they have no Totem of Undying in their offhand or mainhand inventory slot." + nextLine
                 + "• Expulsion: Player gets attacked by a mob that carries a shield, any armor, or totem of undying in their respective inventory slots, where at least 3 are occupied." + nextLine
-                + "• Annihilation: Activated when the conditions for Void and Expulsion type are not met."
+                + "• Annihilation: Activated when the conditions for Void and Expulsion damageType are not met."
                 + nextParagraph
 
                 + fText(UNDERLINED, "Havoc Status Buffs") + nextLine
-                + "• Annihilation: Player gets 6 usage points and transform the effect into Annihilation type which lasts for 60 seconds. When player attacks: the target suffers Weakness II effect which lasts 6 seconds and each attack extends the duration for another 6 seconds. If the target has the Resistance or Fire Resistance effect and has a duration longer than 3 seconds, its duration will be set to 3 seconds. However, if the duration has less than or equal to 3 seconds, the effects gets removed directly. Buff CD upon removal: 1 minute and 30 seconds."
+                + "• Annihilation: Player gets 6 usage points and transform the effect into Annihilation damageType which lasts for 60 seconds. When player attacks: the target suffers Weakness II effect which lasts 6 seconds and each attack extends the duration for another 6 seconds. If the target has the Resistance or Fire Resistance effect and has a duration longer than 3 seconds, its duration will be set to 3 seconds. However, if the duration has less than or equal to 3 seconds, the effects gets removed directly. Buff CD upon removal: 1 minute and 30 seconds."
                 + nextParagraph
 
-                + "• Expulsion: Player gets 2 usage points and transform the effect into Expulsion type which lasts for 30 seconds. When player attacks: target is knocked back and do: If the target is a player, search for a certain item in their equipment slot in sequential order: Shield, any chestplate, headwear, leggings or boots, any enchantable weapon, and Totem of Undying. If such item exists, it will be destroyed and if multiple qualifying items are present, the first item gets destroyed. However, if the target is not a player, paralyze target for 2 seconds. Buff CD upon removal: 2 minutes and 30 seconds."
+                + "• Expulsion: Player gets 2 usage points and transform the effect into Expulsion damageType which lasts for 30 seconds. When player attacks: target is knocked back and do: If the target is a player, search for a certain item in their equipment slot in sequential order: Shield, any chestplate, headwear, leggings or boots, any enchantable weapon, and Totem of Undying. If such item exists, it will be destroyed and if multiple qualifying items are present, the first item gets destroyed. However, if the target is not a player, paralyze target for 2 seconds. Buff CD upon removal: 2 minutes and 30 seconds."
                 + nextParagraph
 
-                + "• Void: Player gets 2 usage points and transform the effect into Void type which lasts for 12 seconds. When player attacks: the target will be sent to the void and player will suffer Poison and Slowness effect that will stack for each amount. Buff CD upon removal: 7 minutes."
+                + "• Void: Player gets 2 usage points and transform the effect into Void damageType which lasts for 12 seconds. When player attacks: the target will be sent to the void and player will suffer Poison and Slowness effect that will stack for each amount. Buff CD upon removal: 7 minutes."
                 + nextParagraph
 
                 + "The buffs can be granted if the player has no existing cooldown of the Havoc Effect and only one buff can be active at any given time. Additionally, if the player has the " + descBenediction + " enchantment, grant 1 extra usage point and extra 15 seconds effect duration."

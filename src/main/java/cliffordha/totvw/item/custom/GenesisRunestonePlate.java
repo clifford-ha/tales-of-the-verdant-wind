@@ -1,5 +1,6 @@
 package cliffordha.totvw.item.custom;
 
+import cliffordha.totvw.attachment.record.IntegerRecord;
 import cliffordha.totvw.data.networking.ScreenFlags;
 import cliffordha.totvw.data.networking.VWNetworking;
 import cliffordha.totvw.data.networking.packets.PlayerEventsPayload;
@@ -96,11 +97,12 @@ public class GenesisRunestonePlate extends Item {
             // Save current Nolayan pos before leaving
             player.setAttached(VWAttachment.LAST_NOLAYAN_POS, player.blockPosition().above());
 
-            //exactSpawnPos = Vec3.atBottomCenterOf(entity.adjustSpawnLocation(targetLevel, baseSpawnPos));
             exactSpawnPos = Vec3.atBottomCenterOf(baseSpawnPos);
             yRot = respawnData.yaw();
             xRot = respawnData.pitch();
             relatives = Relative.union(Relative.DELTA, Relative.ROTATION);
+            IntegerRecord.updateRecord(player, IntegerRecord.FRAGMENTED_WORLD_VISITS, 1);
+
         } else {
             yRot = Direction.NORTH.toYRot();
             xRot = 0f;

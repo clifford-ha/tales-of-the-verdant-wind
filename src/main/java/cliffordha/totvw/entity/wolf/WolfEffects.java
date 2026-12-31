@@ -1,5 +1,6 @@
 package cliffordha.totvw.entity.wolf;
 
+import cliffordha.totvw.attachment.DamageApplier;
 import cliffordha.totvw.datagen.VWDamageTypes;
 import cliffordha.totvw.enchantment.*;
 import cliffordha.totvw.entity.runestone.RunestoneEffects;
@@ -9,6 +10,7 @@ import cliffordha.totvw.attachment.WolfFragmentData;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
@@ -24,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import static cliffordha.totvw.util.EffectManager.*;
 import static cliffordha.totvw.util.StateGetter.*;
@@ -171,13 +174,12 @@ public class WolfEffects {
         DamageSource source;
         if (hasRunestone) {
             source = level.damageSources().source(VWDamageTypes.TETHER_PROXY, wolf, wolf);
-        } else {
-            source = level.damageSources().source(type, wolf, wolf);
-        }
-        if (!fromEnchantment) {
-            victim.hurtServer(level, source, Mth.ceil(wolf.getAttributeValue(Attributes.ATTACK_DAMAGE)));
-        } else {
-            victim.hurtServer(level, source, damage);
+        } else source = level.damageSources().source(type, wolf, wolf);
+
+        Optional<ResourceKey<DamageType>> sourceType = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getResourceKey(source.type());
+        float finalDamage = fromEnchantment ? damage : Mth.ceil(wolf.getAttributeValue(Attributes.ATTACK_DAMAGE));
+        if (sourceType.isPresent()) {
+            DamageApplier.queue(victim, sourceType.get(), finalDamage, wolf.getUUID());
         }
     }
     public static void buffForBabyWolves(Wolf parent, List<Wolf> babyWolves, WolfEnchantmentRecord enchants, int stat) {

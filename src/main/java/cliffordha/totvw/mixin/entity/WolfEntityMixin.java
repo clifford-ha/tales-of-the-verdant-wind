@@ -202,33 +202,38 @@ public abstract class WolfEntityMixin extends LivingEntity {
     @Inject(method = "wantsToAttack", at = @At("RETURN"), cancellable = true)
     private void wantsToAttack(LivingEntity target, LivingEntity owner, CallbackInfoReturnable<Boolean> cir) {
         Wolf wolf = (Wolf) (Object) this;
-        if (WolfAttachment.isVerdant(wolf) && target instanceof Wolf other && WolfAttachment.isVerdant(other)) {
-            wolf.stopBeingAngry();
-            cir.setReturnValue(false);
-
-        } else if (WolfAttachment.isTrusted(wolf, target)) {
-            wolf.stopBeingAngry();
-            cir.setReturnValue(false);
-
-        } else if (target instanceof Skeleton skeleton && skeleton.getVehicle() instanceof LivingEntity vehicle) {
-            wolf.stopBeingAngry();
-            wolf.setTarget(vehicle);
-            cir.setReturnValue(true);
-
-        } else if (target instanceof Creeper) {
-            if (wolf.getHealth() < wolf.getMaxHealth() * 0.5f) return;
-            if (!wolf.isWearingBodyArmor()) return;
-            int encProtection = wolfEnchantmentLVL(wolf, Enchantments.PROTECTION);
-            int encBlastProtection = wolfEnchantmentLVL(wolf, Enchantments.BLAST_PROTECTION);
-            int encGnawing = VWEnchantments.getGnawing(wolf);
-            int encMight = VWEnchantments.getMight(wolf);
-            boolean encBenediction = VWEnchantments.getBenediction(wolf);
-            if (!(encGnawing > 0 && (encProtection >= 3 || encBlastProtection >= 3 || encMight > 2 || encBenediction))) return;
-            cir.setReturnValue(true);
-
-        } else if (target instanceof Villager villager) {
-            if (villager.isBaby() || villager.getAttachedOrElse(VillagerAttachment.IS_VERDANT_TYPE, false)) {
+        if (!(wolf.level() instanceof ServerLevel level)) return;
+        if (VWConfig.get().SERVER_WOLF_BEHAVIOUR_EXTENSIONS) {
+            if (wolf.getVisibilityPercent(level, target) < 0.2) return;
+            if (WolfAttachment.isVerdant(wolf) && target instanceof Wolf other && WolfAttachment.isVerdant(other)) {
+                wolf.stopBeingAngry();
                 cir.setReturnValue(false);
+
+            } else if (WolfAttachment.isTrusted(wolf, target)) {
+                wolf.stopBeingAngry();
+                cir.setReturnValue(false);
+
+            } else if (target instanceof Skeleton skeleton && skeleton.getVehicle() instanceof LivingEntity vehicle) {
+                wolf.stopBeingAngry();
+                wolf.setTarget(vehicle);
+                cir.setReturnValue(true);
+
+            } else if (target instanceof Creeper) {
+                if (wolf.getHealth() < wolf.getMaxHealth() * 0.5f) return;
+                if (!wolf.isWearingBodyArmor()) return;
+                int encProtection = wolfEnchantmentLVL(wolf, Enchantments.PROTECTION);
+                int encBlastProtection = wolfEnchantmentLVL(wolf, Enchantments.BLAST_PROTECTION);
+                int encGnawing = VWEnchantments.getGnawing(wolf);
+                int encMight = VWEnchantments.getMight(wolf);
+                boolean encBenediction = VWEnchantments.getBenediction(wolf);
+                if (!(encGnawing > 0 && (encProtection >= 3 || encBlastProtection >= 3 || encMight > 2 || encBenediction)))
+                    return;
+                cir.setReturnValue(true);
+
+            } else if (target instanceof Villager villager) {
+                if (villager.isBaby() || villager.getAttachedOrElse(VillagerAttachment.IS_VERDANT_TYPE, false)) {
+                    cir.setReturnValue(false);
+                }
             }
         }
     }
@@ -267,5 +272,6 @@ public abstract class WolfEntityMixin extends LivingEntity {
             level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, armor.getItem()), wolf.getX(), wolf.getY() + 1.0, wolf.getZ(), 20, 0.2, 0.1, 0.2, 0.1);
         }
         super.actuallyHurt(level, source, (float) finalWolfDMG);
+        ci.cancel();
     }
 }

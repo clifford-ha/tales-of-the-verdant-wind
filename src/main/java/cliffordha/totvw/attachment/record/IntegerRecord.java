@@ -90,7 +90,9 @@ public record IntegerRecord(String title, Integer value) implements MobRecord {
 
     // WOLF
     public static final String TETHER_KILL_COUNT = "Tether Kill Count";
+    public static final String WITHERWOLF_SUMMONS = "Witherwolf Summons";
 
     // PLAYER
     public static final String VOID_SENT = "Entities Sent to the Void";
+    public static final String FRAGMENTED_WORLD_VISITS = "Visits to the Fragmented World";
 }

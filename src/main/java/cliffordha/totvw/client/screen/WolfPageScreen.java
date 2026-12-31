@@ -30,7 +30,7 @@ public class WolfPageScreen extends WolfTextScreen {
     }
 
     @Override
-    protected String titleText() {
+    public String titleText() {
         return this.pageTitle;
     }
 

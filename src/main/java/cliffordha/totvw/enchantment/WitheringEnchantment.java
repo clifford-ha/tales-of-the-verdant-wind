@@ -1,5 +1,6 @@
 package cliffordha.totvw.enchantment;
 
+import cliffordha.totvw.attachment.record.IntegerRecord;
 import cliffordha.totvw.datagen.VWWolfVariants;
 import cliffordha.totvw.entity.skill.SkillCD;
 import cliffordha.totvw.entity.skill.SkillManager;
@@ -121,6 +122,7 @@ public class WitheringEnchantment extends EnchantmentEffect implements Enchantme
 
                 SkillManager.startCooldown(wolf, WolfSkills.SUMMON_FRAGMENTED_WOLF, SkillCD.BASE_FRAGMENTED_WOLF_SUMMON);
                 MessageSender.sendToChat(player, true, TextFormat.nameWrap(wolf) + " A Fragmented Wolf has been summoned!");
+                IntegerRecord.updateRecord(wolf, IntegerRecord.WITHERWOLF_SUMMONS, 1);
             }
         }
     }

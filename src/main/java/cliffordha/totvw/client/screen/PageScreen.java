@@ -21,8 +21,8 @@ public class PageScreen extends ScrollableTextScreen {
 
     @Override
     public void onClose() {
-        if (this.parent != null) {
-            Minecraft.getInstance().setScreenAndShow(this.parent);
+        if (parent != null) {
+            Minecraft.getInstance().setScreenAndShow(parent);
             return;
         }
         super.onClose();

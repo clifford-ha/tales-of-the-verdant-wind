@@ -10,7 +10,6 @@ import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEnchantments;
 import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
-import cliffordha.totvw.worldgen.dimension.VWDimensions;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.core.BlockPos;
@@ -23,6 +22,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -69,8 +69,10 @@ public class ArcticWindsEnchantment  extends EnchantmentEffect implements Enchan
     @Override
     public void postAttack() {
         int flashFreeze = flashFreezeStack(wolf);
-        int trigger = inColdEnv(target) ? 1 : 2;
-        int applyAffliction = inColdEnv(target) ? 2 : 1;
+        int trigger = inColdEnvironment(target) ? 1 : 2;
+        int applyAffliction = inColdEnvironment(target) ? 2 : 1;
+
+        RandomSource random = level.getRandom();
 
         if (flashFreeze > 0 && afflictionStack(target) < 24) {
             setAffliction(target, applyAffliction + Math.min(enchantmentLevel, 3));
@@ -103,16 +105,15 @@ public class ArcticWindsEnchantment  extends EnchantmentEffect implements Enchan
                 }
             } else {
                 if (random.nextFloat() < affliction * 0.025) {
-                    int afflictionReduction = inColdEnv(target) ? -5 : -7;
+                    int afflictionReduction = inColdEnvironment(target) ? -5 : -7;
 
                     if (target.isOnFire() || target.isInLava()) {
                         applyThermalBurn(Math.max(affliction + trigger, 4));
 
                     } else {
                         float damage = getDMGValue(target, Math.clamp(random.nextInt(affliction), 2, 6) + trigger);
-                        float size = 1.3f + random.nextFloat();
                         WolfEffects.applyFinalDamage(wolf, target, VWDamageTypes.WINTERBREEZE_SHOCK, damage, true);
-                        TextPopup.showBold(wolf, target, "Wintershock! " + Mth.floor(damage), VWColors.ARCTIC_WINDS, size);
+                        TextPopup.showBold(wolf, target, "Wintershock! " + Mth.floor(damage), VWColors.ARCTIC_WINDS,  1.3f + random.nextFloat());
                         setAffliction(target, afflictionReduction);
                         EffectManager.sendParticles(VWParticles.EXT_SNOWFLAKE, level, target.blockPosition(), 2, 1.5);
                     }
@@ -237,7 +238,7 @@ public class ArcticWindsEnchantment  extends EnchantmentEffect implements Enchan
 
 
 
-    public static boolean inColdEnv(LivingEntity entity) {
+    public static boolean inColdEnvironment(LivingEntity entity) {
         return isInBiome(entity, BiomeTags.SPAWNS_COLD_VARIANT_FARM_ANIMALS) || isDimension(entity, Level.END);
     }
     public static void setFrostBound(LivingEntity entity, int amount) {

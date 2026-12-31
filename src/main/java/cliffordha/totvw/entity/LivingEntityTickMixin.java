@@ -1,5 +1,6 @@
 package cliffordha.totvw.entity;
 
+import cliffordha.totvw.attachment.DamageApplier;
 import cliffordha.totvw.enchantment.ArcticWindsEnchantment;
 import cliffordha.totvw.enchantment.WitheringEnchantment;
 import cliffordha.totvw.registry.VWParticles;
@@ -17,6 +18,8 @@ import static cliffordha.totvw.util.StateGetter.isDimension;
 
 public class LivingEntityTickMixin {
     public static void tick(ServerLevel level, LivingEntity entity) {
+        DamageApplier.apply(level, entity);
+
         if (entity instanceof Wolf wolf && wolf.hasAttached(WolfAttachment.FRAGMENT_DATA)) {
             EffectManager.sendParticles(WitheringEnchantment.FRAGMENT_PARTICLE, level, wolf.blockPosition(), 1, 0.7);
         }
@@ -46,7 +49,7 @@ public class LivingEntityTickMixin {
         }
 
         if (level.getGameTime() % 100 == 0) {
-            if (affliction > 0 && !ArcticWindsEnchantment.inColdEnv(entity)) {
+            if (affliction > 0 && !ArcticWindsEnchantment.inColdEnvironment(entity)) {
                 ArcticWindsEnchantment.setAffliction(entity, -1);
             }
 

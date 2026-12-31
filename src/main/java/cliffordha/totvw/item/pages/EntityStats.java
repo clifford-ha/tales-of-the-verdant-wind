@@ -6,7 +6,6 @@ import cliffordha.totvw.entity.skill.SkillCD;
 import cliffordha.totvw.entity.wolf.WolfEnchantmentRecord;
 import cliffordha.totvw.entity.status.WolfStats;
 import cliffordha.totvw.registry.VWEnchantments;
-import cliffordha.totvw.registry.VWItems;
 import cliffordha.totvw.attachment.*;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
@@ -19,7 +18,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -40,9 +38,11 @@ public class EntityStats {
     private static final String SKILL_BLESSING = "Blessing of the Verdant Wind";
     private static final String SKILL_READY = cText(GREEN, "READY");
     private static final String SKILL_READY_WITHERED = cText(DARK_PURPLE, "READY");
+
     private static boolean shiftKeyDown() {
         return Minecraft.getInstance().hasShiftDown();
     }
+
     public static String witherwolfStats(Wolf wolf, WolfStats s) {
         if (wolf == null || s == null) return ScatteredPageItem.invalidEntity;
         var e = WolfEnchantmentRecord.of(wolf);
@@ -105,7 +105,15 @@ public class EntityStats {
 
         );
     }
-    private static String stats(Wolf wolf, WolfStats stats) {
+
+    public static String initStatus(Wolf wolf, WolfStats stats) {
+        if (wolf == null || stats == null) return ScatteredPageItem.invalidEntity;
+        if (shiftKeyDown()) {
+            return getWolfRecords(wolf, stats);
+        }
+        return getWolfStats(wolf, stats);
+    }
+    private static String getWolfStats(Wolf wolf, WolfStats stats) {
         var e = WolfEnchantmentRecord.of(wolf);
         int blessingCD = getBlessingCD(wolf);
         int blessingCDLimit = cooldownFromBase(wolf.level(), SkillCD.BASE_BLESSING);
@@ -145,18 +153,18 @@ public class EntityStats {
                 );
             }
         }
+        String durability;
+        if (!armorS2C.isNull()) {
+            durability = armorS2C.getName() + ": " + percentText(armorS2C.maxDurability() - armorS2C.durability(), armorS2C.maxDurability(), true);
+        } else {
+            durability = "Armor: N/A";
+        }
 
         return addPage(
                 fText(BOLD, "## MAIN STATS") + nextLine
                         + "Health: " + percentText(wolf.getHealth(), wolf.getMaxHealth(), true) + nextLine
                         + "Attack Damage: " + armorS2C.baseATK() + (addedATK > 0 ? " + " + cText(AQUA, "" + addedATK) : "") + nextLine
-                        + tText(shiftKeyDown(),
-                        "UUID: " + stats.UUID() + nextLine
-                                + "Soul ID: " + stats.soulID() + nextLine
-                                + "Family ID: " + stats.familyID() + nextLine
-                                + "Owner: " + stats.owner() + nextLine
-                                + "Owner UUID: " + stats.ownerUUID(),
-                        true)
+                        + durability + nextLine
 
                         + nextParagraph
 
@@ -209,44 +217,25 @@ public class EntityStats {
 
         );
     }
-    private static String records(Wolf wolf, WolfStats stats) {
+    private static String getWolfRecords(Wolf wolf, WolfStats stats) {
         IntegerRecord tetherKill = IntegerRecord.get(wolf, IntegerRecord.TETHER_KILL_COUNT, 0);
+        IntegerRecord witherwolfSummons = IntegerRecord.get(wolf, IntegerRecord.WITHERWOLF_SUMMONS, 0);
         return addPage(
                 fText(BOLD, "## VERDANT RECORDS") + nextLine
-                + tetherKill.getFullValue()
+                + tetherKill.getFullValue() + nextLine
+                + witherwolfSummons.getFullValue()
         );
     }
 
-    public static String wolfStats(Wolf wolf, WolfStats stats) {
-        if (wolf == null || stats == null) return ScatteredPageItem.invalidEntity;
+    public static String initStatus(Player player) {
+        if (player == null) return ScatteredPageItem.invalidEntity;
         if (shiftKeyDown()) {
-            return records(wolf, stats);
+            return getPlayerRecords(player);
+        } else {
+            return getPlayerStats(player);
         }
-        return stats(wolf, stats);
     }
-
-
-    private static String req(String value) {
-        return cText(GRAY, "Requires " + value);
-    }
-    private static List<String> getActiveEffects(Wolf wolf) {
-        Collection<MobEffectInstance> effects = wolf.getAttachedOrElse(VWAttachment.MOB_EFFECTS, List.of());
-        List<String> constructed = new ArrayList<>();
-
-        if (!effects.isEmpty()) {
-            for (MobEffectInstance effect : effects) {
-                int getAMP = effect.getAmplifier() + 1;
-                String amp = getAMP > 0 ? " " + getAMP : "";
-                String duration = effect.getDuration() > 20 ? "" + (effect.getDuration() / 20) : "0";
-                duration = effect.getDuration() <= -1 ? "Infinite" : duration;
-                String constructor = effect.getEffect().value().getDisplayName().getString() + amp + " [" + duration + "]";
-
-                constructed.add(constructor);
-            }
-        }
-        return constructed;
-    }
-    public static String playerStats(Player player) {
+    private static String getPlayerStats(Player player) {
         var stat = PlayerStats.valueOf(player);
         int acquiredGenesis = stat.genesisRunestoneAcquisitionCount();
 
@@ -276,8 +265,6 @@ public class EntityStats {
                         + "Health: " + percentText(player.getHealth(), player.getMaxHealth(), true) + nextLine
                         + "Hunger: " + percentText(player.getFoodData().getFoodLevel(), 20, true) + nextLine
                         + "Attack Damage: " + data.totalATK() + nextLine
-                        + tText(shiftKeyDown(),
-                        "UUID: " + stat.UUID(), true)
                         + tText(stat.wolfSouls() > 0, "Wolf Souls: " + stat.wolfSouls() + nextLine)
                         + nextParagraph
 
@@ -318,6 +305,37 @@ public class EntityStats {
                         + tText(!receivedHandbooks.isEmpty(), "Received handbooks: " + iterateList(receivedHandbooks, false))
         );
     }
+    private static String getPlayerRecords(Player player) {
+        IntegerRecord voidSent = IntegerRecord.get(player, IntegerRecord.VOID_SENT, 0);
+        IntegerRecord travel = IntegerRecord.get(player, IntegerRecord.FRAGMENTED_WORLD_VISITS, 0);
+        return addPage(
+                fText(BOLD, "## VERDANT RECORDS") + nextLine
+                        + voidSent.getFullValue() + nextLine
+                        + travel.getFullValue()
+        );
+    }
+
+
+    private static String req(String value) {
+        return cText(GRAY, "Requires " + value);
+    }
+    private static List<String> getActiveEffects(Wolf wolf) {
+        Collection<MobEffectInstance> effects = wolf.getAttachedOrElse(VWAttachment.MOB_EFFECTS, List.of());
+        List<String> constructed = new ArrayList<>();
+
+        if (!effects.isEmpty()) {
+            for (MobEffectInstance effect : effects) {
+                int getAMP = effect.getAmplifier() + 1;
+                String amp = getAMP > 0 ? " " + getAMP : "";
+                String duration = effect.getDuration() > 20 ? "" + (effect.getDuration() / 20) : "0";
+                duration = effect.getDuration() <= -1 ? "Infinite" : duration;
+                String constructor = effect.getEffect().value().getDisplayName().getString() + amp + " [" + duration + "]";
+
+                constructed.add(constructor);
+            }
+        }
+        return constructed;
+    }
 
     private static List<String> getPairs(List<NameHolder> list) {
         List<String> constructed = new ArrayList<>();
@@ -345,22 +363,6 @@ public class EntityStats {
         }
 
         return constructed;
-    }
-    private static String showValueFor(Player player, EquipmentSlot slot) {
-        List<ArmorData> armors = player.getAttachedOrElse(PlayerAttachment.EQUIPMENTS, new ArrayList<>());
-        if (armors.isEmpty()) return "N/A";
-
-        for (ArmorData data : armors) {
-            if (data.slot() == slot && !data.isSame(VWItems.EMPTY)) {
-                String name = data.getName();
-                return name + percentText(data.maxDurability() - data.durability(), data.maxDurability(), true) + nextLine;
-            }
-        }
-        return "N/A";
-    }
-    private static String getArmorValue(boolean a, int value, int max) {
-        if (!a || max <= 0) return "N/A" + nextLine;
-        return percentText(value, max, true) + nextLine;
     }
     private static String getTetherEntities(List<String> list) {
         if (list.isEmpty()) return "None";

@@ -1,7 +1,10 @@
 package cliffordha.totvw.enchantment;
 
 import cliffordha.totvw.TOTVW;
+import cliffordha.totvw.entity.wolf.WolfEffects;
+import net.minecraft.world.damagesource.DamageSource;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public interface EnchantmentManager {
@@ -56,9 +59,11 @@ public interface EnchantmentManager {
         String warning = warn == 1 ? " have encountered an issue during its tick event!" : " have encountered an issue during the post attack event!";
         TOTVW.sendWarning("Enchantment Manager for " + runner + warning);
 
+        int log = 0;
         for (StackTraceElement err : exception.getStackTrace()) {
             TOTVW.sendWarning("Issue started in " + err.getClassName() + " @" + err.getMethodName() + " in line " + err.getLineNumber());
-            break;
+            log++;
+            if (log >= 3) break;
         }
     }
 }

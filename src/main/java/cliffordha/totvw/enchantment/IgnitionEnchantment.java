@@ -96,7 +96,6 @@ public class IgnitionEnchantment extends EnchantmentEffect implements Enchantmen
             }
             EffectManager.sendParticles(ParticleTypes.LAVA, level, target.blockPosition(), enchantmentLevel, 0.5);
         }
-
         WolfEffects.applyFinalDamage(wolf, target, VWDamageTypes.SCORCHING_HEAT, scorchingDamage, true);
     }
 }

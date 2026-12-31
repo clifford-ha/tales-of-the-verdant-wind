@@ -4,6 +4,7 @@ import cliffordha.totvw.attachment.HavocData;
 import cliffordha.totvw.attachment.HavocType;
 import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
+import cliffordha.totvw.attachment.record.IntegerRecord;
 import cliffordha.totvw.datagen.VWDamageTypes;
 import cliffordha.totvw.effect.HavocEffect;
 import cliffordha.totvw.registry.VWColors;
@@ -144,6 +145,7 @@ public class HavocManager {
             victim.teleportTo(victim.getX(), -200, victim.getZ());
             addOrStackEffect(player, MobEffects.SLOWNESS, 3, 0, true);
             addOrStackEffect(player, MobEffects.POISON, 15, 0, false);
+            IntegerRecord.updateRecord(player, IntegerRecord.VOID_SENT, 1);
         }
 
         HavocData.decrementUsageCount(player);

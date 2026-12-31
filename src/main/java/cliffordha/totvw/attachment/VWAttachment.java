@@ -35,6 +35,8 @@ public class VWAttachment {
     public static final AttachmentType<WakingFog> WAKING_FOG = registry.registerWakingFog("waking_fog");
     public static final AttachmentType<List<IntegerRecord>> MOB_RECORD = registry.registerMobRecord("mob_record");
 
+    public static final AttachmentType<List<DamageApplier>> DAMAGE_APPLIER = registry.registerDamageApplier("damage_applier");
+
 
 
     public static final List<AttachmentType<?>> WOLF_ATTACHMENTS = List.of(

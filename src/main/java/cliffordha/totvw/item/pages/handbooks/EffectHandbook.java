@@ -17,7 +17,7 @@ public class EffectHandbook {
 
     public static String blessingOfTheVerdantWind() {
         return
-                "This can be granted by the " + descBenediction + " enchantment when a wolf or player triggers certain conditions or when near an active Lodestone Wind Core. Additionally, this effect is removed when the entity is a monster or enemy type."
+                "This can be granted by the " + descBenediction + " enchantment when a wolf or player triggers certain conditions or when near an active Lodestone Wind Core. Additionally, this effect is removed when the entity is a monster or enemy damageType."
                 + nextParagraph
                 + "While active: " + nextLine
                 + "• Increase base " + descAttackDMG + " by 2." + nextLine

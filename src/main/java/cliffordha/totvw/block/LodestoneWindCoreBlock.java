@@ -153,7 +153,7 @@ public class LodestoneWindCoreBlock extends BaseEntityBlock {
             if (energy > 0) {
                 sendToChat(player, getIndicatorColor(core), true, "Lodestone Wind Core: " + core.getAttachedOrElse(WIND_ENERGY, 0) + " energy remaining.");
             } else {
-                sendToChat(player, true, "Needs an energy source to function.");
+                sendToChat(player, true, "Needs an energy entityID to function.");
             }
             return InteractionResult.SUCCESS;
         }
