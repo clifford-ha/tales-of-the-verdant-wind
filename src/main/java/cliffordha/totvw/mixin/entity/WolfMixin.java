@@ -1,7 +1,6 @@
 package cliffordha.totvw.mixin.entity;
 
 import cliffordha.totvw.config.VWConfig;
-import cliffordha.totvw.entity.WolfBenedictionHelper;
 import cliffordha.totvw.attachment.entity.VillagerAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
@@ -28,9 +27,7 @@ import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -47,8 +44,8 @@ import static cliffordha.totvw.registry.VWEnchantments.*;
 import static cliffordha.totvw.util.StateGetter.*;
 
 @Mixin(Wolf.class)
-public abstract class WolfEntityMixin extends LivingEntity {
-    protected WolfEntityMixin(EntityType<? extends LivingEntity> type, Level level) {
+public abstract class WolfMixin extends LivingEntity {
+    protected WolfMixin(EntityType<? extends LivingEntity> type, Level level) {
         super(type, level);
     }
 
@@ -254,8 +251,14 @@ public abstract class WolfEntityMixin extends LivingEntity {
         ItemStack armor = wolf.getBodyArmorItem();
         float computedDMG = VWEnchantments.getEnhancementKit(wolf) ? damage * 0.8f : damage;
 
-        if (!VWConfig.get().SERVER_WOLF_DMG_DISTRIBUTION || !wolf.canArmorAbsorb(source)) {
-            wolf.hurtServer(level, source, computedDMG);
+        if (!wolf.canArmorAbsorb(source)) {
+            super.hurtServer(level, source, damage);
+            ci.cancel();
+            return;
+        }
+
+        if (!VWConfig.get().SERVER_WOLF_DMG_DISTRIBUTION) {
+            super.hurtServer(level, source, computedDMG);
             ci.cancel();
             return;
         }

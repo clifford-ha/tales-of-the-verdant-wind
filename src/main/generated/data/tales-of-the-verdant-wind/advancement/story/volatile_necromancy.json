@@ -1,0 +1,28 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/fragmented_enchantments",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Let your wolf companion summon more than 100 Witherwolves"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:wither_rose"
+    },
+    "title": {
+      "color": "#711E7B",
+      "text": "Volatile Necromancy"
+    }
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

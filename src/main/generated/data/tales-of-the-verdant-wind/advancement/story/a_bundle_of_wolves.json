@@ -1,0 +1,28 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/a_light_companion",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Carry more than 4 souls of your wolf companions"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:bundle"
+    },
+    "title": {
+      "color": "#00FFD0",
+      "text": "A Bundle of Wolves!"
+    }
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

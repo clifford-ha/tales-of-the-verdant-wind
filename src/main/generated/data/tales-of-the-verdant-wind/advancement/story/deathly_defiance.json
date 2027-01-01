@@ -23,7 +23,6 @@
       "text": "Find a way to gain the Havoc status effect"
     },
     "frame": "challenge",
-    "hidden": true,
     "icon": {
       "id": "tales-of-the-verdant-wind:havoc_runestone_plate"
     },

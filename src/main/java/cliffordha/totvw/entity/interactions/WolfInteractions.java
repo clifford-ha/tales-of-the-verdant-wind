@@ -113,6 +113,9 @@ public class WolfInteractions {
                     player.getCooldowns().addCooldown(plate, 10);
 
                     AdvancementManager.award(player, VWAdvancements.A_LIGHT_COMPANION);
+                    if (player.getAttachedOrElse(PlayerAttachment.WOLF_SOULS, List.of()).size() >= 5) {
+                        AdvancementManager.award(player, VWAdvancements.A_BUNDLE_OF_WOLVES);
+                    }
                     return InteractionResult.SUCCESS;
 
                 } else {

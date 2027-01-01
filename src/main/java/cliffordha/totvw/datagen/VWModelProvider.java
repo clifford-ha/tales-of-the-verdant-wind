@@ -54,7 +54,6 @@ public class VWModelProvider extends FabricModelProvider {
                 VWBlocks.VERIXIUM_POWDER_BLOCK
         ));
 
-        block.createTrivialCube(VWBlocks.AIR_PLACEHOLDER);
         block.copyModel(VWBlocks.VERDANT_MOSS_BLOCK, VWBlocks.FARMLAND_PLACER);
 
         block.createGlassBlocks(VWBlocks.IRIDESCENT_GLASS, VWBlocks.IRIDESCENT_GLASS_PANE);
@@ -102,6 +101,8 @@ public class VWModelProvider extends FabricModelProvider {
                         .select(Direction.WEST,  BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_270))
                         .select(Direction.EAST,  BlockModelGenerators.X_ROT_90.then(BlockModelGenerators.Y_ROT_90))
                 ));
+
+        block.createTrivialCube(VWBlocks.AIR_PLACEHOLDER);
     }
 
     private static void add(ItemModelGenerators item, ModelTemplate template, Item... v) {
@@ -203,7 +204,7 @@ public class VWModelProvider extends FabricModelProvider {
                 Pages.SP_ID_TEST
         );
 
-        item.generateFlatItem(VWItems.EMPTY, VWBlocks.AIR_PLACEHOLDER.asItem(), ModelTemplates.FLAT_ITEM);
+        item.generateFlatItem(VWItems.EMPTY, ModelTemplates.FLAT_ITEM);
 
         if (TOTVW.IN_DEVELOPMENT) {
             item.generateFlatItem(VWItems.DevItems.ATTACHMENTS_REMOVER, Pages.SCATTERED_PAGE, ModelTemplates.FLAT_ITEM);

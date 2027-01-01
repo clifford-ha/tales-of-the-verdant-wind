@@ -1,0 +1,28 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/bound_by_a_thread",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Take your wolf companion to countless battles while using the Tether Runestone"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "color": "#207FDF",
+      "text": "Spiritual Vanguard"
+    }
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

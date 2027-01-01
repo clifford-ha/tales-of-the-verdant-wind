@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
-public abstract class PlayerEntityMixin {
+public abstract class PlayerMixin {
 
     @Inject(method = "actuallyHurt", at = @At("TAIL"))
     private void onHurt(ServerLevel level, DamageSource source, float dmg, CallbackInfo ci) {

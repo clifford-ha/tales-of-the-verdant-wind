@@ -166,7 +166,6 @@ public class AttachmentUtil {
         return AttachmentRegistry.create(
                 TOTVW.registerID(prefix + name),
                 builder -> builder.persistent(DamageApplier.CODEC.listOf())
-                        .copyOnDeath()
                         .initializer(ArrayList::new)
         );
     }

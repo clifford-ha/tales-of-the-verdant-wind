@@ -1,14 +1,17 @@
 package cliffordha.totvw.item.custom;
 
+import cliffordha.totvw.datagen.VWAdvancements;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
 import cliffordha.totvw.attachment.Runestone;
+import cliffordha.totvw.util.AdvancementManager;
 import cliffordha.totvw.util.CooldownManager;
 import cliffordha.totvw.util.EffectManager;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
@@ -111,6 +114,9 @@ public class TetherRunestonePlate extends Item {
                     sendToChat(player, false, "Recalled " + main + " and " + other + " from other dimensions");
                 }
                 manager.addCooldown(player, this, 10);
+                if (countB > 0) {
+                    AdvancementManager.award(player, VWAdvancements.TRANSCENDENT_WAYFARER);
+                }
                 return InteractionResult.SUCCESS;
             }
         }

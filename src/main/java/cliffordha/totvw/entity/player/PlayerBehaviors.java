@@ -11,6 +11,7 @@ import cliffordha.totvw.data.networking.VWNetworking;
 import cliffordha.totvw.registry.*;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
+import cliffordha.totvw.tag.VWEnchantmentTags;
 import cliffordha.totvw.util.AdvancementManager;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.MessageSender;
@@ -18,8 +19,12 @@ import cliffordha.totvw.util.StateGetter;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -30,6 +35,7 @@ import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 import java.util.ArrayList;
@@ -103,6 +109,15 @@ public class PlayerBehaviors {
         TICK_RULES.add(PlayerBehaviorRule.register(TickCondition.tick(), (player, level) -> {
             updateFog(player, level);
             VWNetworking.syncPlayerArmor(player);
+
+            if (!AdvancementManager.hasAdvancement(player, VWAdvancements.FRAGMENTED_ENCHANTMENTS)) {
+                player.getInventory().forEach(itemStack -> {
+                    if (itemStack.getEnchantments().entrySet().stream().anyMatch(entry -> entry.getKey().is(VWEnchantmentTags.WOLF_ENCHANTMENTS))) {
+                        AdvancementManager.award(player, VWAdvancements.FRAGMENTED_ENCHANTMENTS);
+                    }
+                });
+            }
+
 
             if (VWConfig.get().SERVER_SKILL_COOLDOWNS) {
                 depleteCooldown(player,

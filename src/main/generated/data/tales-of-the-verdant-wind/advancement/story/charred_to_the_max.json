@@ -1,0 +1,28 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/fragmented_enchantments",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Let your wolf companion incinerate the soul out of its target while utilizing the Ignition enchantment in the Nether. Ignition-related reactions that must be equal to or more than 30 damage points"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:smoker"
+    },
+    "title": {
+      "color": "#CF2D1A",
+      "text": "Charred to the Max"
+    }
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

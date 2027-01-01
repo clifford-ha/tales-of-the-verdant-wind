@@ -58,6 +58,17 @@ public class VWAdvancements extends FabricAdvancementProvider {
     public static final String DEATHLY_DEFIANCE = "Deathly Defiance";
     public static final String THE_PRECURSORS_LEGACY = "The Precursor's Legacy";
 
+    // RUNESTONE RELATED
+    public static final String SPIRITUAL_VANGUARD = "Spiritual Vanguard";
+    public static final String POSTMORTAL_ACCESS_DENIED = "Postmortal Access Denied";
+    public static final String TRANSCENDENT_WAYFARER = "Transcendent Wayfarer";
+    public static final String A_BUNDLE_OF_WOLVES = "A Bundle of Wolves!";
+
+    // ENCHANTMENTS RELATED
+    public static final String FRAGMENTED_ENCHANTMENTS = "Fragmented Enchantments";
+    public static final String VOLATILE_NECROMANCY = "Volatile Necromancy";
+    public static final String CHARRED_TO_THE_MAX = "Charred to the Max";
+
     @Override
     public void generateAdvancement(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer) {
         var items = provider.lookupOrThrow(Registries.ITEM);
@@ -166,7 +177,7 @@ public class VWAdvancements extends FabricAdvancementProvider {
         AdvancementHolder holderOfLife = createAdvancementHolder(
                 new BaseInfo(HOLDER_OF_LIFE, "Find a way to make your companion's step bloom with life"),
                 new DisplayInfo(powerBeyondReason, VWItems.EFFLORESCENCE_RUNESTONE_PLATE, null, VWColors.RUNESTONE_EFFLORESCENCE),
-                new Info(AdvancementType.CHALLENGE, true, true, true),
+                new Info(AdvancementType.CHALLENGE, true, true, false),
                 () -> useItemOnWolf(provider, VWItems.EFFLORESCENCE_RUNESTONE_PLATE),
                 consumer
         );
@@ -174,7 +185,7 @@ public class VWAdvancements extends FabricAdvancementProvider {
         AdvancementHolder deathlyDefiance = createAdvancementHolder(
                 new BaseInfo(DEATHLY_DEFIANCE, "Find a way to gain the Havoc status effect"),
                 new DisplayInfo(powerBeyondReason, VWItems.HAVOC_RUNESTONE_PLATE, null, VWColors.HAVOC_PARTICLE),
-                new Info(AdvancementType.CHALLENGE, true, true, true),
+                new Info(AdvancementType.CHALLENGE, true, true, false),
                 () -> useItemOnWolf(provider, VWItems.HAVOC_RUNESTONE_PLATE),
                 consumer
         );
@@ -182,6 +193,61 @@ public class VWAdvancements extends FabricAdvancementProvider {
         AdvancementHolder aLightCompanion = createAdvancementHolder(
                 new BaseInfo(A_LIGHT_COMPANION, "Carry your wolf companion's soul with you"),
                 new DisplayInfo(powerBeyondReason, VWItems.SOUL_RUNESTONE_PLATE, null, VWColors.VERDANT_WIND),
+                new Info(AdvancementType.CHALLENGE, true, true ,false),
+                null,
+                consumer
+        );
+
+        AdvancementHolder aBundleOfWolves = createAdvancementHolder(
+                new BaseInfo(A_BUNDLE_OF_WOLVES, "Carry more than 4 souls of your wolf companions"),
+                new DisplayInfo(aLightCompanion, Items.BUNDLE, null, VWColors.VERDANT_WIND),
+                new Info(AdvancementType.CHALLENGE, true, true ,false),
+                null,
+                consumer
+        );
+
+        AdvancementHolder spiritualVanguard = createAdvancementHolder(
+                new BaseInfo(SPIRITUAL_VANGUARD, "Take your wolf companion to countless battles while using the Tether Runestone"),
+                new DisplayInfo(boundByAThread, Items.SHIELD, null, VWColors.RUNESTONE_TETHER),
+                new Info(AdvancementType.CHALLENGE, true, true ,false),
+                null,
+                consumer
+        );
+        AdvancementHolder transcendentWayfarer = createAdvancementHolder(
+                new BaseInfo(TRANSCENDENT_WAYFARER, "Use the power of the Tether Runestone to transport your wolf companion to the Fragmented World or vice versa"),
+                new DisplayInfo(boundByAThread, Items.POWERED_RAIL, null, VWColors.RUNESTONE_TETHER),
+                new Info(AdvancementType.TASK, true, true ,false),
+                null,
+                consumer
+        );
+
+        AdvancementHolder fragmentedEnchantments = createAdvancementHolder(
+                new BaseInfo(FRAGMENTED_ENCHANTMENTS, "Enchant your gears with any of the new Enchantments granted by the Fragmented World"),
+                new DisplayInfo(root, Items.ENCHANTED_BOOK, null, -1),
+                new Info(AdvancementType.TASK, true, true ,false),
+                null,
+                consumer
+        );
+
+        AdvancementHolder volatileNecromancy = createAdvancementHolder(
+                new BaseInfo(VOLATILE_NECROMANCY, "Let your wolf companion summon more than 100 Witherwolves"),
+                new DisplayInfo(fragmentedEnchantments, Items.WITHER_ROSE, null, VWColors.WITHERING),
+                new Info(AdvancementType.CHALLENGE, true, true ,false),
+                null,
+                consumer
+        );
+
+        AdvancementHolder charredToTheMax = createAdvancementHolder(
+                new BaseInfo(CHARRED_TO_THE_MAX, "Let your wolf companion incinerate the soul out of its target while utilizing the Ignition enchantment in the Nether. Ignition-related reactions that must be equal to or more than 30 damage points"),
+                new DisplayInfo(fragmentedEnchantments, Items.SMOKER, null, VWColors.IGNITION),
+                new Info(AdvancementType.CHALLENGE, true, true ,false),
+                null,
+                consumer
+        );
+
+        AdvancementHolder postmortalAccessDenied = createAdvancementHolder(
+                new BaseInfo(POSTMORTAL_ACCESS_DENIED, "Deny your target's ability to use Totem of Undying while in the Expulsion state of the Havoc effect"),
+                new DisplayInfo(deathlyDefiance, Items.SKELETON_SKULL, null, VWColors.RUNESTONE_HAVOC),
                 new Info(AdvancementType.CHALLENGE, true, true ,false),
                 null,
                 consumer

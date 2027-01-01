@@ -1,6 +1,7 @@
 package cliffordha.totvw.block;
 
 import cliffordha.totvw.registry.VWParticles;
+import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.world.VWBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
@@ -16,15 +17,7 @@ import java.util.Optional;
 
 public class VerdantSpruceLeavesBlock extends UntintedParticleLeavesBlock {
     public VerdantSpruceLeavesBlock(float leafParticleChance, ParticleOptions particle, Properties properties) {
-        super(
-                leafParticleChance,
-                particle,
-                Optional.of(
-                        AmbientLeavesBlockSoundPlayer.of(
-                                SoundEvents.POPLAR_LEAVES_AMBIENT,
-                                BlockTags.LEAVES
-                        )
-                ),
+        super(leafParticleChance, particle, Optional.of(AmbientLeavesBlockSoundPlayer.of(SoundEvents.POPLAR_LEAVES_AMBIENT, BlockTags.LEAVES)),
                 properties
         );
     }
@@ -42,10 +35,10 @@ public class VerdantSpruceLeavesBlock extends UntintedParticleLeavesBlock {
         double glowZ = (double)pos.getZ() + random.nextDouble() * 13.0 - 5.0;
 
         if (darkness && randomChance <= 0.05 && inVerdantMountains) {
-            level.addParticle(VWParticles.VERDANT_BIOMES_AMBIENCE, glowX, glowY, glowZ, 9D, 13D, 9D );
+            level.addParticle(VWParticles.VERDANT_BIOMES_AMBIENCE, glowX, glowY, glowZ, 9, 1, 9 );
         } else if (darkness && randomChance <= 0.01 && inVerdantForest) {
-            level.addParticle(VWParticles.VERDANT_BIOMES_AMBIENCE, glowX, glowY, glowZ, 13D, 15D, 13D );
+            level.addParticle(VWParticles.VERDANT_BIOMES_AMBIENCE, glowX, glowY, glowZ, 13, 15, 13 );
         }
-        super.animateTick(state, level, pos, random);
+        //super.animateTick(state, level, pos, random);
     }
 }

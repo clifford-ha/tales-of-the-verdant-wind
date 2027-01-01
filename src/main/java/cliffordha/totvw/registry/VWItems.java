@@ -129,7 +129,7 @@ public class VWItems {
     public static final Item VERIXIUM_PAPER = registerItem("verixium_paper", Item::new);
     public static final Item VERIXIUM_ARMOR_UPGRADE_TEMPLATE = registerItem("verixium_armor_upgrade_template",
             properties -> new Item(properties
-                    .rarity(Rarity.EPIC)
+                    .rarity(Rarity.RARE)
                     .fireResistant()
             ));
     public static final Item VERIXIUM_SPEAR = registerItem("verixium_spear",
@@ -187,44 +187,45 @@ public class VWItems {
     public static final Item SOUL_RUNESTONE_PLATE = registerItem("soul_runestone_plate",
             properties -> new SoulRunestonePlate(properties
                     .stacksTo(1)
+                    .fireResistant()
             ));
     public static final Item SOUL_RUNESTONE_FRAGMENT_1 = registerItem("soul_runestone_fragment_1",
             properties -> new Item(properties
                     .stacksTo(1)
-                    .rarity(Rarity.RARE)
+                    .rarity(Rarity.UNCOMMON)
             ));
     public static final Item SOUL_RUNESTONE_FRAGMENT_2 = registerItem("soul_runestone_fragment_2",
             properties -> new Item(properties
                     .stacksTo(1)
-                    .rarity(Rarity.RARE)
+                    .rarity(Rarity.UNCOMMON)
             ));
     public static final Item SOUL_RUNESTONE_FRAGMENT_3 = registerItem("soul_runestone_fragment_3",
             properties -> new Item(properties
                     .stacksTo(1)
-                    .rarity(Rarity.RARE)
+                    .rarity(Rarity.UNCOMMON)
             ));
     public static final Item SOUL_RUNESTONE_FRAGMENT_4 = registerItem("soul_runestone_fragment_4",
             properties -> new Item(properties
                     .stacksTo(1)
-                    .rarity(Rarity.RARE)
+                    .rarity(Rarity.UNCOMMON)
             ));
     public static final Item TETHER_RUNESTONE_PLATE = registerItem("tether_runestone_plate",
             properties -> new TetherRunestonePlate(properties
                     .stacksTo(1)
+                    .fireResistant()
             ));
     public static final Item GENESIS_RUNESTONE_PLATE = registerItem("genesis_runestone_plate",
             properties -> new GenesisRunestonePlate(properties
                     .stacksTo(1)
+                    .fireResistant()
             ));
     public static final Item HAVOC_RUNESTONE_PLATE = registerItem("havoc_runestone_plate",
             properties -> new HavocRunestonePlate(properties
                     .stacksTo(1)
-                    .fireResistant()
             ));
     public static final Item EFFLORESCENCE_RUNESTONE_PLATE = registerItem("efflorescence_runestone_plate",
             properties -> new EfflorescenceRunestonePlate(properties
                     .stacksTo(1)
-                    .fireResistant()
             ));
 
     public static final Item ENCHAINED_PRIMORDIAL_RUNESTONE_PLATE = registerItem("enchained_primordial_runestone_plate",

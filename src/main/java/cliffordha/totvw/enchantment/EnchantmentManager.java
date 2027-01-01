@@ -8,7 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public interface EnchantmentManager {
-    void tick();
+    default void tick() {
+
+    }
+
     void postAttack();
 
     String getRunner();

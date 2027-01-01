@@ -171,16 +171,11 @@ public class WolfEffects {
         if (damage <= 0 || victim == null) return;
         if (!(wolf.level() instanceof ServerLevel level)) return;
         boolean hasRunestone = Runestone.hasTether(wolf);
-        DamageSource source;
-        if (hasRunestone) {
-            source = level.damageSources().source(VWDamageTypes.TETHER_PROXY, wolf, wolf);
-        } else source = level.damageSources().source(type, wolf, wolf);
-
+        DamageSource source = hasRunestone ? level.damageSources().source(VWDamageTypes.TETHER_PROXY, wolf, wolf) : level.damageSources().source(type);
         Optional<ResourceKey<DamageType>> sourceType = level.registryAccess().lookupOrThrow(Registries.DAMAGE_TYPE).getResourceKey(source.type());
         float finalDamage = fromEnchantment ? damage : Mth.ceil(wolf.getAttributeValue(Attributes.ATTACK_DAMAGE));
-        if (sourceType.isPresent()) {
-            DamageApplier.queue(victim, sourceType.get(), finalDamage, wolf.getUUID());
-        }
+
+        sourceType.ifPresent(damageTypeResourceKey -> DamageApplier.queue(victim, damageTypeResourceKey, finalDamage, hasRunestone ? wolf.getUUID() : null));
     }
     public static void buffForBabyWolves(Wolf parent, List<Wolf> babyWolves, WolfEnchantmentRecord enchants, int stat) {
         if (babyWolves.isEmpty()) return;

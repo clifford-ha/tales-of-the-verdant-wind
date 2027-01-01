@@ -264,7 +264,7 @@ public class WolfBenedictionHelper {
         try {
             Path path = WolfFileStorage.benedictionDirectory(level.getServer(), player.getUUID());
             if (!Files.exists(path)) return false;
-            try(DirectoryStream<Path> files = Files.newDirectoryStream(path, "*.nbt")) {
+            try (DirectoryStream<Path> files = Files.newDirectoryStream(path, "*.nbt")) {
 
                 int success = 0;
                 for (Path file : files) {

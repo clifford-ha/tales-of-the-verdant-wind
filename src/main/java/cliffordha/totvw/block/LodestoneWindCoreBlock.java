@@ -3,7 +3,6 @@ package cliffordha.totvw.block;
 import cliffordha.totvw.block.entity.LodestoneWindCoreBlockEntity;
 import cliffordha.totvw.registry.*;
 import cliffordha.totvw.tag.VWItemTags;
-
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,7 +31,6 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
-
 
 import static cliffordha.totvw.block.entity.LodestoneWindCoreBlockEntity.*;
 import static cliffordha.totvw.registry.VWEnchantments.entityEnchantmentLVL;
@@ -188,6 +186,19 @@ public class LodestoneWindCoreBlock extends BaseEntityBlock {
                 core.setAttached(WIND_ENERGY, newEnergy);
             }
         }
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(ACTIVE) && random.nextDouble() < 0.75) {
+            level.setBlockAndUpdate(pos, state.cycle(ACTIVE));
+        }
+        super.randomTick(state, level, pos, random);
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return state.getValue(ACTIVE);
     }
 
     @Override

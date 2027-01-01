@@ -243,7 +243,11 @@ public class ArcticWindsEnchantment  extends EnchantmentEffect implements Enchan
     }
     public static void setFrostBound(LivingEntity entity, int amount) {
         setStack(entity, VWAttachment.FROST_BOUND_TIMER, amount, 3);
-        entity.setAttached(VWAttachment.FROST_BOUND_POS, entity.blockPosition());
+        if (frostBoundStack(entity) > 0) {
+            entity.setAttached(VWAttachment.FROST_BOUND_POS, entity.blockPosition());
+        } else {
+            entity.removeAttached(VWAttachment.FROST_BOUND_POS);
+        }
     }
     public static void setAffliction(LivingEntity entity, int amount) {
         setStack(entity, VWAttachment.ARCTIC_AFFLICTION, amount, 24);

@@ -78,7 +78,7 @@ public class VWLootTables {
             builder.pool(page1001.build()).pool(page1002.build());
         }
         if (BuiltInLootTables.BASTION_TREASURE.equals(key)) {
-            LootPool.Builder havocRunestone = addItemChance(VWItems.HAVOC_RUNESTONE_PLATE,1, 0.33f);
+            LootPool.Builder havocRunestone = addItemChance(VWItems.HAVOC_RUNESTONE_PLATE,1, 0.15f);
             builder.pool(havocRunestone.build());
         }
         if (BuiltInLootTables.DESERT_PYRAMID.equals(key)) {

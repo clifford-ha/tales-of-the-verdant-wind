@@ -47,12 +47,13 @@ public class AdvancementManager {
         }
     }
 
-    public static boolean hasAdvancement(ServerPlayer player, String advancementID) {
-        AdvancementHolder holder = getAdvancement(player, advancementID);
+    public static boolean hasAdvancement(Player player, String advancementID) {
+        if (!(player instanceof ServerPlayer serverPlayer)) return false;
+        AdvancementHolder holder = getAdvancement(serverPlayer, advancementID);
         if (holder == null) {
             return false;
         }
-        AdvancementProgress progress = player.getAdvancements().getOrStartProgress(holder);
+        AdvancementProgress progress = serverPlayer.getAdvancements().getOrStartProgress(holder);
         return progress.isDone();
     }
 

@@ -1,22 +1,26 @@
 package cliffordha.totvw.enchantment;
 
+import cliffordha.totvw.datagen.VWAdvancements;
 import cliffordha.totvw.datagen.VWDamageTypes;
 import cliffordha.totvw.entity.wolf.WolfEffects;
 import cliffordha.totvw.entity.wolf.WolfEnchantmentRecord;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.attachment.Runestone;
 import cliffordha.totvw.attachment.VWAttachment;
+import cliffordha.totvw.util.AdvancementManager;
 import cliffordha.totvw.util.EffectManager;
 import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.TextPopup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 import static cliffordha.totvw.util.StateGetter.isDimension;
@@ -43,8 +47,8 @@ public class IgnitionEnchantment extends EnchantmentEffect implements Enchantmen
         ArcticWindsEnchantment arcticEnchantment = new ArcticWindsEnchantment(level, wolf, target, exclusive);
         int burnTime = enchantmentLevel * 3;
 
-        int heatMultiplier = isDimension(wolf, Level.NETHER)
-                || level.getBiome(wolf.blockPosition()).value().getBaseTemperature() > 1.8f ? 2 : 1;
+        boolean inNether = isDimension(wolf, Level.NETHER);
+        int heatMultiplier = inNether || level.getBiome(wolf.blockPosition()).value().getBaseTemperature() > 1.8f ? 2 : 1;
 
         int bonus = Runestone.hasHavoc(wolf) ? 3 : 0;
         int computedTime = (burnTime * heatMultiplier) + bonus;
@@ -97,5 +101,10 @@ public class IgnitionEnchantment extends EnchantmentEffect implements Enchantmen
             EffectManager.sendParticles(ParticleTypes.LAVA, level, target.blockPosition(), enchantmentLevel, 0.5);
         }
         WolfEffects.applyFinalDamage(wolf, target, VWDamageTypes.SCORCHING_HEAT, scorchingDamage, true);
+
+        if (!(wolf.getOwner() instanceof Player player)) return;
+        if (inNether && scorchingDamage >= 30) {
+            AdvancementManager.award(player, VWAdvancements.CHARRED_TO_THE_MAX);
+        }
     }
 }

@@ -1,5 +1,6 @@
 package cliffordha.totvw.attachment;
 
+import cliffordha.totvw.util.TextPopup;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;
@@ -8,8 +9,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +28,7 @@ public record DamageApplier(ResourceKey<DamageType> damageType, float amount, UU
     );
 
     public static void apply(ServerLevel level, LivingEntity entity) {
-        if (entity.getInvulnerableTime() > 0 || !entity.hasAttached(VWAttachment.DAMAGE_APPLIER)) return;
+        if (!entity.hasAttached(VWAttachment.DAMAGE_APPLIER)) return;
 
         List<DamageApplier> damageAppliers = new ArrayList<>(of(entity));
         if (damageAppliers.isEmpty()) return;
@@ -34,29 +37,44 @@ public record DamageApplier(ResourceKey<DamageType> damageType, float amount, UU
 
         Entity directSource = level.getEntity(applier.entityID());
         DamageSource damageSource = level.damageSources().source(applier.damageType(), directSource);
-        entity.hurtServer(level, damageSource, applier.amount());
+        if (damageSource.is(DamageTypes.ARROW)) return;
+
+        float damage = entity.getDamageAfterArmorAbsorb(damageSource, applier.amount());
+        damage = entity.getDamageAfterMagicAbsorb(damageSource, damage);
+
+        TextPopup.showBold(entity, "" + damage, 3.0);
+
+        // pseudo hurt animation
+        entity.hurtServer(level, damageSource, 0);
+        entity.setHealth(entity.getHealth() - damage);
+
         damageAppliers.remove(applier);
 
+        if (damageAppliers.isEmpty()) {
+            entity.removeAttached(VWAttachment.DAMAGE_APPLIER);
+            return;
+        }
         entity.setAttached(VWAttachment.DAMAGE_APPLIER, damageAppliers);
     }
-    public static void queue(Entity entity, ResourceKey<DamageType> type, float amount, UUID source) {
-        if (amount <= 0 || entity == null) return;
+
+    public static boolean queue(Entity entity, ResourceKey<DamageType> type, float amount, @Nullable UUID source) {
+        if (amount <= 0 || entity == null) return false;
         if (entity.isPermanentlyInvulnerable()) {
             AttachmentUtil.removeIf(entity, VWAttachment.DAMAGE_APPLIER);
-            return;
+            return false;
         }
 
         List<DamageApplier> appliers = new ArrayList<>(of(entity));
-        if (appliers.size() >= 20) return;
+        if (appliers.size() >= 20) return false;
 
         appliers.add(new DamageApplier(type, amount, source));
 
-        appliers.stream().filter(applier -> applier.damageType().equals(type)).findFirst().ifPresent(e -> {
-            appliers.remove(e);
-            appliers.addLast(new DamageApplier(type, e.amount() + amount, source));
+        appliers.stream().filter(x -> x.damageType() == type).findFirst().ifPresent(e -> {
+            appliers.set(appliers.indexOf(e), new DamageApplier(type, amount + e.amount(), source));
         });
 
         entity.setAttached(VWAttachment.DAMAGE_APPLIER, appliers);
+        return true;
     }
     public static List<DamageApplier> of(Entity entity) {
         return entity.getAttachedOrElse(VWAttachment.DAMAGE_APPLIER, List.of());

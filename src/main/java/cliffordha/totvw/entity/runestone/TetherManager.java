@@ -1,5 +1,6 @@
 package cliffordha.totvw.entity.runestone;
 
+import cliffordha.totvw.attachment.DamageApplier;
 import cliffordha.totvw.attachment.TetherData;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.datagen.VWDamageTypes;
@@ -72,7 +73,7 @@ public class TetherManager {
         if (wolf.isWearingBodyArmor()) {
             WolfEffects.onPostAttack(wolf, level, target, false);
         } else {
-            target.hurtServer(level, VWDamageTypes.tetherProxy(level), Mth.ceil(wolf.getAttributeBaseValue(Attributes.ATTACK_DAMAGE)));
+            DamageApplier.queue(target, VWDamageTypes.TETHER_PROXY, Mth.ceil(wolf.getAttributeValue(Attributes.ATTACK_DAMAGE)), wolf.getUUID());
         }
     }
     private static void updateLinkRecord(Wolf wolf, LivingEntity victim, List<String> entities, ServerLevel level) {

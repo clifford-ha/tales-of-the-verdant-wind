@@ -5,16 +5,19 @@ import cliffordha.totvw.attachment.HavocType;
 import cliffordha.totvw.attachment.VWAttachment;
 import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.attachment.record.IntegerRecord;
+import cliffordha.totvw.datagen.VWAdvancements;
 import cliffordha.totvw.datagen.VWDamageTypes;
 import cliffordha.totvw.effect.HavocEffect;
 import cliffordha.totvw.registry.VWColors;
 import cliffordha.totvw.registry.VWEffects;
 import cliffordha.totvw.registry.VWEnchantments;
 import cliffordha.totvw.registry.VWSounds;
+import cliffordha.totvw.util.AdvancementManager;
 import cliffordha.totvw.util.SoundPlayer;
 import cliffordha.totvw.util.StateGetter;
 import cliffordha.totvw.util.TimeManager;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
@@ -132,6 +135,10 @@ public class HavocManager {
                     if (isItem) {
                         inventory.removeItem(stack);
                         SoundPlayer.playSound(SoundEvents.ITEM_BREAK.value(), victim, SoundSource.PLAYERS);
+
+                        if (stack.is(Items.TOTEM_OF_UNDYING) && player instanceof ServerPlayer serverPlayer) {
+                            AdvancementManager.award(serverPlayer, VWAdvancements.POSTMORTAL_ACCESS_DENIED);
+                        }
                         break;
                     }
                 }

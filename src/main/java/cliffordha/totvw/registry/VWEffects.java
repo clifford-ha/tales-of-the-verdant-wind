@@ -32,13 +32,17 @@ public class VWEffects {
 
     public static void addModifier(AttributeMap map, Identifier id, Holder<Attribute> name, double value, AttributeModifier.Operation operation) {
         if (map.hasAttribute(name)) {
-            map.getInstance(name).addOrReplacePermanentModifier(new AttributeModifier(id, value, operation));
+            try {
+                map.getInstance(name).addOrReplacePermanentModifier(new AttributeModifier(id, value, operation));
+            } catch (Exception _) {}
         }
     }
     public static void addMultipleModifier(AttributeMap map, Identifier id, double value, AttributeModifier.Operation operation, List<Holder<Attribute>> list) {
         for (Holder<Attribute> name : list) {
             if (map.hasAttribute(name)) {
-                map.getInstance(name).addOrReplacePermanentModifier(new AttributeModifier(id, value, operation));
+                try {
+                    map.getInstance(name).addOrReplacePermanentModifier(new AttributeModifier(id, value, operation));
+                } catch (Exception _) {}
             }
         }
     }
@@ -47,7 +51,10 @@ public class VWEffects {
         AttributeMap attributes = entity.getAttributes();
         for (Holder<Attribute> m : list) {
             if (attributes.hasAttribute(m) && attributes.hasModifier(m, id)) {
-                entity.getAttribute(m).removeModifier(id);
+                try {
+                    entity.getAttribute(m).removeModifier(id);
+                } catch (Exception _) {}
+
             }
         }
     }

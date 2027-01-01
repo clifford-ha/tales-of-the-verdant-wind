@@ -1,0 +1,28 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/deathly_defiance",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Deny your target's ability to use Totem of Undying while in the Expulsion state of the Havoc effect"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "minecraft:skeleton_skull"
+    },
+    "title": {
+      "color": "#9D2828",
+      "text": "Postmortal Access Denied"
+    }
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

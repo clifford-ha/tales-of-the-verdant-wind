@@ -3,7 +3,6 @@ package cliffordha.totvw.mixin.entity;
 import cliffordha.totvw.config.VWConfig;
 import cliffordha.totvw.entity.skill.SkillManager;
 import cliffordha.totvw.registry.*;
-import cliffordha.totvw.attachment.entity.PlayerAttachment;
 import cliffordha.totvw.attachment.entity.VillagerAttachment;
 import cliffordha.totvw.attachment.entity.WolfAttachment;
 import cliffordha.totvw.tag.VWBiomeTags;
@@ -25,7 +24,6 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.npc.villager.VillagerType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.trading.MerchantOffer;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,7 +39,7 @@ import java.util.function.Predicate;
 import static cliffordha.totvw.util.StateGetter.isInBiome;
 
 @Mixin(Villager.class)
-public class VillagerEntityMixin {
+public class VillagerMixin {
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
     private void setSpawnData(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnReason, SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         Villager villager = (Villager) (Object) this;

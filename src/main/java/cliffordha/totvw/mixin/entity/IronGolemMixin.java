@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(IronGolem.class)
-public class IronGolemEntityMixin {
+public class IronGolemMixin {
 
     @Inject(method = "canAttack", at = @At("HEAD"), cancellable = true)
     private void onTick(LivingEntity target, CallbackInfoReturnable<Boolean> cir) {

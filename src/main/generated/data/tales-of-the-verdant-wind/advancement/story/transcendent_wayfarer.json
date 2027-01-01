@@ -1,0 +1,27 @@
+{
+  "parent": "tales-of-the-verdant-wind:story/bound_by_a_thread",
+  "criteria": {
+    "": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "color": "#00BF9C",
+      "text": "Use the power of the Tether Runestone to transport your wolf companion to the Fragmented World or vice versa"
+    },
+    "icon": {
+      "id": "minecraft:powered_rail"
+    },
+    "title": {
+      "color": "#207FDF",
+      "text": "Transcendent Wayfarer"
+    }
+  },
+  "requirements": [
+    [
+      ""
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -18,4 +18,6 @@ public class VWIdentifiers {
 
     public static final Identifier VERDANT_OMEN = TOTVW.registerID("verdant_omen");
     public static final Identifier VERDANT_WOLF_PERMANENT_MODIFIERS = TOTVW.registerID("verdant_wolf_permanent_modifiers");
+
+    public static final Identifier NOLAYAN_ATTRIBUTE_MODIFIERS = TOTVW.registerID("nolayan_attribute_modifiers");
 }

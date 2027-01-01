@@ -1,9 +1,14 @@
 package cliffordha.totvw.attachment.record;
 
 import cliffordha.totvw.attachment.VWAttachment;
+import cliffordha.totvw.datagen.VWAdvancements;
+import cliffordha.totvw.util.AdvancementManager;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,14 +70,12 @@ public record IntegerRecord(String title, Integer value) implements MobRecord {
         }
 
         entity.setAttached(VWAttachment.MOB_RECORD, updated);
+        checkForAdvancement(entity);
     }
     public static void updateRecords(LivingEntity entity, IntegerRecord... records) {
-        List<IntegerRecord> updated = new ArrayList<>(of(entity));
         for (IntegerRecord record : records) {
-            updated.removeIf(r -> r.title().equals(record.title()));
-            updated.add(record);
+            updateRecord(entity, record.title(), record.value());
         }
-        entity.setAttached(VWAttachment.MOB_RECORD, updated);
     }
 
     public static List<IntegerRecord> of(LivingEntity entity) {
@@ -95,4 +98,18 @@ public record IntegerRecord(String title, Integer value) implements MobRecord {
     // PLAYER
     public static final String VOID_SENT = "Entities Sent to the Void";
     public static final String FRAGMENTED_WORLD_VISITS = "Visits to the Fragmented World";
+
+    private static void checkForAdvancement(LivingEntity entity) {
+        if (entity instanceof Wolf wolf) {
+            if (!(wolf.getOwner() instanceof Player player)) return;
+            IntegerRecord tetherKillCount = IntegerRecord.get(wolf, TETHER_KILL_COUNT, 0);
+            IntegerRecord witherwolfSummons = IntegerRecord.get(wolf, WITHERWOLF_SUMMONS, 0);
+            if (tetherKillCount.value() >= 1000) {
+                AdvancementManager.award(player, VWAdvancements.SPIRITUAL_VANGUARD);
+            }
+            if (witherwolfSummons.value() > 20) {
+                AdvancementManager.award(player, VWAdvancements.VOLATILE_NECROMANCY);
+            }
+        }
+    }
 }
